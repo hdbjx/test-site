@@ -1,7 +1,7 @@
 /* CHRISTMAS — all seasonal styles live here. Delete the folder to remove. */
 /* Christmas hero ornaments — hang from the top-left of the homepage hero and scroll away with it.
    Swing is driven by XmasOrnaments.tsx (pendulum physics), not CSS animation. */
-.v29-hero .xmas-ornaments{position:absolute;top:0;left:0;right:0;height:0;z-index:-1;pointer-events:none}
+.v29-hero .xmas-ornaments{position:absolute;top:0;left:0;right:0;height:0;z-index:2;pointer-events:none} /* above the hero copy layer so the ornaments can be clicked; they never overlap the copy */
 .v29-hero .xmas-ornament{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;will-change:transform}
 .v29-hero .xmas-ornament i{display:block;flex:none;width:1px;background:linear-gradient(180deg,rgba(236,230,218,.35),rgba(236,230,218,.9))}
 .v29-hero .xmas-ornament img{display:block;width:100%!important;height:auto!important;margin-top:-2px;filter:brightness(1.12) saturate(1.05) contrast(1.04) drop-shadow(0 0 12px rgba(255,240,215,.16))}
@@ -241,15 +241,28 @@ section[class*="gift-module__"][class*="__rewards"]::before{
 /* ───────── Light strands (XmasLights.tsx) ─────────
    Footer, CTA band, homepage "Built by students", blog masthead and the account page. */
 .xmas-lights{position:absolute;left:0;right:0;height:52px;z-index:4;pointer-events:none;overflow:hidden}
+/* gentle breeze: the strand sags and lifts a little, the bulbs swing with it */
+.xmas-lights > span{transform-origin:50% 0;animation:xmas-sway 5.5s ease-in-out infinite}
+@keyframes xmas-sway{0%,100%{transform:translateY(0) scaleY(1) skewX(0deg)}30%{transform:translateY(1.5px) scaleY(1.06) skewX(1.6deg)}65%{transform:translateY(.5px) scaleY(1.02) skewX(-1.2deg)}}
 .xmas-lights[data-edge="top"]{top:-5px}
 .xmas-lights[data-edge="bottom"]{bottom:6px}
 .xmas-lights > span{position:absolute;inset:0;background:0 0/320px 52px repeat-x}
 .xmas-lights-strand{background-image:url(/christmas/lights-strand.svg)!important}
 .xmas-lights-glow{mix-blend-mode:screen}
-.xmas-lights-glow-a{background-image:url(/christmas/lights-glow-a.svg)!important;animation:xmas-twinkle 2.4s ease-in-out infinite alternate}
-.xmas-lights-glow-b{background-image:url(/christmas/lights-glow-b.svg)!important;animation:xmas-twinkle 2.4s ease-in-out -1.2s infinite alternate}
+.xmas-lights-glow-a{background-image:url(/christmas/lights-glow-a.svg)!important;animation:xmas-sway 5.5s ease-in-out infinite,xmas-twinkle 2.4s ease-in-out infinite alternate}
+.xmas-lights-glow-b{background-image:url(/christmas/lights-glow-b.svg)!important;animation:xmas-sway 5.5s ease-in-out infinite,xmas-twinkle 2.4s ease-in-out -1.2s infinite alternate}
 @keyframes xmas-twinkle{from{opacity:.2}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.xmas-lights-glow{animation:none!important;opacity:.75}}
+@media(prefers-reduced-motion:reduce){.xmas-lights > span{animation:none!important}.xmas-lights-glow{opacity:.75}}
 @media(max-width:640px){.xmas-lights > span{background-size:256px 41.6px}.xmas-lights{height:42px}}
 /* hosts */
 .site-footer,.site-cta-band,.v37-story,.jr-mast,.acct-main{position:relative}
+
+/* Ornaments: click to shatter (XmasOrnaments.tsx). The hit area is just the ornament image. */
+.v29-hero .xmas-ornament-hit{display:block;width:100%;margin:-2px 0 0;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.v29-hero .xmas-ornament-hit img{margin-top:0;transform-origin:50% 0;transition:transform .9s cubic-bezier(.34,1.56,.64,1),opacity .5s ease}
+.v29-hero .xmas-ornament-hit:hover img{transform:scale(1.04)}
+.v29-hero .xmas-ornament[data-broken] .xmas-ornament-hit{pointer-events:none}
+.v29-hero .xmas-ornament[data-broken] .xmas-ornament-hit img{opacity:0;transform:scale(.15);transition:none}
+.xmas-shards{position:absolute;z-index:60;pointer-events:none}
+.xmas-shards span{position:absolute;inset:0;background:url(/christmas/ornament.webp) center/100% 100% no-repeat;filter:brightness(1.12) saturate(1.05) contrast(1.04);will-change:transform,opacity}
+.xmas-shards i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,240,210,.9)}

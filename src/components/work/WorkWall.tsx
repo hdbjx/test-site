@@ -20,6 +20,25 @@ export function WorkWall({ anchorId }: { anchorId: string }) {
   const [filter, setFilter] = useState<FilterId>("all");
   const [open, setOpen] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const chipsRef = useRef<HTMLDivElement>(null);
+
+  // Mark the filter bar when it's pinned, so it can paint a solid band up behind the header.
+  useEffect(() => {
+    const el = chipsRef.current;
+    if (!el) return;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const top = parseFloat(getComputedStyle(el).top) || 0;
+      const stuck = el.getBoundingClientRect().top <= top + 0.5 && window.scrollY > 0;
+      if (stuck !== el.hasAttribute("data-stuck")) el.toggleAttribute("data-stuck", stuck);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+  }, []);
 
   useEffect(() => {
     setFilter(readHash());
@@ -91,7 +110,7 @@ export function WorkWall({ anchorId }: { anchorId: string }) {
           <p className={styles.note}>No stock photos. Everything here is our crew on a customer&apos;s car, next to what customers wrote on Google.</p>
         </div>
 
-        <div className={styles.chips} role="group" aria-label="Filter the work">
+        <div ref={chipsRef} className={styles.chips} role="group" aria-label="Filter the work">
           {workFilters.map((f) => (
             <button
               key={f.id}

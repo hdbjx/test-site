@@ -72,15 +72,25 @@
   top: 120px;
   z-index: 3;
   display: flex;
-  gap: 0.5rem;
+  gap: 0.45rem;
   margin: 0 -20px clamp(1.4rem, 2.5vw, 2rem);
-  padding: 0.75rem 20px;
+  padding: 0.7rem 20px;
   overflow-x: auto;
   scrollbar-width: none;
   /* Solid, full-bleed bar so photos never show through or beside it. */
   background: var(--ww-paper);
-  box-shadow: 0 0 0 100vmax var(--ww-paper), 0 1px 0 100vmax rgba(11, 10, 9, 0.1);
-  clip-path: inset(0 -100vmax -1px);
+  box-shadow: 0 0 0 100vmax var(--ww-paper);
+  clip-path: inset(0 -100vmax);
+  border-bottom: 1px solid transparent; /* reserved so pinning doesn't shift the grid */
+}
+
+/* Pinned: extend the paper up behind the header and draw a hairline underneath,
+   so the header + filters read as one solid bar instead of photos sliding behind the logo. */
+.chips[data-stuck] {
+  clip-path: inset(-140px -100vmax -1px);
+  box-shadow: 0 -140px 0 100vmax var(--ww-paper);
+  border-bottom: 1px solid rgba(11, 10, 9, 0.12);
+  border-image: linear-gradient(rgba(11, 10, 9, 0.12), rgba(11, 10, 9, 0.12)) 0 0 1 0 / 0 0 1px 0 / 0 100vmax 0 100vmax;
 }
 
 .chips::-webkit-scrollbar {
@@ -92,9 +102,9 @@
   flex: none;
   align-items: center;
   gap: 0.55rem;
-  min-height: 44px;
-  padding: 0 1rem;
-  border: 1.5px solid var(--ww-ink);
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border: 1px solid rgba(11, 10, 9, 0.28);
   border-radius: 999px;
   background: transparent;
   color: var(--ww-ink);
@@ -108,7 +118,7 @@
 }
 
 .chip:hover {
-  background: rgba(11, 10, 9, 0.07);
+  border-color: var(--ww-ink);
 }
 
 .chip[aria-pressed="true"] {
