@@ -9049,14 +9049,7 @@ html[data-hero-vehicle-visible] .site-context-pill{opacity:0;visibility:hidden;p
 }
 
 /* Hero H1 keyword line (SEO): small label above the slogan, inside the h1 */
-.v29-hero-title>.v29-hero-kicker{
-  order:-1;display:block;margin:0 0 1rem;
-  font:700 clamp(.72rem,1vw,.9rem)/1.2 var(--font-display);
-  letter-spacing:.16em;text-transform:uppercase;
-  color:#f3eddf;text-shadow:0 1px 10px rgba(0,0,0,.45);
-  transform:none!important;
-}
-@media(max-width:900px){.v29-hero-title>.v29-hero-kicker{margin-bottom:.8rem;font-size:.7rem;letter-spacing:.14em}}
+/* (hero kicker styles moved to "Hero eyebrow" below) */
 
 /* Homepage service cards: price line (exact for the hero-selected vehicle, otherwise "From"). */
 .v15-service-price{display:block;margin:.7rem 0 0;font:500 15px/1.3 var(--font-body);color:color-mix(in srgb,var(--color-ink) 68%,transparent)}
@@ -9100,8 +9093,6 @@ html[data-hero-vehicle-visible] .site-context-pill{opacity:0;visibility:hidden;p
 @media(max-width:640px){
   .v15-service-includes{font-size:13px!important}
   .v15-service-cue{font-size:12px!important}
-  /* Kicker keeps one line at 12px with slightly tighter tracking. */
-  .v29-hero-kicker{font-size:12px!important;letter-spacing:.1em!important}
 }
 
 /* Vehicle pill with no car: one line, chevron beside the label (the two-row grid is for "car + class"). */
@@ -9233,25 +9224,30 @@ html.ed-motion [data-reveal="stagger"][data-revealed="true"]>*{animation:ed-reve
 
 /* ===== Eyebrow cleanup (Nov 2026) =====
    Fewer tiny tracked-caps labels. The ones that stay read as normal sentences. */
-/* The hero SEO line lives in the h1 but is shown by the stamp (HeroStamp), so hide it visually. */
-.v29-hero-title>.v29-hero-kicker{
-  position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;
-  overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important;
+/* ===== Hero eyebrow =====
+   The SEO line is real h1 text, shown as a small split tag above the slogan (flex order -1).
+   Self-contained font rules so the same markup also renders outside the h1 (the desktop plate
+   intro morphs into a clone of it — HeroPlateIntro.tsx). */
+.v29-hero-title>.v29-hero-kicker{order:-1!important;align-self:center!important;margin:0 0 clamp(.9rem,1.6vw,1.25rem)!important}
+.hero-eyebrow{
+  display:inline-flex!important;align-items:stretch;padding:0!important;
+  border:1.5px solid #0b0a09;box-shadow:3px 3px 0 #0b0a09;background:#f3eddf;
+  line-height:1!important;letter-spacing:normal!important;text-transform:none!important;
+  text-shadow:none!important;transform:none!important;white-space:nowrap;
 }
-
-/* ===== Hero tag (HeroStamp.tsx) — same build as the MENU button: cream, ink border, hard offset shadow ===== */
-.hero-tag{position:absolute;z-index:3;left:0;top:0;visibility:hidden;pointer-events:none;transform-origin:0 100%}
-.hero-tag[data-placed]{visibility:visible}
-.hero-tag-inner{
-  display:grid;gap:.18rem;padding:.6rem .95rem .62rem;
-  background:#f3eddf;border:2px solid #0b0a09;box-shadow:4px 4px 0 #0b0a09;
-  animation:hero-tag-in .55s cubic-bezier(.2,1.4,.4,1) 1.15s both;
+.hero-eyebrow b,.hero-eyebrow em{display:flex!important;align-items:center;font-style:normal!important}
+.hero-eyebrow b{
+  padding:.46rem .72rem .44rem;background:#d56865;color:#fff8ee;border-right:1.5px solid #0b0a09;
+  font:800 .8rem/1 var(--font-display)!important;letter-spacing:.005em!important;text-transform:uppercase!important;
 }
-.hero-tag strong{font:800 clamp(.95rem,1.15vw,1.12rem)/1 var(--font-display);letter-spacing:-.02em;text-transform:uppercase;color:#0b0a09;white-space:nowrap}
-.hero-tag-inner>span{font:600 clamp(.8rem,.9vw,.88rem)/1.1 var(--font-body);color:#b8363d;white-space:nowrap}
-@keyframes hero-tag-in{from{opacity:0;transform:translateY(-14px) rotate(-6deg) scale(1.12)}to{opacity:1;transform:none}}
-@media(max-width:900px){.hero-tag-inner{padding:.45rem .7rem .48rem;box-shadow:3px 3px 0 #0b0a09}.hero-tag strong{font-size:.85rem}.hero-tag-inner>span{font-size:.74rem}}
-@media(prefers-reduced-motion:reduce){.hero-tag-inner{animation:none}}
+.hero-eyebrow em{
+  padding:.42rem .72rem .38rem;color:#0b0a09;
+  font:400 1.02rem/1 var(--font-numeral)!important;letter-spacing:.06em!important;text-transform:uppercase!important;
+}
+@media(max-width:640px){
+  .hero-eyebrow b{padding:.4rem .6rem .38rem;font-size:.7rem!important}
+  .hero-eyebrow em{padding:.36rem .6rem .32rem;font-size:.9rem!important}
+}
 .v15-service-label,.v15-service-label span{
   font:700 .92rem/1.2 var(--font-display)!important;letter-spacing:-.005em!important;text-transform:none!important;
 }

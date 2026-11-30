@@ -23,7 +23,7 @@ for (const file of [
 
 for (const file of ["src/app/book/page.tsx", "src/app/get-a-quote/page.tsx", "src/app/account/page.tsx"]) requireText(file, "noindex: true", "noindex on app/transactional route");
 
-requireText("src/app/layout.tsx", '<html lang="en">', "document language");
+requireText("src/app/layout.tsx", '<html lang="en"', "document language"); // other attributes (suppressHydrationWarning) may follow
 requireText("src/app/robots.ts", "sitemap:", "sitemap declaration");
 requireText("src/app/sitemap.ts", "areasWithPages", "service area URLs");
 requireText("src/app/sitemap.ts", "getAllPosts", "blog URLs");

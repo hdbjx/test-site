@@ -47,8 +47,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Hide the notice after its end date (Eastern time).
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
   const notice = site.announcement && (!site.announcement.endsOn || site.announcement.endsOn >= today) ? site.announcement : null;
+  // suppressHydrationWarning: the homepage intro script sets data-hero-intro on <html> before hydration.
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="min-h-dvh">
         <CatalogSync data={catalog} />
         <a href="#main" className="site-skip-link">Skip to content</a>

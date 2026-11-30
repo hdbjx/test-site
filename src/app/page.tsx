@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HomeArtMotion } from "@/components/HomeArtMotion";
-import { HeroStamp } from "@/components/HeroStamp";
+import { HeroPlateIntro } from "@/components/HeroPlateIntro";
+import { heroIntroPrepScript } from "@/lib/hero-intro";
 import { XmasOrnaments } from "@/components/christmas/XmasOrnaments"; // CHRISTMAS
 import { XmasLights } from "@/components/christmas/XmasLights"; // CHRISTMAS
 import { XMAS_TAPE } from "@/components/christmas/tape"; // CHRISTMAS
@@ -62,7 +63,9 @@ export default async function Home() {
         <div className="v29-hero-shade" aria-hidden="true" />
         <div className="v30-hero-focus" aria-hidden="true" />
         <XmasOrnaments /> {/* CHRISTMAS */}
-        <HeroStamp />
+        {/* Before the h1 in the HTML, so it runs before the eyebrow is painted (desktop intro only). */}
+        <script dangerouslySetInnerHTML={{ __html: heroIntroPrepScript }} />
+        <HeroPlateIntro />
         <div className="v29-shell v29-hero-inner">
           <PersonalizedHeroTitle />
           <HeroVehicleField />
