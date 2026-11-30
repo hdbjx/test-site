@@ -21,7 +21,7 @@ const serviceMeta: Record<ServiceId, { number: string; cue: string; subline: str
   premium: {
     number: "02",
     cue: "Bring it back",
-    subline: "Top-to-bottom clean, inside and out. Every corner, every detail.",
+    subline: "The full inside-and-out clean most cars need.",
     includes: services.premium.includes.join(" · "),
     detail: "Full interior + exterior",
   },

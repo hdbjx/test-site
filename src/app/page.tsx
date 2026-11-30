@@ -91,7 +91,7 @@ export default async function Home() {
       <section className="v29-choice fx-pixel-out" data-header-tone="ink" id="pricing" data-v29-scene="choice" aria-labelledby="v29-choice-title">
         <div className="v29-shell">
           <div className="v29-choice-intro v38-choice-intro">
-            <h2 id="v29-choice-title"><span>ONE CAR,{" "}</span><span>THREE WAYS BACK.</span></h2>
+            <h2 id="v29-choice-title"><span>THREE WAYS{"\u00a0"}</span><span>TO GET IT CLEAN.</span></h2>
           </div>
           <div className="v29-booking" data-v29-services><HomeBookingFlow /></div>
         </div>
@@ -100,7 +100,7 @@ export default async function Home() {
       <section className="v29-work" data-header-tone="light" data-v29-work data-v29-scene="work" aria-labelledby="v29-work-title">
         <div className="v29-work-sticky">
           <div className="v29-work-heading v29-shell">
-            <h2 id="v29-work-title"><span>NO STOCK PICTURES,{" "}</span><span>NO MYSTERY SHOP.</span></h2>
+            <h2 id="v29-work-title"><span>RECENT JOBS{" "}</span><span>AROUND DECATUR.</span></h2>
           </div>
           <div className="v29-work-track" data-v29-work-track>
             <figure className="v29-shot v29-shot-a" data-v29-tilt><Photo id="work-mateo-0670" sizes="70vw" fill /></figure>
@@ -108,7 +108,7 @@ export default async function Home() {
             <figure className="v29-shot v29-shot-c" data-v29-tilt><Photo id="work-finished-0771" sizes="64vw" fill /></figure>
             <figure className="v29-shot v29-shot-d" data-v29-tilt><Photo id="hq-mobile-rig-fleet" sizes="52vw" fill /></figure>
             <div className="v29-work-end">
-              <p>REAL DRIVEWAYS,</p><p>REAL CREW,</p><strong>EVERY DETAIL.</strong>
+              <p>EVERY PHOTO</p><p>HERE IS</p><strong>OUR WORK.</strong>
               <Link href="/our-work">See the full archive ↗</Link>
             </div>
           </div>
@@ -119,8 +119,8 @@ export default async function Home() {
         <XmasLights /> {/* CHRISTMAS */}
         <div className="v29-shell v37-story-inner">
           <h2 id="v37-story-title" className="v37-story-title">
-            <span>BUILT BY STUDENTS,{" "}</span>
-            <span>RUN LIKE A COMPANY.</span>
+            <span>A STUDENT CREW{" "}</span>
+            <span>THAT SHOWS UP ON TIME.</span>
           </h2>
 
           <div className="v37-story-collage v41-story-collage" aria-label="Student-built Every Detail photo collage">
@@ -157,8 +157,8 @@ export default async function Home() {
       <section className="v41-care" data-header-tone="ink" data-v29-scene="beyond" aria-labelledby="v41-care-title">
         <div className="v29-shell v41-care-inner">
           <div className="v41-care-heading">
-            <h2 id="v41-care-title">KEEP THE CAR{" "}<br /><em>FEELING RIGHT.</em></h2>
-            <p>Protect the finish, or keep the whole car on a regular clean cycle. Two different jobs. One cleaner way to own a car.</p>
+            <h2 id="v41-care-title">AFTER THE{" "}<br /><em>FIRST DETAIL.</em></h2>
+            <p>Paint correction if the finish needs work. Detail+ if you&rsquo;d rather we just keep coming back.</p>
           </div>
 
           <div className="v41-care-grid">
@@ -167,7 +167,7 @@ export default async function Home() {
               <div className="v41-care-card-shade" />
               <div className="v41-care-card-copy">
                 <h3>BRING BACK{" "}<br />THE GLOSS.</h3>
-                <p>Correction and protection for paint that deserves more than a wash. From {usd(paintFrom)}.</p>
+                <p>Swirls and light scratches polished out, then protected. From {usd(paintFrom)}.</p>
                 <strong>Explore paint care ↗</strong>
               </div>
             </Link>
@@ -177,7 +177,7 @@ export default async function Home() {
               <div className="v41-care-card-shade" />
               <div className="v41-care-card-copy">
                 <h3>STAY CLEAN,{" "}<br />SKIP THE RESET.</h3>
-                <p>Recurring maintenance built around how often you actually drive. From {usd(detailPlusMinimum)} a visit.</p>
+                <p>We come back on a schedule you pick, weekly up to every three months, so it never gets bad again. From {usd(detailPlusMinimum)} a visit.</p>
                 <strong>Explore Detail+ ↗</strong>
               </div>
             </Link>
