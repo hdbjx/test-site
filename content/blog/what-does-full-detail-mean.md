@@ -4,6 +4,7 @@ description: "A full detail is a complete inside-and-out clean of a car, well be
 date: 2026-11-27
 category: "Services"
 cta: premium
+tile: "Full detail"
 ---
 
 **A full detail is a complete, hands-on clean of the whole vehicle, inside and out, finished with paint protection.** Where a car wash cleans the outside quickly, a full detail treats the car as dozens of separate surfaces and works through each one by hand.

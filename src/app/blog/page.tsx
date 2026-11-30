@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
+import { BlogBrowser } from "@/components/journal/BlogBrowser";
+import { categoryTone } from "@/components/journal/PostCard";
 import { formatDate, getAllPosts } from "@/lib/blog";
 import { collectionSchema, pageMetadata } from "@/lib/seo";
 
@@ -17,62 +19,56 @@ export default function BlogIndex() {
   const [lead, ...rest] = posts;
 
   return (
-    <div className="shine84">
-      <section className="shine84-masthead" data-header-tone="light">
-        <div className="shine84-shell">
-          <div className="shine84-mast-row">
-            <div>
-              <p className="shine84-eyebrow">SHINE ON</p>
-              <h1>Car care worth knowing.</h1>
-            </div>
-            <p className="shine84-deck">Clear advice from the cars we detail every week. Maintenance, interiors, paint care, and the little things that keep a clean car clean longer.</p>
+    <div className="jr">
+      <section className="jr-mast" data-header-tone="light">
+        <div className="jr-shell jr-mast-grid">
+          <div>
+            <p className="jr-eyebrow">Shine On <span>/ The Every Detail journal</span></p>
+            <h1>Car care<br />worth knowing.</h1>
+          </div>
+          <div className="jr-mast-side">
+            <p>Straight answers from the crew that details cars every week: what things cost, what to tip, and how to keep a clean car clean.</p>
+            <dl>
+              <div><dt>Articles</dt><dd>{posts.length}</dd></div>
+              <div><dt>Avg. read</dt><dd>{Math.round(posts.reduce((s, p) => s + p.readingMinutes, 0) / Math.max(1, posts.length))} min</dd></div>
+            </dl>
           </div>
         </div>
       </section>
 
       {lead && (
-        <section className="shine84-lead" data-header-tone="ink">
-          <div className="shine84-shell">
-            <Link href={`/post/${lead.slug}`} className="shine84-lead-card shine86-lead-card">
-              {lead.image && <div className="shine86-lead-image"><Image src={lead.image} alt={`Every Detail: ${lead.title}`} fill priority sizes="(max-width: 800px) 92vw, 48vw" /></div>}
-              <div className="shine86-lead-content">
-              <div className="shine84-lead-meta">
-                <span>LATEST</span>
-                <span>{lead.category}</span>
-                <span>{formatDate(lead.date)}</span>
-                <span>{lead.readingMinutes} MIN READ</span>
+        <section className="jr-lead-wrap" data-header-tone="ink">
+          <div className="jr-shell">
+            <Link href={`/post/${lead.slug}`} className={`jr-lead jr-tone-${categoryTone(lead.category)}`}>
+              <div className="jr-lead-cover">
+                {lead.ownImage && lead.image ? (
+                  <Image src={lead.image} alt="" fill priority sizes="(max-width: 900px) 92vw, 55vw" />
+                ) : (
+                  <div className="jr-tile jr-tile-lg" aria-hidden="true">
+                    <span className="jr-tile-cat">{lead.category}</span>
+                    <strong className="jr-tile-text">{lead.tile ?? lead.title}</strong>
+                    <span className="jr-tile-no">01</span>
+                  </div>
+                )}
               </div>
-              <div className="shine84-lead-main">
+              <div className="jr-lead-body">
+                <p className="jr-lead-tag"><span>Latest</span>{lead.category}</p>
                 <h2>{lead.title}</h2>
-                <p>{lead.description}</p>
-              </div>
-              <div className="shine84-lead-action">READ STORY <span>↗</span></div>
+                <p className="jr-lead-deck">{lead.description}</p>
+                <p className="jr-lead-foot"><time dateTime={lead.date}>{formatDate(lead.date)}</time><span>{lead.readingMinutes} min read</span><b>Read it <span aria-hidden="true">↗</span></b></p>
               </div>
             </Link>
           </div>
         </section>
       )}
 
-      <section className="shine84-index" data-header-tone="ink">
-        <div className="shine84-shell">
-          <div className="shine84-index-head">
+      <section className="jr-index" data-header-tone="ink">
+        <div className="jr-shell">
+          <div className="jr-index-head">
             <h2>More from the driveway</h2>
             <p>Short, practical reads based on the questions clients ask us most.</p>
           </div>
-          <div className="shine84-list">
-            {rest.map((post, index) => (
-              <Link href={`/post/${post.slug}`} key={post.slug} className="shine84-row shine86-row">
-                <span className="shine84-number">{String(index + 2).padStart(2, "0")}</span>
-                {post.image && <div className="shine86-thumb"><Image src={post.image} alt={`Every Detail article: ${post.title}`} fill sizes="110px" /></div>}
-                <div className="shine84-row-copy">
-                  <div className="shine84-row-meta"><span>{post.category}</span><span>{formatDate(post.date)}</span><span>{post.readingMinutes} MIN</span></div>
-                  <h3>{post.title}</h3>
-                  <p>{post.description}</p>
-                </div>
-                <span className="shine84-arrow">↗</span>
-              </Link>
-            ))}
-          </div>
+          <BlogBrowser posts={rest} />
         </div>
       </section>
 

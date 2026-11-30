@@ -1,4 +1,4 @@
-import { PageHeader } from "@/components/PageHeader";
+import { AuthShell } from "@/components/account/AuthShell";
 import { UpdatePasswordForm } from "@/components/account/UpdatePasswordForm";
 import { pageMetadata } from "@/lib/seo";
 
@@ -6,11 +6,8 @@ export const metadata = pageMetadata({ title: "Set a new password | Every Detail
 
 export default function UpdatePasswordPage() {
   return (
-    <div className="account-page">
-      <PageHeader crumbs={[{ name: "Account", path: "/account" }, { name: "New password", path: "/account/update-password" }]} title="Set a new password" />
-      <section className="container-ed max-w-xl pb-24" data-header-tone="ink">
-        <UpdatePasswordForm />
-      </section>
-    </div>
+    <AuthShell crumbs={[{ name: "Account", path: "/account" }, { name: "New password", path: "/account/update-password" }]} kicker="Every Detail account" title="Set a new password." lede={<p>Pick something at least 8 characters long. It works on the website and in the app.</p>}>
+      <UpdatePasswordForm />
+    </AuthShell>
   );
 }

@@ -4,6 +4,7 @@ description: "A straight answer on tipping for a $200 detail: the usual range, w
 date: 2026-11-30
 category: "Care tips"
 cta: maintenance
+tile: "$20–$40"
 ---
 
 **Short answer: $20 to $40.** That's 10–20% of a $200 detail, which is the range most people land on for good service. If the crew went above and beyond, $40 or a little more is a generous thank-you. If the job was fine but nothing special, $20 is completely normal.

@@ -4,6 +4,7 @@ description: "A car wash and a professional detail solve different problems. Her
 date: 2026-09-20
 category: "Services"
 cta: premium
+tile: "Wash vs. detail"
 ---
 
 A car wash and a detail both make a vehicle cleaner, but they are not interchangeable services. The difference is less about fancy products and more about **scope, time and attention**.

@@ -4,6 +4,7 @@ description: "Ceramic coating can make paint easier to maintain, but it is not s
 date: 2026-09-08
 category: "Paint care"
 cta: ceramic
+tile: "Ceramic"
 ---
 
 Ceramic coating is easiest to understand when you separate two jobs that often get sold together: **improving the paint** and **protecting the paint**.

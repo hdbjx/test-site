@@ -17,14 +17,6 @@ function bookAgainHref(serviceName: string | null | undefined) {
   return service ? `/book?service=${service}` : "/book";
 }
 
-const bookAgainStyle = {
-  color: "#131210",
-  font: "800 .68rem/1 var(--font-display)",
-  letterSpacing: ".04em",
-  textDecoration: "underline",
-  textUnderlineOffset: "4px",
-} as const;
-
 export const metadata = pageMetadata({ title: "Your account | Every Detail", description: "Your vehicles, bookings, credit, and live detail status.", path: "/account", noindex: true });
 export const dynamic = "force-dynamic";
 
@@ -38,12 +30,12 @@ export default async function AccountPage() {
 
   if (session.state === "unconfirmed" || session.state === "staff") {
     return (
-      <div className="account68 account68-state">
-        <section className="account68-state-card" data-header-tone="ink">
-          <p className="account68-kicker">EVERY DETAIL ACCOUNT</p>
-          <h1>{session.state === "unconfirmed" ? "CHECK YOUR EMAIL." : "STAFF ACCOUNT."}</h1>
+      <div className="acct acct-state">
+        <section className="acct-state-card" data-header-tone="light">
+          <p className="acct-kicker">Every Detail account</p>
+          <h1>{session.state === "unconfirmed" ? "Check your email." : "Staff account."}</h1>
           <p>{session.state === "unconfirmed" ? `Confirm ${session.email} to finish setting up your customer account.` : `${session.email} is connected to the Every Detail team. Use the team app for work scheduling.`}</p>
-          <form action="/auth/sign-out" method="post"><button className="account68-secondary">SIGN OUT</button></form>
+          <form action="/auth/sign-out" method="post"><button className="acct-btn acct-btn-ghost">Sign out</button></form>
         </section>
       </div>
     );
@@ -74,68 +66,92 @@ export default async function AccountPage() {
   const giftBalance = giftCards.reduce((sum, card) => sum + card.balance_cents, 0);
   const totalCredit = rewards.balance_cents + giftBalance;
   const activeCount = portalJobs.length;
+  const completedCount = jobs.filter((job) => job.status === "complete").length;
+
+  const credit = (cents: number) => `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`;
+  const hour = Number(new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", hourCycle: "h23" }).format(new Date()));
+  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
 
   return (
-    <div className="account68">
-      <section className="account68-hero" data-header-tone="ink">
-        <div className="account68-shell account68-hero-grid">
-          <div>
-            <p className="account68-kicker">YOUR EVERY DETAIL ACCOUNT</p>
-            <h1>HI, {first.toUpperCase()}.</h1>
-            <p className="account68-lede">Your upcoming details, vehicles and account info are all here.</p>
+    <div className="acct">
+      <section className="acct-hero" data-header-tone="light">
+        <div className="acct-shell">
+          <div className="acct-hero-top">
+            <div>
+              <p className="acct-kicker">{greeting}</p>
+              <h1>Hi, {first}.</h1>
+            </div>
+            <div className="acct-hero-actions">
+              <Link href="/book" className="acct-btn acct-btn-red">Book a detail <span aria-hidden="true">↗</span></Link>
+              <form action="/auth/sign-out" method="post"><button className="acct-btn acct-btn-ghost-light">Sign out</button></form>
+            </div>
           </div>
-          <div className="account68-actions">
-            <Link href="/book" className="account68-primary">BOOK A DETAIL ↗</Link>
-            <form action="/auth/sign-out" method="post"><button className="account68-secondary">SIGN OUT</button></form>
-          </div>
-        </div>
-        <div className="account68-shell account68-stats">
-          <div><strong>{activeCount}</strong><span>ACTIVE / UPCOMING</span></div>
-          <div><strong>{garage.length}</strong><span>SAVED VEHICLES</span></div>
-          <div><strong>${(totalCredit / 100).toFixed(totalCredit % 100 ? 2 : 0)}</strong><span>AVAILABLE CREDIT</span></div>
+          <dl className="acct-stats">
+            <div><dt>Active / upcoming</dt><dd>{activeCount}</dd></div>
+            <div><dt>Saved vehicles</dt><dd>{garage.length}</dd></div>
+            <div><dt>Available credit</dt><dd>{credit(totalCredit)}</dd></div>
+            <div><dt>Details with us</dt><dd>{completedCount}</dd></div>
+          </dl>
         </div>
       </section>
 
-      <main className="account68-main" data-header-tone="ink">
-        <div className="account68-shell account68-grid">
-          <div className="account68-primary-column">
-            <section className="account68-section account68-live" data-header-tone="ink">
+      <main className="acct-main" data-header-tone="ink">
+        <div className="acct-shell acct-grid">
+          <div className="acct-col">
+            <section className="acct-section">
               <LiveJobPortal initialJobs={portalJobs} initialLoadFailed={portalLoadFailed} />
             </section>
 
-            <section className="account68-section" data-header-tone="ink">
-              <div className="account68-section-title"><div><p className="account68-kicker">GARAGE</p><h2>YOUR VEHICLES</h2></div><span>{garage.length} SAVED</span></div>
+            <section className="acct-section">
+              <div className="acct-section-head"><div><p className="acct-kicker">Garage</p><h2>Your vehicles</h2></div><span>{garage.length} saved</span></div>
               <VehicleManager garage={garage} />
             </section>
 
             {past.length > 0 && (
-              <section className="account68-section" data-header-tone="ink">
-                <div className="account68-section-title"><div><p className="account68-kicker">HISTORY</p><h2>PAST DETAILS</h2></div></div>
-                <div className="account68-history">
-                  {past.map((job) => (
-                    <article key={job.id}><div><strong>{job.service_name}</strong><span>{job.vehicle}</span></div><div style={{ justifyItems: "end", textAlign: "right" }}><time dateTime={job.scheduled_start}>{when(job.scheduled_start)}</time><span style={{ display: "flex", gap: "1rem", justifyContent: "flex-end", flexWrap: "wrap" }}>{reportJobs.has(job.id) && <a href={`/api/condition-report/${job.id}`} target="_blank" rel="noopener" style={bookAgainStyle}>Condition report ↗</a>}<Link href={bookAgainHref(job.service_name)} style={bookAgainStyle}>Book again ↗</Link></span></div></article>
-                  ))}
-                </div>
+              <section className="acct-section">
+                <div className="acct-section-head"><div><p className="acct-kicker">History</p><h2>Past details</h2></div></div>
+                <ol className="acct-history">
+                  {past.map((job) => {
+                    const d = new Date(job.scheduled_start);
+                    const day = new Intl.DateTimeFormat("en-US", { timeZone: TZ, day: "numeric" }).format(d);
+                    const mon = new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "short" }).format(d);
+                    return (
+                      <li key={job.id}>
+                        <time dateTime={job.scheduled_start} title={when(job.scheduled_start)}><b>{day}</b><span>{mon}</span></time>
+                        <div className="acct-history-copy"><strong>{job.service_name}</strong><span>{job.vehicle}{job.price ? ` · $${Number(job.price).toFixed(0)}` : ""}</span></div>
+                        <div className="acct-history-links">
+                          {reportJobs.has(job.id) && <a href={`/api/condition-report/${job.id}`} target="_blank" rel="noopener">Condition report <span aria-hidden="true">↗</span></a>}
+                          <Link href={bookAgainHref(job.service_name)}>Book again <span aria-hidden="true">↗</span></Link>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
               </section>
             )}
           </div>
 
-          <aside className="account68-side" data-header-tone="ink">
-            <section className="account68-credit" data-header-tone="ink">
-              <p className="account68-kicker">AVAILABLE CREDIT</p>
-              <strong>${(totalCredit / 100).toFixed(totalCredit % 100 ? 2 : 0)}</strong>
-              <div className="account68-credit-lines"><span>Rewards <b>${(rewards.balance_cents / 100).toFixed(2)}</b></span><span>Gift cards <b>${(giftBalance / 100).toFixed(2)}</b></span></div>
-              {giftCards.length > 0 && <div className="account68-gift-codes">{giftCards.map((card) => <span key={card.id}>{card.code} · ${(card.balance_cents / 100).toFixed(card.balance_cents % 100 ? 2 : 0)}</span>)}</div>}
-              {totalCredit > 0 && <Link href="/book" style={{ marginRight: "1.2rem" }}>USE YOUR ${(totalCredit / 100).toFixed(totalCredit % 100 ? 2 : 0)} CREDIT ↗</Link>}
-              <Link href="/gift-cards">BUY A GIFT CARD ↗</Link>
+          <aside className="acct-side">
+            <section className="acct-credit" aria-label="Available credit">
+              <div className="acct-credit-top"><span>Every Detail credit</span><span className="acct-credit-chip" aria-hidden="true" /></div>
+              <strong>{credit(totalCredit)}</strong>
+              <dl>
+                <div><dt>Rewards</dt><dd>${(rewards.balance_cents / 100).toFixed(2)}</dd></div>
+                <div><dt>Gift cards</dt><dd>${(giftBalance / 100).toFixed(2)}</dd></div>
+              </dl>
+              {giftCards.length > 0 && <ul className="acct-credit-codes">{giftCards.map((card) => <li key={card.id}><code>{card.code}</code><span>{credit(card.balance_cents)} left</span></li>)}</ul>}
             </section>
+            <div className="acct-credit-actions">
+              {totalCredit > 0 && <Link href="/book" className="acct-btn acct-btn-ink">Use your {credit(totalCredit)} <span aria-hidden="true">↗</span></Link>}
+              <Link href="/gift-cards" className="acct-btn acct-btn-ghost">Buy a gift card <span aria-hidden="true">↗</span></Link>
+            </div>
 
-            <details className="account68-settings">
-              <summary><span>ACCOUNT DETAILS</span><b>+</b></summary>
-              <div className="account68-settings-body"><ProfileForm account={account} email={email} /></div>
+            <details className="acct-settings">
+              <summary><span><small>Account details</small>{account.full_name}</span><b aria-hidden="true">+</b></summary>
+              <div className="acct-settings-body"><ProfileForm account={account} email={email} /></div>
             </details>
 
-            <div className="account68-email">SIGNED IN AS<br /><strong>{email}</strong></div>
+            <p className="acct-email">Signed in as <strong>{email}</strong></p>
           </aside>
         </div>
       </main>

@@ -4,6 +4,7 @@ description: "Realistic 2026 prices for a quality car detail by service level an
 date: 2026-11-28
 category: "Services"
 cta: quote
+tile: "$250–$350"
 ---
 
 **A good full detail usually costs $250 to $350 for most cars and SUVs.** A lighter maintenance detail runs about $150 to $200, and a deep restoration for a heavily used vehicle can reach $400 to $500 or more. Size, condition and what's included move the price within those ranges.

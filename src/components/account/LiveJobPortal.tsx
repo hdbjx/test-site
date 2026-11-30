@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { CancelJobButton } from "@/components/account/CancelJobButton";
 import { site } from "@/data/site";
 import { usd } from "@/lib/format";
@@ -68,47 +68,29 @@ function StageTracker({ job, vehicle }: { job: PortalJob; vehicle?: PortalVehicl
   const stages = ["Booked", "On the Way", "Arrived", ...((vehicle && ladders[vehicle.id]) || ladders[job.id] || productionStages(vehicle?.serviceName ?? job.serviceName))];
   const finished = job.status === "complete" || norm(current?.stage ?? "") === "done";
   const currentKey = finished ? "done" : norm(current?.stage ?? "booked");
+  const currentIndex = Math.max(0, stages.findIndex((stage) => norm(stage) === currentKey));
 
   return (
-    <div className="mt-5 border-t border-ink/15 pt-5">
-      <div className="space-y-0">
-        {stages.map((stage, index) => {
-          const key = norm(stage);
-          const event = reached.get(key);
-          const isCurrent = key === currentKey;
-          const isDone = key === "booked" ? currentKey !== "booked" : Boolean(event) && !isCurrent;
-          const isLast = index === stages.length - 1;
-          return (
-            <div key={stage} className="grid grid-cols-[1.5rem_1fr] gap-3">
-              <div className="flex flex-col items-center">
-                <span
-                  className={`mt-0.5 flex h-5 w-5 items-center justify-center rounded-full border-2 text-[0.65rem] font-bold ${
-                    isCurrent
-                      ? "border-red bg-red text-white"
-                      : isDone
-                        ? "border-oxblood bg-sand text-ink"
-                        : "border-ink/20 bg-white text-transparent"
-                  }`}
-                >
-                  {isDone ? "✓" : isCurrent ? "•" : ""}
-                </span>
-                {!isLast && <span className={`min-h-7 w-px flex-1 ${isDone ? "bg-sand" : "bg-ink/15"}`} />}
-              </div>
-              <div className="pb-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className={`font-display text-[0.95rem] font-semibold ${isCurrent ? "text-ink" : isDone ? "text-oxblood" : "text-muted"}`}>
-                    {stage}
-                  </span>
-                  {isCurrent && <span className="rounded-full border border-red/30 bg-red/10 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-red">Happening now</span>}
-                </div>
-                {event && <p className="mt-0.5 text-xs text-muted">{timeOnly(event.at)}</p>}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
+    <ol className="acct-stages" style={{ "--stage-count": stages.length, "--stage-progress": currentIndex / Math.max(1, stages.length - 1) } as CSSProperties}>
+      {stages.map((stage) => {
+        const key = norm(stage);
+        const event = reached.get(key);
+        const isCurrent = key === currentKey;
+        const isDone = key === "booked" ? currentKey !== "booked" : Boolean(event) && !isCurrent;
+        return (
+          <li key={stage} data-state={isCurrent ? "current" : isDone ? "done" : "todo"} aria-current={isCurrent ? "step" : undefined}>
+            <span className="acct-stage-dot" aria-hidden="true">{isDone ? "✓" : ""}</span>
+            <span className="acct-stage-name">{stage}</span>
+            <span className="acct-stage-time">{isCurrent && !finished ? "Now" : event ? timeOnly(event.at) : ""}</span>
+          </li>
+        );
+      })}
+    </ol>
   );
+}
+
+function initials(name: string) {
+  return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("");
 }
 
 function JobCard({ job, primary }: { job: PortalJob; primary: boolean }) {
@@ -116,46 +98,31 @@ function JobCard({ job, primary }: { job: PortalJob; primary: boolean }) {
   const canCancel = Date.parse(job.scheduledStart) - now > CANCEL_NOTICE_MS && job.status !== "in_progress";
   const multiVehicle = job.vehicles.length > 1;
   const live = job.status === "in_progress" || job.jobProgress.length > 0 || job.vehicles.some((vehicle) => vehicle.progress.length > 0);
+  const dark = primary && live;
+  const statusLabel = live ? (job.status === "in_progress" ? "In progress" : latest(job.jobProgress)?.stage ?? "Booked") : "Booked";
 
   return (
-    <article className={`panel p-5 sm:p-6 ${primary && live ? "panel-red" : ""}`}>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="kicker">{live ? "LIVE APPOINTMENT" : primary ? "NEXT APPOINTMENT" : "UPCOMING"}</p>
-          <h3 className="mt-1 font-display text-xl font-semibold">{job.serviceName}</h3>
-          <p className="mt-1 text-ink/80">{dateTime(job.scheduledStart)}</p>
-          <p className="mt-1 text-sm text-muted">
-            {job.vehicle}
-            {job.price ? ` · ${usd(Number(job.price))}` : ""}
-          </p>
-          {job.address && <p className="mt-1 text-sm text-muted">{job.address}</p>}
-        </div>
-        <span className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] ${live ? "bg-red text-white" : "bg-sand text-ink"}`}>
-          {live ? (job.status === "in_progress" ? "In progress" : latest(job.jobProgress)?.stage ?? "Booked") : "Booked"}
-        </span>
-      </div>
-
-      {job.crew.length > 0 && (
-        <div className="mt-5 border-t border-ink/15 pt-4">
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-muted">Your crew</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {job.crew.map((person) => (
-              <div key={person.id} className="rounded-lg border border-ink/15 bg-paper2 px-3 py-2">
-                <p className="font-display text-sm font-semibold">{person.name}</p>
-                <p className="text-xs text-muted">{roleLabel(person.role)}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+    <article className={`acct-job${dark ? " acct-job-live" : ""}${primary ? " acct-job-primary" : ""}`}>
+      <header className="acct-job-head">
+        <p className="acct-job-kicker">
+          {live && <span className="acct-live-dot" aria-hidden="true" />}
+          {live ? "Live now" : primary ? "Next appointment" : "Upcoming"}
+        </p>
+        <span className="acct-job-status">{statusLabel}</span>
+      </header>
+      <h3>{job.serviceName}</h3>
+      <dl className="acct-job-facts">
+        <div><dt>When</dt><dd>{dateTime(job.scheduledStart)}</dd></div>
+        <div><dt>Vehicle</dt><dd>{job.vehicle}{job.price ? ` · ${usd(Number(job.price))}` : ""}</dd></div>
+        {job.address && <div><dt>Where</dt><dd>{job.address}</dd></div>}
+      </dl>
 
       {primary && (
         multiVehicle ? (
-          <div className="mt-5 space-y-4 border-t border-ink/15 pt-5">
+          <div className="acct-job-vehicles">
             {job.vehicles.map((vehicle) => (
-              <div key={vehicle.id} className="rounded-lg border border-ink/15 bg-paper2 p-4">
-                <p className="font-display font-semibold">{vehicle.label}</p>
-                <p className="text-sm text-muted">{vehicle.serviceName}</p>
+              <div key={vehicle.id} className="acct-job-vehicle">
+                <p><strong>{vehicle.label}</strong><span>{vehicle.serviceName}</span></p>
                 <StageTracker job={job} vehicle={vehicle} />
               </div>
             ))}
@@ -165,26 +132,39 @@ function JobCard({ job, primary }: { job: PortalJob; primary: boolean }) {
         )
       )}
 
-      {!job.crew.length && primary && <p className="mt-5 border-t border-ink/15 pt-4 text-sm text-muted">Your technicians will appear here once the crew is assigned.</p>}
+      {job.crew.length > 0 ? (
+        <div className="acct-crew">
+          <p>Your crew</p>
+          <ul>
+            {job.crew.map((person) => (
+              <li key={person.id}><span className="acct-avatar" aria-hidden="true">{initials(person.name)}</span><span><strong>{person.name}</strong><small>{roleLabel(person.role)}</small></span></li>
+            ))}
+          </ul>
+        </div>
+      ) : primary ? (
+        <p className="acct-job-note">Your technicians will show here once the crew is assigned.</p>
+      ) : null}
 
       {primary && !live && (
-        <div className="mt-5 border-t border-ink/15 pt-4">
-          <p className="font-display text-sm font-semibold">Before we arrive</p>
-          <ul className="mt-2 space-y-1 text-sm text-muted">
-            <li>Park with enough working room around the vehicle.</li>
-            <li>Remove valuables or paperwork you do not want moved.</li>
-            <li>Leave the vehicle unlocked or make the keys accessible.</li>
+        <div className="acct-prep">
+          <p>Before we arrive</p>
+          <ul>
+            <li>Park with room to work around the vehicle.</li>
+            <li>Take out valuables or paperwork you don&apos;t want moved.</li>
+            <li>Leave it unlocked, or the keys where we can get them.</li>
           </ul>
         </div>
       )}
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink/15 pt-4">
-        {canCancel ? (
-          <CancelJobButton jobId={job.id} label={`${job.serviceName} on ${dateTime(job.scheduledStart)}`} />
-        ) : job.status !== "in_progress" ? (
-          <a href={site.phone.href} className="link text-sm">Call or text to change</a>
-        ) : null}
-      </div>
+      {(canCancel || job.status !== "in_progress") && (
+        <footer className="acct-job-foot">
+          {canCancel ? (
+            <CancelJobButton jobId={job.id} label={`${job.serviceName} on ${dateTime(job.scheduledStart)}`} />
+          ) : (
+            <a href={site.phone.href}>Call or text to change</a>
+          )}
+        </footer>
+      )}
     </article>
   );
 }
@@ -230,14 +210,18 @@ export function LiveJobPortal({ initialJobs, initialLoadFailed = false }: { init
   if (!sorted.length) {
     return (
       <div>
-        <h2 className="t-h2">Upcoming</h2>
+        <div className="acct-section-head"><div><p className="acct-kicker">Bookings</p><h2>Upcoming</h2></div></div>
         {refreshError ? (
-          <div className="panel mt-5 p-5">
-            <p className="font-display font-semibold">We could not load your bookings.</p>
-            <p className="mt-2 text-sm text-muted">Your account is signed in, but the live booking feed is unavailable. Refresh the page in a moment. If this keeps happening, contact Every Detail.</p>
+          <div className="acct-empty">
+            <strong>We couldn&apos;t load your bookings.</strong>
+            <p>You&apos;re signed in, but the live booking feed is down. Refresh in a moment, or contact Every Detail if it keeps happening.</p>
           </div>
         ) : (
-          <p className="mt-4 text-ink/80">Nothing booked right now.</p>
+          <div className="acct-empty">
+            <strong>Nothing booked right now.</strong>
+            <p>Pick a service and a time and it&apos;ll show up here, with your crew and live progress on the day.</p>
+            <a href="/book" className="acct-btn acct-btn-ink">Book a detail <span aria-hidden="true">↗</span></a>
+          </div>
         )}
       </div>
     );
@@ -245,19 +229,16 @@ export function LiveJobPortal({ initialJobs, initialLoadFailed = false }: { init
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="t-h2">Your detail</h2>
-          <p className="mt-2 max-w-xl text-ink/80">Follow your crew from the drive over through final inspection.</p>
-        </div>
-        {refreshError && <p className="text-xs text-muted">Live refresh paused. Showing the latest saved status.</p>}
+      <div className="acct-section-head">
+        <div><p className="acct-kicker">Bookings</p><h2>Your detail</h2></div>
+        {refreshError ? <span>Live refresh paused</span> : <span className="acct-live-label"><span className="acct-live-dot" aria-hidden="true" />Updates live</span>}
       </div>
       <LaddersContext.Provider value={ladders}>
-        <div className="mt-6 space-y-5">
+        <div className="acct-jobs">
           {sorted.map((job, index) => <JobCard key={job.id} job={job} primary={index === 0} />)}
         </div>
       </LaddersContext.Provider>
-      <p className="mt-4 text-sm text-muted">Need to reschedule? Cancel at least 24 hours ahead, or call or text {site.phone.display}.</p>
+      <p className="acct-fine">Need to reschedule? Cancel at least 24 hours ahead, or call or text {site.phone.display}.</p>
     </div>
   );
 }

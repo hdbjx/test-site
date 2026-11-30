@@ -4,6 +4,7 @@ description: "Tipping on a $500 detail: the usual percentage, why a flat amount 
 date: 2026-11-25
 category: "Care tips"
 cta: factoryReset
+tile: "$50–$100"
 ---
 
 **Short answer: $50 to $100.** That's 10–20% of a $500 detail. For a big job done well, $50 to $75 is a common and generous tip. Going to $100 makes sense when the crew took on a really rough car and brought it all the way back.

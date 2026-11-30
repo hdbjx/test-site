@@ -4,6 +4,7 @@ description: "Whether $300 is a lot for a detail depends on what's included and 
 date: 2026-11-29
 category: "Services"
 cta: premium
+tile: "$300?"
 ---
 
 **For a real full detail, $300 is normal, not a lot.** For a basic wash and vacuum, it is. The price only makes sense once you know what's included, how big the vehicle is, and how much time the job takes.

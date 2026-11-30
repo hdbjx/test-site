@@ -4,6 +4,7 @@ description: "There is no single detailing schedule for every car. Here is how t
 date: 2026-09-25
 category: "Care tips"
 cta: detailplus
+tile: "How often?"
 ---
 
 There is no useful one-size-fits-all answer to how often a car should be detailed. A lightly used second car and a daily-driven family SUV can go through completely different amounts of dirt in the same month.

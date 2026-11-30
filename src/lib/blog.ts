@@ -14,6 +14,7 @@ import { marked } from "marked";
  *   category: "Care tips" | "Services" | "Local" | "Company"
  *   image: /images/…      (optional cover)
  *   cta: premium | factoryReset | maintenance | ceramic | detailplus | quote   (optional; picks the in-article CTA)
+ *   tile: string          (optional; short big text on the card cover, e.g. "$20–$40")
  *   draft: true           (optional; hides the post)
  */
 
@@ -35,9 +36,29 @@ export type PostMeta = {
   image?: string;
   cta?: "premium" | "factoryReset" | "maintenance" | "ceramic" | "detailplus" | "quote";
   readingMinutes: number;
+  /** True when the post set its own cover photo (cards show it instead of a type tile). */
+  ownImage: boolean;
+  tile?: string;
 };
 
-export type Post = PostMeta & { html: string };
+export type Heading = { id: string; text: string };
+export type Post = PostMeta & { html: string; headings: Heading[] };
+
+const slugify = (text: string) =>
+  text.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Give every h2 an id so the contents list can link to it. */
+function withHeadingIds(html: string) {
+  const headings: Heading[] = [];
+  const out = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
+    const text = inner.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "’").replace(/&quot;/g, '"').trim();
+    let id = slugify(text) || `section-${headings.length + 1}`;
+    if (headings.some((h) => h.id === id)) id += `-${headings.length + 1}`;
+    headings.push({ id, text });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  return { html: out, headings };
+}
 
 function read(slug: string): Post | null {
   const file = path.join(DIR, `${slug}.md`);
@@ -54,7 +75,9 @@ function read(slug: string): Post | null {
     image: data.image ? String(data.image) : fallbackImage(String(data.category ?? "Care tips"), data.cta),
     cta: data.cta,
     readingMinutes: Math.max(1, Math.round(words / 220)),
-    html: marked.parse(content, { async: false }) as string,
+    ownImage: Boolean(data.image),
+    tile: data.tile ? String(data.tile) : undefined,
+    ...withHeadingIds(marked.parse(content, { async: false }) as string),
   };
 }
 
@@ -65,7 +88,7 @@ export function getAllPosts(): PostMeta[] {
     .filter((f) => f.endsWith(".md"))
     .map((f) => read(f.replace(/\.md$/, "")))
     .filter((p): p is Post => !!p)
-    .map(({ html: _html, ...meta }) => meta)
+    .map(({ html: _html, headings: _headings, ...meta }) => meta)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 

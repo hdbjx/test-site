@@ -4,6 +4,7 @@ description: "A practical approach to keeping a car cleaner through heavy pollen
 date: 2026-09-14
 category: "Care tips"
 cta: maintenance
+tile: "Pollen"
 ---
 
 When pollen covers a car, the temptation is to wipe it off dry. That is usually the wrong move. The paint is covered in loose contamination, and dragging a dry towel across it can move that material over the finish instead of safely carrying it away.

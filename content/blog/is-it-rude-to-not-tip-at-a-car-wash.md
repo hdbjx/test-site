@@ -4,6 +4,7 @@ description: "When a tip is expected at a car wash, when it isn't, and how tippi
 date: 2026-11-26
 category: "Care tips"
 cta: maintenance
+tile: "Tip?"
 ---
 
 **It depends on the kind of car wash.** At an automatic or self-serve wash, no one expects a tip, and skipping it isn't rude. At a full-service wash where people hand-dry your car and clean the inside, a few dollars is customary, and not tipping can come across as rude if the crew did good work.

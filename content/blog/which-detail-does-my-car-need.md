@@ -4,6 +4,7 @@ description: "A simple way to choose between Every Detail's three core service l
 date: 2026-09-29
 category: "Services"
 cta: quote
+tile: "3 levels"
 ---
 
 The easiest way to choose a detailing package is to start with the car's current condition, not with the longest list of services. A car that was professionally detailed a month ago needs a very different visit from one that has been carrying kids, pets and daily-driver mess for a year.

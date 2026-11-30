@@ -42,7 +42,7 @@ function VehicleForm({ vehicle, onDone }: { vehicle?: GarageVehicle; onDone: () 
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="panel mt-4 space-y-5 p-6">
+    <form onSubmit={onSubmit} noValidate className="acct-car-form space-y-5">
       <div className="grid grid-cols-[5.5rem_1fr] gap-3 sm:grid-cols-[6.5rem_1fr_1fr]">
         <TextField label="Year" name="year" inputMode="numeric" maxLength={4} optional defaultValue={vehicle?.year ?? ""} />
         <TextField label="Make" name="make" defaultValue={vehicle?.make ?? ""} />
@@ -101,42 +101,51 @@ export function VehicleManager({ garage }: { garage: GarageVehicle[] }) {
 
   return (
     <div>
-      <ul className="border-t-2 border-ink">
+      <ul className="acct-garage">
         {garage.map((v) => (
-          <li key={v.id} className="border-b border-ink/15 py-5">
+          <li key={v.id} className={editing === v.id ? "acct-garage-editing" : undefined}>
             {editing === v.id ? (
               <VehicleForm vehicle={v} onDone={() => setEditing(null)} />
             ) : (
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <p className="font-display text-lg font-semibold">
-                    {name(v)}
-                    {v.is_primary && <span className="ml-2 rounded-full bg-sand px-2 py-0.5 align-middle text-xs">Main</span>}
-                  </p>
-                  <p className="text-sm text-muted">{[v.color, sizeLabel(v.vehicle_size) ?? "Size not set"].filter(Boolean).join(" · ")}</p>
-                  {v.recommended_next && <p className="mt-2 text-sm">Our tech recommends next: {v.recommended_next}</p>}
+              <article className="acct-car">
+                <div className="acct-car-top">
+                  <p className="acct-car-year">{v.year ?? "—"}</p>
+                  <div className="acct-car-tags">
+                    {v.is_primary && <span>Main</span>}
+                    {v.ceramic_installed && <span>Ceramic</span>}
+                  </div>
                 </div>
-                <div className="flex gap-4 text-sm">
-                  <button type="button" className="link" onClick={() => setEditing(v.id)}>
-                    Edit
-                  </button>
-                  <button type="button" className="link" onClick={() => remove(v)}>
-                    Remove
-                  </button>
+                <h3>{[v.make, v.model].filter(Boolean).join(" ") || name(v)}</h3>
+                <p className="acct-car-sub">{[v.color, sizeLabel(v.vehicle_size) ?? "Size not set"].filter(Boolean).join(" · ")}</p>
+                {v.recommended_next && <p className="acct-car-rec"><span>Tech recommends next</span>{recommendedLabel(v.recommended_next)}</p>}
+                <div className="acct-car-actions">
+                  <button type="button" onClick={() => setEditing(v.id)}>Edit</button>
+                  <button type="button" onClick={() => remove(v)}>Remove</button>
                 </div>
-              </div>
+              </article>
             )}
           </li>
         ))}
+        {editing !== "new" && (
+          <li>
+            <button type="button" onClick={() => setEditing("new")} className="acct-car-add">
+              <span aria-hidden="true">+</span>
+              Add a vehicle
+            </button>
+          </li>
+        )}
       </ul>
       <FormError message={error} />
-      {editing === "new" ? (
-        <VehicleForm onDone={() => setEditing(null)} />
-      ) : (
-        <button type="button" onClick={() => setEditing("new")} className="btn btn-secondary btn-sm mt-5">
-          Add a vehicle
-        </button>
-      )}
+      {editing === "new" && <VehicleForm onDone={() => setEditing(null)} />}
     </div>
   );
+}
+
+/** Techs store the next service as an id or free text; show the service name when it's an id. */
+function recommendedLabel(value: string) {
+  const key = value.toLowerCase().replace(/[^a-z]/g, "");
+  if (key === "maintenance") return "Maintenance Detail";
+  if (key === "premium") return "Premium Detail";
+  if (key === "factoryreset") return "Factory Reset";
+  return value;
 }

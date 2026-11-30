@@ -5,6 +5,7 @@ date: 2026-10-26
 category: "Care tips"
 image: /images/hq-white-suv-finished.webp
 cta: detailplus
+tile: "30 days"
 ---
 
 A good detail should make your car feel reset. The goal afterward is not to keep it perfectly untouched. The goal is to stop small messes from becoming the kind of buildup that takes much more work to remove later.
