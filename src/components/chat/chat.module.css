@@ -293,3 +293,10 @@
   .panel,
   .typing span { animation: none; }
 }
+
+/* Quote funnel on phones: the launcher sat on top of the form's submit button. */
+@media (max-width: 700px) {
+  .root[data-funnel]:not([data-open="true"]) {
+    display: none;
+  }
+}

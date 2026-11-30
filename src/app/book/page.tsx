@@ -6,6 +6,7 @@ import { isAddonId, isPaintUpgradeId, type AddonId, type PaintUpgradeId } from "
 import { getSession } from "@/lib/supabase/account";
 import { supabaseConfigured } from "@/lib/supabase/config";
 import { pageMetadata } from "@/lib/seo";
+import "@/styles/funnel.css";
 
 export const metadata = pageMetadata({
   title: "Book Mobile Car Detailing | Every Detail, Decatur GA",

@@ -1,6 +1,7 @@
 import { QuoteRecommender } from "@/components/QuoteRecommender";
 import { QuoteTopBar } from "@/components/QuoteTopBar";
 import { pageMetadata } from "@/lib/seo";
+import "@/styles/funnel.css";
 
 export const metadata = pageMetadata({
   title: "Find My Detail | Every Detail, Decatur GA",

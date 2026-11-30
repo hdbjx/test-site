@@ -506,7 +506,7 @@ export function QuoteRecommender({ defaultInterest }: { defaultInterest?: string
         {!vehicle && (
           <section data-art-number="01" className="q51-step is-active q53-active-step">
             <div className="q51-step-body">
-              <p className="q51-step-label">01 / YOUR VEHICLE</p>
+              <p className="q51-step-label"><b>01</b>Your vehicle</p>
               <h2>What are you driving?</h2>
               <p className="q51-step-help">Four quick steps, about a minute. Search the make or model.</p>
               <div className="q-audit-quick-vehicles" aria-label="Popular vehicle searches">
@@ -538,7 +538,7 @@ export function QuoteRecommender({ defaultInterest }: { defaultInterest?: string
         {vehicle && !condition && (
           <section ref={conditionRef} data-art-number="02" className="q51-step is-active q53-active-step">
             <div className="q51-step-body">
-              <p className="q51-step-label">02 / CURRENT CONDITION</p>
+              <p className="q51-step-label"><b>02</b>Condition</p>
               <h2>What shape is it in?</h2>
               <p className="q51-step-help">Pick the closest match.</p>
               <div className="quote-rec-condition-grid q51-condition-grid">
@@ -555,7 +555,7 @@ export function QuoteRecommender({ defaultInterest }: { defaultInterest?: string
         {vehicle && condition && (
           <section ref={concernsRef} data-art-number="03" className="q51-step is-active q53-active-step">
             <div className="q51-step-body">
-              <p className="q51-step-label">03 / SPECIFIC ISSUES</p>
+              <p className="q51-step-label"><b>03</b>Problem spots</p>
               <h2>Anything bothering you?</h2>
               <p className="q51-step-help">Optional. Choose anything that applies.</p>
               <div className="quote-rec-concern-grid q51-concern-grid">

@@ -1,0 +1,141 @@
+/*
+ * Funnel touch-up — /book and /get-a-quote.
+ * Kept deliberately plain: same layout, the site's ink-border + hard-shadow
+ * box language on things you tap, Bebas prices, a solid ink bar on phones,
+ * and phone fixes (16px fields so iOS doesn't zoom, bigger targets).
+ * Loaded from the two page files, after globals.css.
+ */
+
+:root {
+  --fn-ink: #0b0a09;
+  --fn-cream: #f3eddf;
+  --fn-card: #faf6ec;
+  --fn-red: #d56865;
+  --fn-line: rgba(11, 10, 9, .18);
+}
+
+/* ---------- Step markers: number + word, no tracking ---------- */
+
+.bk-page .bk-step-num,
+.q53-page .q51-step-label {
+  display: flex !important;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 .4rem !important;
+  color: rgba(11, 10, 9, .6) !important;
+  font-family: var(--font-display) !important;
+  font-size: .92rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.bk-page .bk-step-num b,
+.q53-page .q51-step-label b {
+  color: var(--fn-ink);
+  font-family: var(--font-numeral), var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.bk-page .bk-step-row { align-items: center !important; min-height: 54px; }
+.bk-page .bk-step-row b { font-family: var(--font-numeral), var(--font-display) !important; font-size: 1.05rem !important; font-weight: 400 !important; color: rgba(11, 10, 9, .45) !important; }
+.bk-page .bk-step-row-value { color: var(--fn-ink) !important; }
+
+/* ---------- Package cards ---------- */
+
+.bk-page .bk-pkg {
+  background: var(--fn-card) !important;
+  border: 1.5px solid var(--fn-ink) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: transform .18s ease, box-shadow .18s ease !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.bk-page .bk-pkg.is-on {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 4px 4px 0 var(--fn-ink) !important;
+}
+.bk-page .bk-pkg-price {
+  font-family: var(--font-numeral), var(--font-display) !important;
+  font-size: 2rem !important;
+  font-weight: 400 !important;
+  line-height: .95 !important;
+}
+.bk-page .bk-pkg-price small { font-family: inherit; letter-spacing: .02em; }
+.bk-page .bk-pkg-cta { background: var(--fn-ink) !important; color: var(--fn-cream) !important; border-color: var(--fn-ink) !important; }
+
+/* ---------- Extras, times, quote options: same selected state ---------- */
+
+.bk-page .bk-addon.is-on,
+.q53-page .q51-condition-grid button.is-selected,
+.q53-page .q51-concern-grid button.is-selected {
+  border: 1.5px solid var(--fn-ink) !important;
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--fn-ink) !important;
+}
+.bk-page .bk-addon,
+.q53-page .q51-condition-grid button,
+.q53-page .q51-concern-grid button { transition: transform .18s ease, box-shadow .18s ease, border-color .15s ease !important; -webkit-tap-highlight-color: transparent; }
+.bk-page .bk-addon em { font-family: var(--font-numeral), var(--font-display) !important; font-size: 1.4rem !important; font-weight: 400 !important; }
+
+.bk-page .bk-pill.is-on {
+  background: var(--fn-ink) !important;
+  border-color: var(--fn-ink) !important;
+  color: var(--fn-cream) !important;
+}
+
+.q53-page .q-audit-quick-vehicles { gap: 8px !important; }
+.q53-page .q-audit-quick-vehicles button {
+  min-height: 46px;
+  padding: 8px 12px !important;
+  border: 1.5px solid var(--fn-ink) !important;
+  font-family: var(--font-display) !important;
+  font-size: .92rem !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 700px) {
+  /* iOS zooms into fields under 16px. */
+  .bk-page input,
+  .bk-page textarea,
+  .bk-page select,
+  .q53-page input,
+  .q53-page textarea,
+  .q53-page select { font-size: 16px !important; }
+  .bk-page .bk-input { min-height: 50px !important; }
+
+  .bk-page .bk-pkg { padding: 1rem !important; gap: .4rem !important; }
+  .bk-page .bk-pkg-name { font-size: 1.7rem !important; }
+  .bk-page .bk-pkg-points span { padding: .3rem 0 !important; font-size: .94rem !important; }
+  .bk-page .bk-pkg-price { font-size: 1.85rem !important; }
+  .bk-page .bk-pkg-cta { padding: .75rem !important; }
+
+  /* Sticky bar: solid ink so it reads as the control, not more page. */
+  .bk-page .bk-bar {
+    border-top: 0 !important;
+    background: var(--fn-ink) !important;
+    color: var(--fn-cream) !important;
+    box-shadow: 0 60px 0 60px var(--fn-ink) !important;
+  }
+  .bk-page .bk-bar-sum strong { color: var(--fn-cream) !important; }
+  .bk-page .bk-bar-sum span { color: rgba(243, 237, 223, .6) !important; }
+  .bk-page .bk-bar-go { min-height: 50px !important; }
+  .bk-page .bk-bar-go:disabled {
+    border-color: rgba(243, 237, 223, .25) !important;
+    background: transparent !important;
+    color: rgba(243, 237, 223, .55) !important;
+  }
+
+  .q53-page .q-audit-quick-vehicles button { min-height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-page .bk-pkg,
+  .bk-page .bk-addon,
+  .q53-page .q51-condition-grid button,
+  .q53-page .q51-concern-grid button { transition: none !important; }
+}

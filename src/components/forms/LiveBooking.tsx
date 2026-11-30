@@ -1006,7 +1006,7 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
           </button>
         )}
         <div className="bk-step-body" hidden={!isActive}>
-          <p className="bk-step-num">{number} / {STEP_LABEL[step]}</p>
+          <p className="bk-step-num"><b>{number}</b>{STEP_LABEL[step]}</p>
           <h2 className="bk-q">{title}</h2>
           {content}
           {stepError?.step === step && <p className="bk-error" role="alert">{stepError.message}</p>}
