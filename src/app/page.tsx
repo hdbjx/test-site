@@ -15,6 +15,7 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { PersonalizedHeroTitle } from "@/components/PersonalizedHeroTitle";
 import { HeroVehicleField } from "@/components/vehicle/HeroVehicleField";
 import { site } from "@/data/site";
+import "@/styles/home-calm.css";
 import { reviews } from "@/data/reviews";
 import { paintServices } from "@/data/paint";
 import { detailPlusMinimum } from "@/data/detailplus";
@@ -109,7 +110,7 @@ export default async function Home() {
             <figure className="v29-shot v29-shot-d" data-v29-tilt><Photo id="hq-mobile-rig-fleet" sizes="52vw" fill /></figure>
             <div className="v29-work-end">
               <p>REAL DRIVEWAYS,</p><p>REAL CREW,</p><strong>EVERY DETAIL.</strong>
-              <Link href="/our-work">See the full archive ↗</Link>
+              <Link href="/our-work">See the full archive →</Link>
             </div>
           </div>
         </div>
@@ -168,7 +169,7 @@ export default async function Home() {
               <div className="v41-care-card-copy">
                 <h3>BRING BACK{" "}<br />THE GLOSS.</h3>
                 <p>Correction and protection for paint that deserves more than a wash. From {usd(paintFrom)}.</p>
-                <strong>Explore paint care ↗</strong>
+                <strong>Explore paint care →</strong>
               </div>
             </Link>
 
@@ -178,7 +179,7 @@ export default async function Home() {
               <div className="v41-care-card-copy">
                 <h3>STAY CLEAN,{" "}<br />SKIP THE RESET.</h3>
                 <p>Recurring maintenance built around how often you actually drive. From {usd(detailPlusMinimum)} a visit.</p>
-                <strong>Explore Detail+ ↗</strong>
+                <strong>Explore Detail+ →</strong>
               </div>
             </Link>
           </div>
@@ -190,7 +191,7 @@ export default async function Home() {
         <div className="v29-close-shade" />
         <div className="v29-shell v29-close-inner">
           <h2 id="v29-close-title">LIFE’S GOOD{" "}<br /><span>IN A CLEAN CAR.</span></h2>
-          <TrackedLink href="/book" event="book_click" params={{ location: "home_v29_close" }} className="v29-close-cta" data-v29-magnetic>Book a detail <span>↗</span></TrackedLink>
+          <TrackedLink href="/book" event="book_click" params={{ location: "home_v29_close" }} className="v29-close-cta" data-v29-magnetic>Book a detail <span>→</span></TrackedLink>
         </div>
       </section>
     </>
