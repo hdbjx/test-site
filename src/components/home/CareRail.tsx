@@ -17,8 +17,8 @@ export type CareCard = {
 
 /**
  * Home "What else we do" rail.
- * Desktop: the section pins while vertical scroll slides the cards sideways; scroll speed nudges
- * each card up or down (alternating) and they settle back when you stop.
+ * Desktop: the section pins while vertical scroll slides the cards sideways. Cards sit angled in a
+ * perspective stage; scroll speed tilts them harder and ripples them in depth, then they settle.
  * Phones: a native swipe row with the same speed-linked nudge. Reduced motion: plain swipe row.
  */
 export function CareRail({ cards }: { cards: CareCard[] }) {
@@ -75,10 +75,15 @@ export function CareRail({ cards }: { cards: CareCard[] }) {
       lastPos = pos;
       vel += (delta - vel) * 0.18;
       if (!reduce.matches) {
+        // Velocity-driven 3D tilt with a staggered depth ripple (cards rest angled, tilt harder with speed).
         const v = Math.max(-40, Math.min(40, vel));
+        const base = pinned ? -20 : -8;
+        const progress = overflow > 0 ? -pos / overflow : track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth);
         items.forEach((el, i) => {
-          const dir = i % 2 ? 1 : -1;
-          el.style.transform = `translate3d(0,${(v * 0.9 * dir).toFixed(2)}px,0) rotate(${(v * 0.06 * dir).toFixed(3)}deg)`;
+          const rotateY = base + v * 0.6;
+          const rotateX = v * 0.3;
+          const z = Math.sin(i * 0.8 + progress * 10) * Math.abs(v) * 2;
+          el.style.transform = `translateZ(${z.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) rotateX(${rotateX.toFixed(2)}deg)`;
           const ph = photos[i];
           if (ph) ph.style.transform = `translate3d(${(v * -0.6).toFixed(2)}px,0,0) scale(1.08)`;
         });
@@ -117,7 +122,7 @@ export function CareRail({ cards }: { cards: CareCard[] }) {
                 <div className="cr-photo"><Photo id={c.photo} sizes="(max-width: 900px) 82vw, 34vw" fill /></div>
                 <span className="cr-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 <div className="cr-copy">
-                  <h3>{c.title[0]}{" "}<br />{c.title[1]}</h3>
+                  <h3>{c.title[0]}{c.title[1] && <>{" "}<br />{c.title[1]}</>}</h3>
                   <p>{c.body}</p>
                   <div className="cr-foot">
                     {c.price ? (

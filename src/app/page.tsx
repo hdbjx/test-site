@@ -158,10 +158,10 @@ export default async function Home() {
 
       <CareRail
         cards={[
-          { href: "/paint-correction", photo: "hq-black-suv-finished", title: ["BRING BACK", "THE GLOSS."], body: "Swirls and light scratches polished out, then protected.", price: { from: usd(paintFrom) }, link: "Paint correction" },
-          { href: "/ceramic", photo: "hq-white-ioniq-front", title: ["LOCK", "IT IN."], body: "A 2-year ceramic coating over corrected paint. Water beads off and dirt rinses away easier.", price: { from: usd(ceramicFrom) }, link: "Ceramic coating" },
-          { href: "/detailplus", photo: "hq-technician-window-detail", title: ["STAY CLEAN,", "SKIP THE RESET."], body: "We come back on a schedule you pick, weekly up to every three months.", price: { from: usd(detailPlusMinimum), unit: "a visit" }, link: "Detail+" },
-          { href: "/gift-cards", photo: "crew-shirt-van", title: ["GIVE A", "CLEAN CAR."], body: "Pick an amount or a detail for their car. We email it to you or straight to them.", priceNote: "Any amount", link: "Gift cards" },
+          { href: "/paint-correction", photo: "hq-black-suv-finished", title: ["PAINT", "CORRECTION"], body: "Swirls and light scratches polished out, then protected.", price: { from: usd(paintFrom) }, link: "See options" },
+          { href: "/ceramic", photo: "hq-white-ioniq-front", title: ["CERAMIC", "COATING"], body: "A 2-year coating over corrected paint. Water beads off and dirt rinses away easier.", price: { from: usd(ceramicFrom) }, link: "See options" },
+          { href: "/detailplus", photo: "hq-technician-window-detail", title: ["DETAIL+", ""], body: "Recurring details on a schedule you pick, weekly up to every three months.", price: { from: usd(detailPlusMinimum), unit: "a visit" }, link: "See plans" },
+          { href: "/gift-cards", photo: "crew-shirt-van", title: ["GIFT", "CARDS"], body: "Pick an amount or a detail for their car. We email it to you or straight to them.", priceNote: "Any amount", link: "Buy one" },
         ]}
       />
 

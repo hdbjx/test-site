@@ -57,12 +57,13 @@
 .cr-head h2 em { color: #ffd9bf; font-style: normal; }
 .cr-head p { max-width: 30rem; margin: 0 0 .4rem; color: rgba(243, 237, 223, .86); font-size: 1.05rem; line-height: 1.5; }
 
-.cr-viewport { position: relative; }
+.cr-viewport { position: relative; perspective: 1400px; perspective-origin: 50% 50%; }
 .cr-track {
   display: flex;
   gap: clamp(14px, 1.8vw, 26px);
   padding-left: max(clamp(18px, 4vw, 56px), calc((100vw - 1320px) / 2));
   padding-right: clamp(18px, 4vw, 56px);
+  transform-style: preserve-3d;
   will-change: transform;
 }
 
@@ -81,6 +82,8 @@
   color: #f3eddf !important;
   text-decoration: none;
   box-shadow: 0 30px 60px -30px rgba(40, 10, 12, .65);
+  transform: rotateY(-20deg);
+  will-change: transform;
   transition: box-shadow .25s ease;
 }
 .cr-card:hover { box-shadow: 0 34px 70px -28px rgba(40, 10, 12, .8); }
@@ -155,8 +158,15 @@
 .cr:not(.is-pinned) .cr-card { scroll-snap-align: start; }
 
 @media (max-width: 899px) {
+  .cr-viewport { perspective: 1100px; }
+  .cr-card { transform: rotateY(-8deg); }
   .cr-head { grid-template-columns: 1fr; }
   .cr-head h2 { font-size: clamp(3.2rem, 14vw, 4.6rem); }
   .cr-card { width: min(82vw, 380px); height: 500px; min-height: 0; }
   .cr-copy h3 { font-size: clamp(2.4rem, 11vw, 3rem); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-card { transform: none !important; }
+}
+.cr:not(.is-pinned) .cr-track { perspective: 1100px; }
