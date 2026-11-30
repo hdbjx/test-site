@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HomeArtMotion } from "@/components/HomeArtMotion";
 import { XmasOrnaments } from "@/components/christmas/XmasOrnaments"; // CHRISTMAS
+import { XmasLights } from "@/components/christmas/XmasLights"; // CHRISTMAS
 import { XMAS_TAPE } from "@/components/christmas/tape"; // CHRISTMAS
 import { HomeBookingFlow } from "@/components/HomeBookingFlow";
 import { CurvedTape } from "@/components/CurvedTape";
@@ -110,6 +111,7 @@ export default async function Home() {
       </section>
 
       <section className="v37-story" data-header-tone="light" data-v29-story data-v29-scene="story" aria-labelledby="v37-story-title">
+        <XmasLights /> {/* CHRISTMAS */}
         <div className="v29-shell v37-story-inner">
           <h2 id="v37-story-title" className="v37-story-title">
             <span>BUILT BY STUDENTS,{" "}</span>

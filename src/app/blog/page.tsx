@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { BlogBrowser } from "@/components/journal/BlogBrowser";
+import { XmasLights } from "@/components/christmas/XmasLights"; // CHRISTMAS
 import { categoryTone } from "@/components/journal/PostCard";
 import { formatDate, getAllPosts } from "@/lib/blog";
 import { collectionSchema, pageMetadata } from "@/lib/seo";
@@ -21,6 +22,7 @@ export default function BlogIndex() {
   return (
     <div className="jr">
       <section className="jr-mast" data-header-tone="light">
+        <XmasLights edge="bottom" /> {/* CHRISTMAS */}
         <div className="jr-shell jr-mast-grid">
           <div>
             <p className="jr-eyebrow">Shine On <span>/ The Every Detail journal</span></p>

@@ -1320,3 +1320,326 @@
     animation: none;
   }
 }
+
+/* ---------- Vehicle form ---------- */
+.acct-vform {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 4px;
+  background: var(--a-card);
+  box-shadow: 0 0 0 1px var(--a-line), 0 22px 50px rgb(40 20 14 / 0.08);
+}
+
+.acct-garage ~ .acct-vform {
+  margin-top: 1rem;
+}
+
+.acct-vform-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--a-line);
+}
+
+.acct-vform-head h3 {
+  margin: 0.5rem 0 0;
+  font: 700 clamp(1.4rem, 2.4vw, 1.8rem)/1 var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.acct-vform-close {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--a-paper-2);
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--a-ink);
+  cursor: pointer;
+}
+
+.acct-vform-close:hover {
+  background: #e0d6c2;
+}
+
+.acct-vform-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.acct-vform-row-ymm {
+  grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 1.3fr);
+}
+
+.acct-vform-row:not(.acct-vform-row-ymm) {
+  max-width: 22rem;
+}
+
+.acct-field {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.acct-field-label,
+.acct-vform-group legend {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font: 800 0.66rem/1.2 var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--a-ink);
+}
+
+.acct-field-label em,
+.acct-vform-group legend span {
+  font: 500 0.78rem/1.2 var(--font-body);
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--a-muted);
+}
+
+.acct-field input,
+.acct-field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgb(11 10 9 / 0.2);
+  border-radius: 3px;
+  background: #fff;
+  font: 500 1rem/1.4 var(--font-body);
+  color: var(--a-ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.acct-field textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+.acct-field input::placeholder,
+.acct-field textarea::placeholder {
+  color: rgb(11 10 9 / 0.32);
+}
+
+.acct-field input:hover,
+.acct-field textarea:hover {
+  border-color: rgb(11 10 9 / 0.4);
+}
+
+.acct-field input:focus,
+.acct-field textarea:focus {
+  outline: none;
+  border-color: var(--a-ink);
+  box-shadow: 0 0 0 3px rgb(213 104 101 / 0.28);
+}
+
+.acct-vform-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.acct-vform-group legend {
+  margin-bottom: 0.7rem;
+  padding: 0;
+}
+
+/* Size cards */
+.acct-size-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.acct-size {
+  position: relative;
+  cursor: pointer;
+}
+
+.acct-size input,
+.acct-seg input,
+.acct-switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.acct-size > span {
+  display: grid;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgb(11 10 9 / 0.18);
+  border-radius: 3px;
+  background: #fff;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.acct-size strong {
+  font: 700 0.95rem/1.15 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.acct-size small {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--a-muted);
+}
+
+.acct-size:hover > span {
+  border-color: rgb(11 10 9 / 0.4);
+}
+
+.acct-size input:checked + span {
+  border-color: var(--a-ink);
+  background: var(--a-ink);
+  color: var(--a-paper);
+}
+
+.acct-size input:checked + span small {
+  color: rgb(243 237 223 / 0.65);
+}
+
+.acct-size input:focus-visible + span,
+.acct-seg input:focus-visible + span,
+.acct-switch input:focus-visible + .acct-switch-track {
+  box-shadow: 0 0 0 3px rgb(213 104 101 / 0.4);
+}
+
+/* Segmented choice */
+.acct-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 4px;
+  background: var(--a-paper-2);
+}
+
+.acct-seg label {
+  position: relative;
+  cursor: pointer;
+}
+
+.acct-seg span {
+  display: grid;
+  place-items: center;
+  min-width: 5.5rem;
+  min-height: 2.6rem;
+  padding: 0 1rem;
+  border-radius: 3px;
+  font: 700 0.86rem/1 var(--font-display);
+  color: var(--a-muted);
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.acct-seg label:hover span {
+  color: var(--a-ink);
+}
+
+.acct-seg input:checked + span {
+  background: #fff;
+  color: var(--a-ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(11 10 9 / 0.08);
+}
+
+/* Main-vehicle switch */
+.acct-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.acct-switch-track {
+  position: relative;
+  flex: 0 0 auto;
+  width: 2.9rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: rgb(11 10 9 / 0.2);
+  transition: background 0.2s;
+}
+
+.acct-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.acct-switch input:checked + .acct-switch-track {
+  background: var(--a-red-deep);
+}
+
+.acct-switch input:checked + .acct-switch-track::after {
+  transform: translateX(1.2rem);
+}
+
+.acct-switch strong {
+  display: block;
+  font: 700 0.98rem/1.2 var(--font-display);
+}
+
+.acct-switch small {
+  font-size: 0.84rem;
+  color: var(--a-muted);
+}
+
+.acct-vform-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--a-line);
+}
+
+@media (max-width: 720px) {
+  .acct-vform-row-ymm {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .acct-vform-row-ymm > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .acct-size-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .acct-seg {
+    display: flex;
+  }
+
+  .acct-seg label {
+    flex: 1;
+  }
+
+  .acct-seg span {
+    min-width: 0;
+    padding: 0 0.5rem;
+  }
+
+  .acct-vform-foot .acct-btn {
+    flex: 1;
+  }
+}

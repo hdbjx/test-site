@@ -1,4 +1,5 @@
 import { TrackedLink } from "./TrackedLink";
+import { XmasLights } from "@/components/christmas/XmasLights"; // CHRISTMAS
 import { CtaNextOpening } from "@/components/journey/CtaNextOpening";
 
 type Props = {
@@ -16,6 +17,7 @@ export function CtaBand({
 }: Props) {
   return (
     <section className="site-cta-band" data-header-tone="light">
+      <XmasLights /> {/* CHRISTMAS */}
       <div className="site-cta-word" aria-hidden="true">CLEAN CAR / GOOD DAY / CLEAN CAR / GOOD DAY</div>
       <div className="container-ed site-cta-inner">
         <div>

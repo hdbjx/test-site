@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LiveJobPortal } from "@/components/account/LiveJobPortal";
+import { XmasLights } from "@/components/christmas/XmasLights"; // CHRISTMAS
 import type { PortalJob } from "@/lib/client-portal";
 import { ProfileForm } from "@/components/account/ProfileForm";
 import { VehicleManager } from "@/components/account/VehicleManager";
@@ -96,6 +97,7 @@ export default async function AccountPage() {
       </section>
 
       <main className="acct-main" data-header-tone="ink">
+        <XmasLights /> {/* CHRISTMAS */}
         <div className="acct-shell acct-grid">
           <div className="acct-col">
             <section className="acct-section">

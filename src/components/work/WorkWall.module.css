@@ -68,7 +68,8 @@
 
 .chips {
   position: sticky;
-  top: 64px;
+  /* Clear the floating desktop header (logo + pill + menu end ~114px). */
+  top: 120px;
   z-index: 3;
   display: flex;
   gap: 0.5rem;
@@ -76,8 +77,10 @@
   padding: 0.75rem 20px;
   overflow-x: auto;
   scrollbar-width: none;
-  background: color-mix(in srgb, var(--ww-paper) 92%, transparent);
-  backdrop-filter: blur(8px);
+  /* Solid, full-bleed bar so photos never show through or beside it. */
+  background: var(--ww-paper);
+  box-shadow: 0 0 0 100vmax var(--ww-paper), 0 1px 0 100vmax rgba(11, 10, 9, 0.1);
+  clip-path: inset(0 -100vmax -1px);
 }
 
 .chips::-webkit-scrollbar {

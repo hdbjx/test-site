@@ -1,11 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { vehicleIdFromSize, vehicles } from "@/data/services";
 import type { GarageVehicle } from "@/lib/supabase/account";
 import { supabaseBrowser } from "@/lib/supabase/browser";
-import { FormError, SelectField, TextArea, TextField } from "@/components/forms/parts";
+import { FormError } from "@/components/forms/parts";
 
 const name = (v: GarageVehicle) => [v.year, v.make, v.model].filter(Boolean).join(" ") || "Vehicle";
 const sizeLabel = (s: string | null) => vehicles.find((v) => v.id === vehicleIdFromSize(s))?.label;
@@ -41,45 +41,90 @@ function VehicleForm({ vehicle, onDone }: { vehicle?: GarageVehicle; onDone: () 
     router.refresh();
   }
 
+  const sizeId = vehicleIdFromSize(vehicle?.vehicle_size) ?? "";
+  const title = vehicle ? `Edit ${name(vehicle)}` : "Add a vehicle";
+
   return (
-    <form onSubmit={onSubmit} noValidate className="acct-car-form space-y-5">
-      <div className="grid grid-cols-[5.5rem_1fr] gap-3 sm:grid-cols-[6.5rem_1fr_1fr]">
-        <TextField label="Year" name="year" inputMode="numeric" maxLength={4} optional defaultValue={vehicle?.year ?? ""} />
-        <TextField label="Make" name="make" defaultValue={vehicle?.make ?? ""} />
-        <div className="col-span-2 sm:col-span-1">
-          <TextField label="Model" name="model" defaultValue={vehicle?.model ?? ""} />
-        </div>
+    <form onSubmit={onSubmit} noValidate className="acct-vform">
+      <header className="acct-vform-head">
+        <div><p className="acct-kicker">Garage</p><h3>{title}</h3></div>
+        <button type="button" className="acct-vform-close" onClick={onDone} aria-label="Close">×</button>
+      </header>
+
+      <div className="acct-vform-row acct-vform-row-ymm">
+        <Field label="Year" optional><input name="year" inputMode="numeric" maxLength={4} placeholder="2024" defaultValue={vehicle?.year ?? ""} /></Field>
+        <Field label="Make"><input name="make" placeholder="Ford" required defaultValue={vehicle?.make ?? ""} /></Field>
+        <Field label="Model"><input name="model" placeholder="F-150 Lightning" required defaultValue={vehicle?.model ?? ""} /></Field>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <SelectField label="Size" name="size" defaultValue={vehicleIdFromSize(vehicle?.vehicle_size) ?? ""} hint="Sets your price.">
-          <option value="" disabled>
-            Choose one
-          </option>
+
+      <fieldset className="acct-vform-group">
+        <legend>Size <span>Sets your price</span></legend>
+        <div className="acct-size-grid">
           {vehicles.map((v) => (
-            <option key={v.id} value={v.id}>
-              {v.label} ({v.hint.toLowerCase()})
-            </option>
+            <label key={v.id} className="acct-size">
+              <input type="radio" name="size" value={v.id} defaultChecked={sizeId === v.id} required />
+              <span><strong>{v.label}</strong><small>{v.hint}</small></span>
+            </label>
           ))}
-        </SelectField>
-        <TextField label="Color" name="color" optional defaultValue={vehicle?.color ?? ""} />
+        </div>
+      </fieldset>
+
+      <div className="acct-vform-row">
+        <Field label="Color" optional><input name="color" placeholder="White" defaultValue={vehicle?.color ?? ""} /></Field>
       </div>
-      <TextField label="Pets in the car?" name="pet_hair" optional defaultValue={vehicle?.pet_hair ?? ""} hint="e.g. golden retriever, rides in the back" />
-      <TextField label="Any odors?" name="odor_issues" optional defaultValue={vehicle?.odor_issues ?? ""} />
-      <TextArea label="Spots we should know about" name="problem_areas" optional defaultValue={vehicle?.problem_areas ?? ""} hint="Stains, scratches, a seat that gets the most use." />
-      <label className="flex items-center gap-3">
-        <input type="checkbox" name="is_primary" defaultChecked={vehicle?.is_primary} className="h-5 w-5 accent-[var(--color-red)]" />
-        <span>Main vehicle (selected first when you book)</span>
+
+      <Choice name="pet_hair" label="Pet hair" note="How much hair is in the car on a normal day" options={PET_LEVELS} value={vehicle?.pet_hair} />
+      <Choice name="odor_issues" label="Odors" note="Smoke, pets, spills, anything that lingers" options={ODOR_LEVELS} value={vehicle?.odor_issues} />
+
+      <Field label="Spots we should know about" optional>
+        <textarea name="problem_areas" rows={3} placeholder="Stains, scratches, the seat that gets the most use" defaultValue={vehicle?.problem_areas ?? ""} />
+      </Field>
+
+      <label className="acct-switch">
+        <input type="checkbox" name="is_primary" defaultChecked={vehicle?.is_primary} />
+        <span className="acct-switch-track" aria-hidden="true" />
+        <span><strong>Main vehicle</strong><small>Picked first when you book</small></span>
       </label>
+
       <FormError message={error} />
-      <div className="flex flex-wrap gap-3">
-        <button type="submit" disabled={busy} className="btn btn-primary btn-sm disabled:opacity-60">
-          {busy ? "Saving…" : "Save vehicle"}
-        </button>
-        <button type="button" onClick={onDone} className="btn btn-secondary btn-sm">
-          Cancel
-        </button>
-      </div>
+      <footer className="acct-vform-foot">
+        <button type="button" onClick={onDone} className="acct-btn acct-btn-ghost">Cancel</button>
+        <button type="submit" disabled={busy} className="acct-btn acct-btn-ink">{busy ? "Saving…" : "Save vehicle"}</button>
+      </footer>
     </form>
+  );
+}
+
+const PET_LEVELS = ["None", "Light", "Moderate", "Heavy"];
+const ODOR_LEVELS = ["None", "Light", "Strong"];
+
+function Field({ label, optional, children }: { label: string; optional?: boolean; children: ReactNode }) {
+  return (
+    <label className="acct-field">
+      <span className="acct-field-label">{label}{optional && <em>Optional</em>}</span>
+      {children}
+    </label>
+  );
+}
+
+/** Segmented choice. Keeps any value the crew typed in the Team App that isn't one of the presets. */
+function Choice({ name, label, note, options, value }: { name: string; label: string; note: string; options: string[]; value?: string | null }) {
+  const current = (value ?? "").trim();
+  const match = options.find((o) => o.toLowerCase() === current.toLowerCase());
+  const all = current && !match ? [...options, current] : options;
+  const selected = match ?? (current || "");
+  return (
+    <fieldset className="acct-vform-group">
+      <legend>{label} <span>{note}</span></legend>
+      <div className="acct-seg" role="radiogroup">
+        {all.map((o) => (
+          <label key={o}>
+            <input type="radio" name={name} value={o} defaultChecked={selected === o} />
+            <span>{o}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 

@@ -8,6 +8,7 @@ import { footerServiceLinks, moreNav, primaryNav } from "@/data/navigation";
 import { site } from "@/data/site";
 import { GoogleMapsAttribution, LiveReviewCount } from "./GoogleReviewStats";
 import { TrackedLink } from "./TrackedLink";
+import { XmasLights } from "@/components/christmas/XmasLights"; // CHRISTMAS
 
 export function Footer() {
   const pathname = usePathname();
@@ -31,6 +32,7 @@ export function Footer() {
   }
   return (
     <footer className="site-footer" data-header-tone="light">
+      <XmasLights /> {/* CHRISTMAS */}
       <div className="container-ed site-footer-grid">
         <div className="site-footer-brand">
           <Image src="/brand/every-detail-logo.png" alt="Every Detail" width={1000} height={1000} />

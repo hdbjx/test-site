@@ -20,6 +20,7 @@ Everything Christmas lives in three places:
 - Header logo (every page): Santa hat, CSS only in `christmas.css`
 - About page: Santa hats on the leads and Tier 3 techs, elf hats on everyone else, on their heads — CSS only in `christmas.css` (keys off each card's `data-role`), images in `public/christmas/`
 - Hat components: `SantaHat` and `ElfHat` in `Hats.tsx`
+- Light strands (`XmasLights`, twinkling, assets `lights-strand.svg` / `lights-glow-a.svg` / `lights-glow-b.svg`): top of the footer (every page), top of the CTA band, homepage "Built by students", bottom of the blog masthead, top of the account page. Tagged `CHRISTMAS` lines in `Footer.tsx`, `CtaBand.tsx`, `src/app/page.tsx`, `src/app/blog/page.tsx`, `src/app/account/page.tsx`; CSS in `christmas.css`.
 
 - Open menu: frost-green labels, "Holiday" tag on Gift Cards, snow on Book a detail, a strand of lights along the bottom (`light-strand.svg` / `light-glow.svg`) — CSS in `christmas.css`, snow target in `SnowCaps.tsx`
 - Gift Cards page: pine hero, "Holiday edition" kicker, ribbon + bow on every card face (`bow.svg`), green accents, light strand on the rewards band, snow on Continue to payment — CSS in `christmas.css`

@@ -237,3 +237,19 @@ section[class*="gift-module__"][class*="__rewards"]::before{
 .xmas-note-gift{display:inline-block;margin-top:.6rem;color:var(--xmas-pine);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .xmas-note-gift:hover{color:var(--xmas-pine-deep)}
 .xmas-snowburst{position:fixed;inset:0;width:100vw;height:100vh;z-index:70;pointer-events:none}
+
+/* ───────── Light strands (XmasLights.tsx) ─────────
+   Footer, CTA band, homepage "Built by students", blog masthead and the account page. */
+.xmas-lights{position:absolute;left:0;right:0;height:52px;z-index:4;pointer-events:none;overflow:hidden}
+.xmas-lights[data-edge="top"]{top:-5px}
+.xmas-lights[data-edge="bottom"]{bottom:6px}
+.xmas-lights > span{position:absolute;inset:0;background:0 0/320px 52px repeat-x}
+.xmas-lights-strand{background-image:url(/christmas/lights-strand.svg)!important}
+.xmas-lights-glow{mix-blend-mode:screen}
+.xmas-lights-glow-a{background-image:url(/christmas/lights-glow-a.svg)!important;animation:xmas-twinkle 2.4s ease-in-out infinite alternate}
+.xmas-lights-glow-b{background-image:url(/christmas/lights-glow-b.svg)!important;animation:xmas-twinkle 2.4s ease-in-out -1.2s infinite alternate}
+@keyframes xmas-twinkle{from{opacity:.2}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.xmas-lights-glow{animation:none!important;opacity:.75}}
+@media(max-width:640px){.xmas-lights > span{background-size:256px 41.6px}.xmas-lights{height:42px}}
+/* hosts */
+.site-footer,.site-cta-band,.v37-story,.jr-mast,.acct-main{position:relative}
