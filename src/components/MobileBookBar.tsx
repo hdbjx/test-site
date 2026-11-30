@@ -57,7 +57,7 @@ export function MobileBookBar() {
         className="home-book-bar-cta"
         tabIndex={visible ? undefined : -1}
       >
-        Book a detail <span aria-hidden="true">→</span>
+        Book a detail <span aria-hidden="true">↗</span>
       </TrackedLink>
     </div>
   );

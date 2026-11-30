@@ -151,7 +151,7 @@ export function HeroVehicleField() {
           ) : null
         ) : returning ? (
           <TrackedLink href="/book" event="book_click" params={bookParams} className={styles.primary} data-v29-magnetic>
-            Book my {name} <span aria-hidden="true">→</span>
+            Book my {name} <span aria-hidden="true">↗</span>
           </TrackedLink>
         ) : (
           <button type="button" className={styles.primary} onClick={seePrices} data-v29-magnetic>
@@ -167,11 +167,11 @@ export function HeroVehicleField() {
           </button>
         ) : (
           <TrackedLink href="/book" event="book_click" params={bookParams} className={styles.ghost} data-v29-magnetic>
-            {set ? <>Book my {name}</> : "Book a detail"} <span aria-hidden="true">→</span>
+            {set ? <>Book my {name}</> : "Book a detail"} <span aria-hidden="true">↗</span>
           </TrackedLink>
         )}
         <TrackedLink href="/get-a-quote" event="quote_start" params={{ location: "home_v29_hero" }} className={styles.ghost} data-v29-magnetic>
-          <span>{!set ? <span className={styles.ghostPre}>Not sure? </span> : null}Find my detail</span> <span aria-hidden="true">→</span>
+          <span>{!set ? <span className={styles.ghostPre}>Not sure? </span> : null}Find my detail</span> <span aria-hidden="true">↗</span>
         </TrackedLink>
       </div>
     </div>

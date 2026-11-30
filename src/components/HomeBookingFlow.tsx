@@ -183,7 +183,7 @@ export function HomeBookingFlow() {
                     <NextOpeningNote service={service} vehicle={vehicle} location="home_flow" />
                   </div>
                   <div className="v15-result-price"><span>Total</span><strong>{usd(quote.price)}</strong></div>
-                  <TrackedLink href={siteVehicle ? `/book?service=${service}` : bookingHref(vehicle!, service)} event="book_click" params={{ location: "home_flow", vehicle: vehicle ?? undefined, service: service ?? undefined }} className="btn btn-primary v15-continue" onClick={() => service && setServiceIntent(service)}>Choose a time →</TrackedLink>
+                  <TrackedLink href={siteVehicle ? `/book?service=${service}` : bookingHref(vehicle!, service)} event="book_click" params={{ location: "home_flow", vehicle: vehicle ?? undefined, service: service ?? undefined }} className="btn btn-primary v15-continue" onClick={() => service && setServiceIntent(service)}>Choose a time ↗</TrackedLink>
                 </>
               )}
             </div>
@@ -220,6 +220,7 @@ export function HomeBookingFlow() {
               </span>
               <span className={`v15-service-detail ${s.id === "maintenance" ? "is-maintenance" : ""}`}>{meta.detail}</span>
               {s.recommended && <span className="v15-most">Most booked</span>}
+              <span className="v15-arrow">↗</span>
             </button>
           );
         })}
