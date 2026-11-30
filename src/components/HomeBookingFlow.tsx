@@ -193,7 +193,6 @@ export function HomeBookingFlow() {
 
       <div className="v15-service-label">
         <span>{service ? "Change your detail" : "Choose your detail"}</span>
-        <span>Tap one to continue</span>
       </div>
 
       <div className="v15-services" role="radiogroup" aria-label="Choose a detailing service">

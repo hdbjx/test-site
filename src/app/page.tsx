@@ -133,14 +133,12 @@ export default async function Home() {
             <div className="v41-proof-rail" data-v41-proof-rail>
               <div className="v38-proof-count v41-proof-count">
                 <strong><AnimatedReviewCount /></strong>
-                <span>FIVE-STAR REVIEWS</span>
-                <small>REAL CUSTOMERS, REAL CARS.</small>
+                <span>five-star reviews on Google</span>
               </div>
 
               <div className="v38-proof-reviews v41-proof-reviews" aria-label="Customer review highlights">
                 {proofReviews.map((review, index) => (
                   <article key={review.author} className={`v38-proof-review v38-proof-review-${index + 1} v41-proof-review`}>
-                    <span className="v41-proof-index">0{index + 1}</span>
                     <p>“{review.quote}”</p>
                     <footer>{review.author}</footer>
                   </article>
@@ -154,7 +152,6 @@ export default async function Home() {
       <section className="v41-care" data-header-tone="ink" data-v29-scene="beyond" aria-labelledby="v41-care-title">
         <div className="v29-shell v41-care-inner">
           <div className="v41-care-heading">
-            <span>AFTER THE RESET</span>
             <h2 id="v41-care-title">KEEP THE CAR{" "}<br /><em>FEELING RIGHT.</em></h2>
             <p>Protect the finish, or keep the whole car on a regular clean cycle. Two different jobs. One cleaner way to own a car.</p>
           </div>
@@ -163,7 +160,6 @@ export default async function Home() {
             <Link href="/paint-correction" className="v41-care-card v41-care-card-paint" data-header-tone="light">
               <div className="v41-care-card-image"><Photo id="hq-black-suv-finished" sizes="(max-width: 900px) 100vw, 58vw" fill /></div>
               <div className="v41-care-card-shade" />
-              <div className="v41-care-card-top"><span>01</span><b>PAINT CARE</b></div>
               <div className="v41-care-card-copy">
                 <h3>BRING BACK{" "}<br />THE GLOSS.</h3>
                 <p>Correction and protection for paint that deserves more than a wash. From {usd(paintFrom)}.</p>
@@ -174,13 +170,11 @@ export default async function Home() {
             <Link href="/detailplus" className="v41-care-card v41-care-card-plus" data-header-tone="light">
               <div className="v41-care-card-image"><Photo id="hq-technician-window-detail" sizes="(max-width: 900px) 100vw, 42vw" fill /></div>
               <div className="v41-care-card-shade" />
-              <div className="v41-care-card-top"><span>02</span><b>DETAIL+</b></div>
               <div className="v41-care-card-copy">
                 <h3>STAY CLEAN,{" "}<br />SKIP THE RESET.</h3>
                 <p>Recurring maintenance built around how often you actually drive. From {usd(detailPlusMinimum)} a visit.</p>
                 <strong>Explore Detail+ ↗</strong>
               </div>
-              <div className="v41-care-cadence">MONTHLY • BI-WEEKLY • CUSTOM</div>
             </Link>
           </div>
         </div>

@@ -21,7 +21,6 @@ export function CtaBand({
       <div className="site-cta-word" aria-hidden="true">CLEAN CAR / GOOD DAY / CLEAN CAR / GOOD DAY</div>
       <div className="container-ed site-cta-inner">
         <div>
-          <p className="site-cta-kicker">YOUR DRIVEWAY / OUR DETAIL SHOP</p>
           <h2>{title}</h2>
           <p>{body}</p>
           <CtaNextOpening location={location} />

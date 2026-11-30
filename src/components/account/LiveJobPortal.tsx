@@ -210,7 +210,7 @@ export function LiveJobPortal({ initialJobs, initialLoadFailed = false }: { init
   if (!sorted.length) {
     return (
       <div>
-        <div className="acct-section-head"><div><p className="acct-kicker">Bookings</p><h2>Upcoming</h2></div></div>
+        <div className="acct-section-head"><h2>Upcoming</h2></div>
         {refreshError ? (
           <div className="acct-empty">
             <strong>We couldn&apos;t load your bookings.</strong>
@@ -230,7 +230,7 @@ export function LiveJobPortal({ initialJobs, initialLoadFailed = false }: { init
   return (
     <div>
       <div className="acct-section-head">
-        <div><p className="acct-kicker">Bookings</p><h2>Your detail</h2></div>
+        <h2>Your detail</h2>
         {refreshError ? <span>Live refresh paused</span> : <span className="acct-live-label"><span className="acct-live-dot" aria-hidden="true" />Updates live</span>}
       </div>
       <LaddersContext.Provider value={ladders}>

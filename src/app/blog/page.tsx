@@ -25,7 +25,6 @@ export default function BlogIndex() {
         <XmasLights edge="bottom" /> {/* CHRISTMAS */}
         <div className="jr-shell jr-mast-grid">
           <div>
-            <p className="jr-eyebrow">Shine On <span>/ The Every Detail journal</span></p>
             <h1>Car care<br />worth knowing.</h1>
           </div>
           <div className="jr-mast-side">

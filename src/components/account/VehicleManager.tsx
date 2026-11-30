@@ -47,7 +47,7 @@ function VehicleForm({ vehicle, onDone }: { vehicle?: GarageVehicle; onDone: () 
   return (
     <form onSubmit={onSubmit} noValidate className="acct-vform">
       <header className="acct-vform-head">
-        <div><p className="acct-kicker">Garage</p><h3>{title}</h3></div>
+        <h3>{title}</h3>
         <button type="button" className="acct-vform-close" onClick={onDone} aria-label="Close">×</button>
       </header>
 

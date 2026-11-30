@@ -116,7 +116,7 @@
 }
 
 .acct-hero h1 {
-  margin: 0.9rem 0 0;
+  margin: 0;
   font: 700 clamp(3.4rem, 8vw, 7rem)/0.86 var(--font-display);
   letter-spacing: -0.055em;
   text-transform: uppercase;
@@ -192,7 +192,7 @@
 }
 
 .acct-section-head h2 {
-  margin: 0.55rem 0 0;
+  margin: 0;
   font: 700 clamp(1.9rem, 3.2vw, 2.6rem)/0.92 var(--font-display);
   letter-spacing: -0.045em;
   text-transform: uppercase;
@@ -1345,7 +1345,7 @@
 }
 
 .acct-vform-head h3 {
-  margin: 0.5rem 0 0;
+  margin: 0;
   font: 700 clamp(1.4rem, 2.4vw, 1.8rem)/1 var(--font-display);
   letter-spacing: -0.035em;
 }

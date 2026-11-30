@@ -70,8 +70,6 @@ export default async function AccountPage() {
   const completedCount = jobs.filter((job) => job.status === "complete").length;
 
   const credit = (cents: number) => `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`;
-  const hour = Number(new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", hourCycle: "h23" }).format(new Date()));
-  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
 
   return (
     <div className="acct">
@@ -79,7 +77,6 @@ export default async function AccountPage() {
         <div className="acct-shell">
           <div className="acct-hero-top">
             <div>
-              <p className="acct-kicker">{greeting}</p>
               <h1>Hi, {first}.</h1>
             </div>
             <div className="acct-hero-actions">
@@ -105,13 +102,13 @@ export default async function AccountPage() {
             </section>
 
             <section className="acct-section">
-              <div className="acct-section-head"><div><p className="acct-kicker">Garage</p><h2>Your vehicles</h2></div><span>{garage.length} saved</span></div>
+              <div className="acct-section-head"><h2>Your vehicles</h2><span>{garage.length} saved</span></div>
               <VehicleManager garage={garage} />
             </section>
 
             {past.length > 0 && (
               <section className="acct-section">
-                <div className="acct-section-head"><div><p className="acct-kicker">History</p><h2>Past details</h2></div></div>
+                <div className="acct-section-head"><h2>Past details</h2></div>
                 <ol className="acct-history">
                   {past.map((job) => {
                     const d = new Date(job.scheduled_start);
