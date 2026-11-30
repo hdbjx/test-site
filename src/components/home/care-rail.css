@@ -210,3 +210,36 @@
 @media (min-width: 900px) {
   .cr:not(.is-pinned) .cr-pin { padding-bottom: calc(var(--cr-fade) * .6 + 3rem); }
 }
+
+/* ---- Fit any desktop window: the pinned frame is one screen, cards size to what's left ---- */
+.cr.is-pinned .cr-pin {
+  padding-top: max(124px, 14vh);
+  padding-bottom: max(18px, 3.5vh);
+}
+.cr.is-pinned .cr-head { flex: none; margin-bottom: clamp(1rem, 3vh, 2.6rem); }
+.cr.is-pinned .cr-head h2 { font-size: clamp(2.6rem, min(7vw, 10.5vh), 7.4rem); }
+.cr.is-pinned .cr-head p { font-size: clamp(.92rem, 1.9vh, 1.05rem); }
+.cr.is-pinned .cr-viewport { flex: 1; min-height: 0; }
+.cr.is-pinned .cr-track { height: 100%; align-items: flex-start; padding-bottom: 46px; box-sizing: border-box; }
+.cr.is-pinned .cr-card {
+  height: 100%;
+  max-height: 600px;
+  min-height: 0;
+  width: auto;
+  aspect-ratio: .92;
+  container-type: size;
+}
+.cr.is-pinned .cr-copy h3 { font-size: clamp(1.9rem, 11cqh, 3.9rem); }
+@container (max-height: 380px) {
+  .cr-copy p { display: none; }
+  .cr-foot { margin-top: .6rem; padding-top: .6rem; }
+  .cr-price { font-size: 1.9rem; }
+}
+@container (max-height: 300px) {
+  .cr-copy { padding: 1rem; }
+  .cr-num { display: none; }
+}
+@media (max-height: 640px) {
+  .cr.is-pinned .cr-head p { display: none; }
+  .cr.is-pinned .cr-head { grid-template-columns: 1fr; }
+}

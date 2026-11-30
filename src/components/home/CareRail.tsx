@@ -30,7 +30,7 @@ export function CareRail({ cards }: { cards: CareCard[] }) {
     const track = trackRef.current;
     if (!section || !track) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const wide = window.matchMedia("(min-width: 900px)");
+    const wide = window.matchMedia("(min-width: 900px) and (pointer: fine)");
     const items = Array.from(track.querySelectorAll<HTMLElement>(".cr-card"));
     const photos = items.map((el) => el.querySelector<HTMLElement>(".cr-photo"));
 
@@ -98,6 +98,20 @@ export function CareRail({ cards }: { cards: CareCard[] }) {
     };
 
     const start = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
+    // Sideways trackpad swipes / shift+wheel move the rail the same way vertical scroll does.
+    const onWheel = (e: WheelEvent) => {
+      if (!pinned) return;
+      const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+      if (!sideways) return;
+      const rect = section.getBoundingClientRect();
+      const travel = section.offsetHeight - window.innerHeight;
+      const atStart = rect.top >= -1 && sideways < 0;
+      const atEnd = -rect.top >= travel - 1 && sideways > 0;
+      if (rect.top > 1 || -rect.top > travel + 1 || atStart || atEnd) return;
+      e.preventDefault();
+      window.scrollBy({ top: sideways, behavior: "instant" as ScrollBehavior });
+    };
+    section.addEventListener("wheel", onWheel, { passive: false });
     const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); }, { rootMargin: "200px 0px" });
     io.observe(section);
     measure();
@@ -107,6 +121,7 @@ export function CareRail({ cards }: { cards: CareCard[] }) {
     wide.addEventListener?.("change", onResize);
     return () => {
       io.disconnect();
+      section.removeEventListener("wheel", onWheel);
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       reduce.removeEventListener?.("change", onResize);
