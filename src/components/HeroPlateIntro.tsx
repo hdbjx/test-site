@@ -17,6 +17,10 @@ import "@/styles/plate-intro.css";
 import { HERO_INTRO_BOT as BOT, HERO_INTRO_KEY as KEY, HERO_INTRO_MIN_WIDTH as MIN_WIDTH } from "@/lib/hero-intro";
 
 const INK = "#0b0a09";
+// Photo of the plate, cut out with transparent rounded corners. CHRISTMAS: it has a "DEC 26" sticker baked in — swap the image after the holidays.
+const PLATE_SRC = "/images/hero-plate.webp";
+const PLATE_RATIO = 1646 / 774;
+const PLATE_RADIUS = 62 / 1646;
 const R = (a: number, b: number) => a + Math.random() * (b - a);
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -79,7 +83,12 @@ export function HeroPlateIntro() {
 
     const run = async () => {
       await (document.fonts?.ready ?? Promise.resolve());
-      await wait(250);
+      // The plate is a photo; wait for it to decode (max 2.5s) so it never pops in half-loaded.
+      const pre = new Image();
+      pre.src = PLATE_SRC;
+      const ok = await Promise.race([pre.decode().then(() => true, () => false), wait(2500).then(() => false)]);
+      if (!ok) return skip();
+      await wait(150);
       if (cancelled) return;
       // Mark as seen only once it actually starts (React dev runs effects twice; this keeps that from eating the play).
       try { sessionStorage.setItem(KEY, "1"); } catch { /* private mode */ }
@@ -89,9 +98,7 @@ export function HeroPlateIntro() {
       const m = document.createElement("div");
       m.className = "hpi";
       m.setAttribute("aria-hidden", "true");
-      m.innerHTML = `<div class="hpi-plate"><div class="hpi-rim"></div><span class="hpi-hole hpi-h1"></span><span class="hpi-hole hpi-h2"></span><span class="hpi-hole hpi-h3"></span><span class="hpi-hole hpi-h4"></span>
-        <div class="hpi-top">DECATUR · ATLANTA</div><div class="hpi-main">MOBILE<small>DETAILING</small></div><div class="hpi-bot">WE COME TO YOU</div>
-        <div class="hpi-sticker">DEC 26</div></div><div class="hpi-sheen"></div><div class="hpi-face"></div>`; // CHRISTMAS: "DEC 26" sticker
+      m.innerHTML = `<img class="hpi-plate" src="${PLATE_SRC}" alt="" draggable="false"><div class="hpi-sheen"></div><div class="hpi-face"></div>`;
       const face = m.querySelector<HTMLElement>(".hpi-face")!;
       const clone = kicker.cloneNode(true) as HTMLElement;
       clone.classList.remove("v29-hero-kicker");
@@ -102,7 +109,8 @@ export function HeroPlateIntro() {
       const sheen = m.querySelector<HTMLElement>(".hpi-sheen")!;
 
       const W = window.innerWidth, H = window.innerHeight;
-      const PW = 480, PH = 240, s0 = 0.62, s1 = 1, s2 = Math.min((W * 0.9) / PW, (H * 0.82) / PH);
+      const PW = 480, PH = PW / PLATE_RATIO, s0 = 0.62, s1 = 1, s2 = Math.min((W * 0.9) / PW, (H * 0.82) / PH);
+      const rad = (w: number) => w * PLATE_RADIUS; // matches the photo's rounded corners
       const cx = W / 2, cy = H * 0.47;
 
       // handheld shake (individual translate/rotate props, so it doesn't fight the animated geometry)
@@ -127,8 +135,7 @@ export function HeroPlateIntro() {
       const e1 = "cubic-bezier(.2,.85,.25,1)";
       play(veil, [{ opacity: 0 }, { opacity: 0.85 }], { duration: 900, easing: "ease-out" });
       play(m, [{ opacity: 0, offset: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1 }], { duration: 1050 });
-      play(m, arc(start, c1, p1, sz0, sz1, rA, -rA * 0.35, r1, 16, 16), { duration: 1050, easing: e1 });
-      play(plate, [{ scale: s0 }, { scale: s1 }], { duration: 1050, easing: e1 });
+      play(m, arc(start, c1, p1, sz0, sz1, rA, -rA * 0.35, r1, rad(sz0.w), rad(sz1.w)), { duration: 1050, easing: e1 });
       await wait(980);
       if (cancelled) return;
 
@@ -137,12 +144,12 @@ export function HeroPlateIntro() {
       const EN = 1150, e2 = "cubic-bezier(.5,0,.2,1)";
       const p2 = { x: cx + R(-14, 14), y: H * 0.48 + R(-10, 10) };
       const c2 = { x: (p1.x + p2.x) / 2 + R(-60, 60), y: (p1.y + p2.y) / 2 + R(-40, 20) };
-      const r2 = R(-1.2, 1.2), sz2 = { w: PW * s2, h: PH * s2 }, rad2 = 16 * s2 * 0.7, bw2 = Math.round(3 * s2 * 0.7);
+      const r2 = R(-1.2, 1.2), sz2 = { w: PW * s2, h: PH * s2 }, rad2 = rad(sz2.w);
       play(veil, [{ opacity: 0.85 }, { opacity: 1 }], { duration: EN, easing: e2 });
-      play(m, arc(p1, c2, p2, sz1, sz2, r1, (r1 + r2) / 2 + R(-0.8, 0.8), r2, 16, rad2), { duration: EN, easing: e2 });
-      play(m, [{ borderWidth: "3px" }, { borderWidth: `${bw2}px` }], { duration: EN, easing: e2 });
+      play(m, arc(p1, c2, p2, sz1, sz2, r1, (r1 + r2) / 2 + R(-0.8, 0.8), r2, rad(sz1.w), rad2), { duration: EN, easing: e2 });
+      play(m, [{ boxShadow: "0 24px 50px rgba(0,0,0,.45)" }, { boxShadow: "0 40px 90px rgba(0,0,0,.55)" }], { duration: EN, easing: e2 });
       play(sheen, [{ transform: "translateX(-30%)" }, { transform: "translateX(30%)" }], { duration: EN + 600, easing: "ease-in-out" });
-      await play(plate, [{ scale: s1 }, { scale: s2 }], { duration: EN, easing: e2 }).finished.catch(() => {});
+      await wait(EN);
       await wait(R(320, 460));
       if (cancelled) return;
 
@@ -155,9 +162,13 @@ export function HeroPlateIntro() {
       const c3 = { x: (p2.x + p3.x) / 2 + R(-140, 140), y: Math.min(p2.y, p3.y) - R(20, 90) };
       play(veil, [{ opacity: 1 }, { opacity: 0 }], { duration: D, easing: e3 });
       play(m, arc(p2, c3, p3, sz2, { w: tr.width, h: tr.height }, r2, R(-4, 4), 0, rad2, 0), { duration: D, easing: e3 });
-      play(m, [{ borderWidth: `${bw2}px`, boxShadow: "0 40px 90px rgba(0,0,0,.55)" }, { borderWidth: "1.5px", boxShadow: `3px 3px 0 ${INK}` }], { duration: D, easing: e3 });
-      const sEnd = tr.width / PW;
-      play(plate, [{ scale: s2, opacity: 1 }, { scale: s2 * 0.8, opacity: 1, offset: 0.18 }, { scale: (s2 + sEnd) / 2, opacity: 0, offset: 0.5 }, { scale: sEnd, opacity: 0 }], { duration: D, easing: e3 });
+      // the photo fades to a plain cream plate, which squares off into the tag (border + hard shadow land with it)
+      play(m, [
+        { borderWidth: "0px", backgroundColor: "rgba(243,237,223,0)", boxShadow: "0 40px 90px rgba(0,0,0,.55)" },
+        { borderWidth: "0px", backgroundColor: "rgba(243,237,223,1)", offset: 0.35 },
+        { borderWidth: "1.5px", backgroundColor: "rgba(243,237,223,1)", boxShadow: `3px 3px 0 ${INK}` },
+      ], { duration: D, easing: e3 });
+      play(plate, [{ opacity: 1 }, { opacity: 1, offset: 0.15 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], { duration: D, easing: e3 });
       play(sheen, [{ opacity: 1 }, { opacity: 0, offset: 0.3 }, { opacity: 0 }], { duration: D });
       await play(face, [{ opacity: 0 }, { opacity: 0, offset: 0.8 }, { opacity: 1 }], { duration: D, easing: "ease-out" }).finished.catch(() => {});
       if (cancelled) return;
