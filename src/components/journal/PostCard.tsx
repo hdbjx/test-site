@@ -19,7 +19,7 @@ export function PostCard({ post, index, sizes = "(max-width: 700px) 92vw, (max-w
     <Link href={`/post/${post.slug}`} className={`jr-card jr-tone-${tone}`}>
       <div className="jr-card-cover">
         {post.ownImage && post.image ? (
-          <Image src={post.image} alt="" fill sizes={sizes} />
+          <Image src={post.image} alt={`Every Detail article: ${post.title}`} fill sizes={sizes} />
         ) : (
           <div className="jr-tile" aria-hidden="true">
             <span className="jr-tile-cat">{post.category}</span>

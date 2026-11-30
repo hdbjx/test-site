@@ -42,7 +42,7 @@ export default function BlogIndex() {
             <Link href={`/post/${lead.slug}`} className={`jr-lead jr-tone-${categoryTone(lead.category)}`}>
               <div className="jr-lead-cover">
                 {lead.ownImage && lead.image ? (
-                  <Image src={lead.image} alt="" fill priority sizes="(max-width: 900px) 92vw, 55vw" />
+                  <Image src={lead.image} alt={`Every Detail: ${lead.title}`} fill priority sizes="(max-width: 900px) 92vw, 55vw" />
                 ) : (
                   <div className="jr-tile jr-tile-lg" aria-hidden="true">
                     <span className="jr-tile-cat">{lead.category}</span>

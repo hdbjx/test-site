@@ -17,7 +17,7 @@ const paintPage = read('src/app/paint-correction/page.tsx');
 const paintHero = read('src/components/paint/PaintInspectionLight.tsx');
 const quote = read('src/components/QuoteRecommender.tsx');
 const ceramicPage = read('src/app/ceramic/page.tsx');
-const blogPage = read('src/app/blog/page.tsx');
+const blogPage = read('src/app/blog/page.tsx') + read('src/components/journal/PostCard.tsx');
 const terms = read('src/app/terms/page.tsx');
 const privacy = read('src/app/privacy-policy/page.tsx');
 
