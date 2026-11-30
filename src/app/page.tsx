@@ -15,7 +15,6 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { PersonalizedHeroTitle } from "@/components/PersonalizedHeroTitle";
 import { HeroVehicleField } from "@/components/vehicle/HeroVehicleField";
 import { site } from "@/data/site";
-import "@/styles/home-care.css";
 import { reviews } from "@/data/reviews";
 import { paintServices } from "@/data/paint";
 import { detailPlusMinimum } from "@/data/detailplus";
@@ -162,28 +161,24 @@ export default async function Home() {
             <p>Paint correction if the finish needs work. Detail+ if you&rsquo;d rather we just keep coming back.</p>
           </div>
 
-          <div className="hc-grid">
-            <Link href="/paint-correction" className="hc-card hc-card-paint" data-header-tone="light">
-              <div className="hc-photo"><Photo id="hq-black-suv-finished" sizes="(max-width: 900px) 100vw, 50vw" fill /><span className="hc-tone" /></div>
-              <div className="hc-body">
-                <h3>Bring back the gloss.</h3>
-                <p>Swirls and light scratches polished out, then protected.</p>
-                <div className="hc-foot">
-                  <span className="hc-price"><small>from</small>{usd(paintFrom)}</span>
-                  <strong>Paint care <span aria-hidden="true">→</span></strong>
-                </div>
+          <div className="v41-care-grid">
+            <Link href="/paint-correction" className="v41-care-card v41-care-card-paint" data-header-tone="light">
+              <div className="v41-care-card-image"><Photo id="hq-black-suv-finished" sizes="(max-width: 900px) 100vw, 58vw" fill /></div>
+              <div className="v41-care-card-shade" />
+              <div className="v41-care-card-copy">
+                <h3>BRING BACK{" "}<br />THE GLOSS.</h3>
+                <p>Swirls and light scratches polished out, then protected. From {usd(paintFrom)}.</p>
+                <strong>Explore paint care ↗</strong>
               </div>
             </Link>
 
-            <Link href="/detailplus" className="hc-card hc-card-plus" data-header-tone="light">
-              <div className="hc-photo"><Photo id="hq-technician-window-detail" sizes="(max-width: 900px) 100vw, 50vw" fill /><span className="hc-tone" /></div>
-              <div className="hc-body">
-                <h3>Stay clean, skip the reset.</h3>
-                <p>We come back on a schedule you pick, weekly up to every three months, so it never gets bad again.</p>
-                <div className="hc-foot">
-                  <span className="hc-price"><small>from</small>{usd(detailPlusMinimum)}<small>a visit</small></span>
-                  <strong>Detail+ <span aria-hidden="true">→</span></strong>
-                </div>
+            <Link href="/detailplus" className="v41-care-card v41-care-card-plus" data-header-tone="light">
+              <div className="v41-care-card-image"><Photo id="hq-technician-window-detail" sizes="(max-width: 900px) 100vw, 42vw" fill /></div>
+              <div className="v41-care-card-shade" />
+              <div className="v41-care-card-copy">
+                <h3>STAY CLEAN,{" "}<br />SKIP THE RESET.</h3>
+                <p>We come back on a schedule you pick, weekly up to every three months, so it never gets bad again. From {usd(detailPlusMinimum)} a visit.</p>
+                <strong>Explore Detail+ ↗</strong>
               </div>
             </Link>
           </div>
