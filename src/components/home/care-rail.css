@@ -1,10 +1,20 @@
 /* Home "What else we do" rail — warm grain section, big photo cards. */
 
 .cr {
+  --cr-fade: 34vh;
   position: relative;
   z-index: 4;
-  overflow: clip;
+  overflow-x: clip;
+  overflow-y: visible;
   color: #f3eddf;
+}
+.cr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--cr-fade)), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 calc(100% - var(--cr-fade)), transparent 100%);
   background:
     var(--fx-grain) 0 0 / var(--fx-grain-size),
     radial-gradient(90% 70% at 0% 0%, #4a1a1e 0%, transparent 60%),
@@ -19,6 +29,8 @@
   background: var(--fx-grain) 0 0 / var(--fx-grain-size);
   mix-blend-mode: soft-light;
   opacity: .9;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--cr-fade)), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 calc(100% - var(--cr-fade)), transparent 100%);
 }
 
 .cr-pin {
@@ -33,7 +45,7 @@
   flex-direction: column;
   justify-content: center;
   height: 100svh;
-  padding: clamp(5rem, 9vh, 7rem) 0 clamp(2rem, 5vh, 3.5rem);
+  padding: clamp(6.5rem, 13vh, 8.5rem) 0 clamp(3rem, 8vh, 5rem);
 }
 
 .cr-head {
@@ -57,7 +69,7 @@
 .cr-head h2 em { color: #ffd9bf; font-style: normal; }
 .cr-head p { max-width: 30rem; margin: 0 0 .4rem; color: rgba(243, 237, 223, .86); font-size: 1.05rem; line-height: 1.5; }
 
-.cr-viewport { position: relative; perspective: 1400px; perspective-origin: 50% 50%; }
+.cr-viewport { position: relative; perspective: 1800px; perspective-origin: 50% 50%; }
 .cr-track {
   display: flex;
   gap: clamp(14px, 1.8vw, 26px);
@@ -73,8 +85,8 @@
   display: flex;
   align-items: flex-end;
   width: clamp(320px, 36vw, 540px);
-  height: min(62svh, 620px);
-  min-height: 460px;
+  height: min(54svh, 560px);
+  min-height: 420px;
   overflow: hidden;
   isolation: isolate;
   border-radius: 10px;
@@ -82,7 +94,6 @@
   color: #f3eddf !important;
   text-decoration: none;
   box-shadow: 0 30px 60px -30px rgba(40, 10, 12, .65);
-  transform: rotateY(-20deg);
   will-change: transform;
   transition: box-shadow .25s ease;
 }
@@ -159,7 +170,6 @@
 
 @media (max-width: 899px) {
   .cr-viewport { perspective: 1100px; }
-  .cr-card { transform: rotateY(-8deg); }
   .cr-head { grid-template-columns: 1fr; }
   .cr-head h2 { font-size: clamp(3.2rem, 14vw, 4.6rem); }
   .cr-card { width: min(82vw, 380px); height: 500px; min-height: 0; }
@@ -170,3 +180,33 @@
   .cr-card { transform: none !important; }
 }
 .cr:not(.is-pinned) .cr-track { perspective: 1100px; }
+
+/* ---- Hand-off into the "Life's good" CTA ----
+   The CTA slides up under the rail's fading bottom. Its reeds keep going up into
+   the warm colour while the photo underneath fades in, so the two read as one piece. */
+.cr + .v29-close {
+  --cr-fade: 34vh;
+  margin-top: calc(-1 * var(--cr-fade));
+  z-index: 3;
+}
+.cr + .v29-close .v29-close-inner { padding-top: var(--cr-fade); min-height: calc(92svh + var(--cr-fade)); }
+.cr + .v29-close .fx-reeded { background: #ecae86; }
+.cr + .v29-close .fx-reeded > i {
+  background-image: linear-gradient(180deg, #ecae86 0, #ecae86 calc(var(--cr-fade) * .35), rgba(236, 174, 134, 0) calc(var(--cr-fade) * 1.6)), var(--fx-img);
+  background-size: 100% 100%, calc(var(--B) * var(--m)) auto;
+  background-position:
+    0 0,
+    calc(var(--w) / 2 - var(--m) * (var(--c) - (100cqw - var(--B)) / 2))
+    calc(50cqh - var(--m) * (50cqh - (100cqh - var(--B) / var(--r)) / 2));
+}
+.cr + .v29-close .v29-close-shade {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent calc(var(--cr-fade) * .6), #000 calc(var(--cr-fade) * 1.7));
+  mask-image: linear-gradient(180deg, transparent 0, transparent calc(var(--cr-fade) * .6), #000 calc(var(--cr-fade) * 1.7));
+}
+@media (max-width: 899px) {
+  .cr, .cr + .v29-close { --cr-fade: 24vh; }
+  .cr-pin { padding-bottom: calc(var(--cr-fade) * .6 + 2rem); }
+}
+@media (min-width: 900px) {
+  .cr:not(.is-pinned) .cr-pin { padding-bottom: calc(var(--cr-fade) * .6 + 3rem); }
+}

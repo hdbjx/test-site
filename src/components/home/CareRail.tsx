@@ -17,8 +17,8 @@ export type CareCard = {
 
 /**
  * Home "What else we do" rail.
- * Desktop: the section pins while vertical scroll slides the cards sideways. Cards sit angled in a
- * perspective stage; scroll speed tilts them harder and ripples them in depth, then they settle.
+ * Desktop: the section pins while vertical scroll slides the cards sideways. Cards rest flat; scroll
+ * speed leans them and a damped spring settles them back, each card a beat behind the last.
  * Phones: a native swipe row with the same speed-linked nudge. Reduced motion: plain swipe row.
  */
 export function CareRail({ cards }: { cards: CareCard[] }) {
@@ -41,6 +41,8 @@ export function CareRail({ cards }: { cards: CareCard[] }) {
     let lastPos = 0;
     let vel = 0;
     let pinned = false;
+    const tilt = items.map(() => ({ a: 0, v: 0 }));
+    const shift = items.map(() => ({ a: 0, v: 0 }));
 
     const measure = () => {
       pinned = wide.matches && !reduce.matches;
@@ -65,7 +67,7 @@ export function CareRail({ cards }: { cards: CareCard[] }) {
         const rect = section.getBoundingClientRect();
         const travel = section.offsetHeight - window.innerHeight;
         const progress = travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 0;
-        x += (-progress * overflow - x) * 0.14;
+        x += (-progress * overflow - x) * 0.22;
         track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
         pos = x;
       } else {
@@ -73,19 +75,23 @@ export function CareRail({ cards }: { cards: CareCard[] }) {
       }
       const delta = pos - lastPos;
       lastPos = pos;
-      vel += (delta - vel) * 0.18;
+      vel += (delta - vel) * 0.25;
       if (!reduce.matches) {
-        // Velocity-driven 3D tilt with a staggered depth ripple (cards rest angled, tilt harder with speed).
-        const v = Math.max(-40, Math.min(40, vel));
-        const base = pinned ? -20 : -8;
-        const progress = overflow > 0 ? -pos / overflow : track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth);
+        // Cards rest flat. Scroll speed leans them; a damped spring brings them back with a little
+        // overshoot, and each card is a touch softer than the one before so they settle in a wave.
+        const v = Math.max(-36, Math.min(36, vel));
         items.forEach((el, i) => {
-          const rotateY = base + v * 0.6;
-          const rotateX = v * 0.3;
-          const z = Math.sin(i * 0.8 + progress * 10) * Math.abs(v) * 2;
-          el.style.transform = `translateZ(${z.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) rotateX(${rotateX.toFixed(2)}deg)`;
+          const k = 0.11 - i * 0.012;
+          const t = tilt[i];
+          t.v = (t.v + (v * 0.32 - t.a) * k) * 0.78;
+          t.a += t.v;
+          const m = shift[i];
+          m.v = (m.v + (Math.abs(v) * 0.35 * (i % 2 ? 1 : 0.6) - m.a) * k) * 0.78;
+          m.a += m.v;
+          const lift = pinned && i % 2 ? 44 : 0; // staggered rhythm on desktop
+          el.style.transform = `translate3d(0,${(m.a + lift).toFixed(2)}px,0) rotateY(${t.a.toFixed(2)}deg) rotateZ(${(t.a * 0.12).toFixed(3)}deg)`;
           const ph = photos[i];
-          if (ph) ph.style.transform = `translate3d(${(v * -0.6).toFixed(2)}px,0,0) scale(1.08)`;
+          if (ph) ph.style.transform = `translate3d(${(t.a * -1.4).toFixed(2)}px,0,0) scale(1.08)`;
         });
       }
       raf = requestAnimationFrame(frame);
