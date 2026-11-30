@@ -11,6 +11,7 @@ import { AnimatedReviewCount, LiveReviewCount, LiveReviewRating } from "@/compon
 import { MobileBookBar } from "@/components/MobileBookBar";
 import { Photo } from "@/components/Photo";
 import { FlutedGlassPhoto } from "@/components/FlutedGlassPhoto";
+import { CareRail } from "@/components/home/CareRail";
 import { TrackedLink } from "@/components/TrackedLink";
 import { PersonalizedHeroTitle } from "@/components/PersonalizedHeroTitle";
 import { HeroVehicleField } from "@/components/vehicle/HeroVehicleField";
@@ -53,6 +54,7 @@ const proofReviews = [
 export default async function Home() {
   await ensureLiveCatalog();
   const paintFrom = Math.min(...paintServices.map((service) => service.startingAt));
+  const ceramicFrom = paintServices.find((service) => service.id === "ceramic2yr")?.startingAt ?? 895;
   return (
     <>
       <HomeArtMotion />
@@ -154,36 +156,14 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="v41-care" data-header-tone="ink" data-v29-scene="beyond" aria-labelledby="v41-care-title">
-        <div className="v29-shell v41-care-inner">
-          <div className="v41-care-heading">
-            <h2 id="v41-care-title">AFTER THE{" "}<br /><em>FIRST DETAIL.</em></h2>
-            <p>Paint correction if the finish needs work. Detail+ if you&rsquo;d rather we just keep coming back.</p>
-          </div>
-
-          <div className="v41-care-grid">
-            <Link href="/paint-correction" className="v41-care-card v41-care-card-paint" data-header-tone="light">
-              <div className="v41-care-card-image"><Photo id="hq-black-suv-finished" sizes="(max-width: 900px) 100vw, 58vw" fill /></div>
-              <div className="v41-care-card-shade" />
-              <div className="v41-care-card-copy">
-                <h3>BRING BACK{" "}<br />THE GLOSS.</h3>
-                <p>Swirls and light scratches polished out, then protected. From {usd(paintFrom)}.</p>
-                <strong>Explore paint care ↗</strong>
-              </div>
-            </Link>
-
-            <Link href="/detailplus" className="v41-care-card v41-care-card-plus" data-header-tone="light">
-              <div className="v41-care-card-image"><Photo id="hq-technician-window-detail" sizes="(max-width: 900px) 100vw, 42vw" fill /></div>
-              <div className="v41-care-card-shade" />
-              <div className="v41-care-card-copy">
-                <h3>STAY CLEAN,{" "}<br />SKIP THE RESET.</h3>
-                <p>We come back on a schedule you pick, weekly up to every three months, so it never gets bad again. From {usd(detailPlusMinimum)} a visit.</p>
-                <strong>Explore Detail+ ↗</strong>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CareRail
+        cards={[
+          { href: "/paint-correction", photo: "hq-black-suv-finished", title: ["BRING BACK", "THE GLOSS."], body: "Swirls and light scratches polished out, then protected.", price: { from: usd(paintFrom) }, link: "Paint correction" },
+          { href: "/ceramic", photo: "hq-white-ioniq-front", title: ["LOCK", "IT IN."], body: "A 2-year ceramic coating over corrected paint. Water beads off and dirt rinses away easier.", price: { from: usd(ceramicFrom) }, link: "Ceramic coating" },
+          { href: "/detailplus", photo: "hq-technician-window-detail", title: ["STAY CLEAN,", "SKIP THE RESET."], body: "We come back on a schedule you pick, weekly up to every three months.", price: { from: usd(detailPlusMinimum), unit: "a visit" }, link: "Detail+" },
+          { href: "/gift-cards", photo: "crew-shirt-van", title: ["GIVE A", "CLEAN CAR."], body: "Pick an amount or a detail for their car. We email it to you or straight to them.", priceNote: "Any amount", link: "Gift cards" },
+        ]}
+      />
 
       <section className="v29-close" data-header-tone="light" data-v29-scene="close" aria-labelledby="v29-close-title">
         <div className="v29-close-photo"><FlutedGlassPhoto id="hq-van-through-flowers" ratio={1600 / 2400} /></div>
