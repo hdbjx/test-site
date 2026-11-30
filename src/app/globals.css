@@ -9258,3 +9258,22 @@ html.ed-motion [data-reveal="stagger"][data-revealed="true"]>*{animation:ed-reve
 .v38-proof-count>span,.v38-proof-count.v41-proof-count>span{
   font:500 1.05rem/1.35 var(--font-body)!important;letter-spacing:0!important;text-transform:none!important;
 }
+
+/* Story collage motion: one eased --story-p from HomeArtMotion; everything else derives here,
+   so each frame writes a single property instead of nineteen. */
+[data-v29-story]{
+  --sp:var(--story-p,1);
+  --si:calc(1 - var(--sp));
+  --story-a-x:calc(var(--si) * -55vw);
+  --story-a-y:calc(var(--si) * 24vh);
+  --story-b-x:calc(var(--si) * 55vw);
+  --story-b-y:calc(var(--si) * -18vh);
+  --story-c-x:calc(var(--si) * 40vw);
+  --story-c-y:calc(var(--si) * 20vh);
+  --story-a-rot:calc(-11deg + var(--sp) * 7deg);
+  --story-b-rot:calc(12deg - var(--sp) * 8deg);
+  --story-c-rot:calc(-8deg + var(--sp) * 5deg);
+  --story-photo-opacity:clamp(0, (var(--sp) - .12) / .35, 1);
+  --story-photo-scale:calc(.72 + clamp(0, (var(--sp) - .08) / .5, 1) * .28);
+}
+.v37-story-photo{backface-visibility:hidden}

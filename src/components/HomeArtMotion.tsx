@@ -39,6 +39,19 @@ export function HomeArtMotion() {
     const trackObserver = new ResizeObserver(() => { measureTracks(); requestScroll(); });
     [workTrack, proofRail].forEach((el) => el && trackObserver.observe(el));
 
+    // Eased story progress (see the story block in updateScroll).
+    let storyTarget = 1;
+    let storyP = 1;
+    let storyRaf: number | null = null;
+    const easeStory = () => {
+      storyRaf = null;
+      if (!story) return;
+      const d = storyTarget - storyP;
+      storyP = Math.abs(d) < 0.0006 ? storyTarget : storyP + d * 0.12;
+      story.style.setProperty("--story-p", storyP.toFixed(4));
+      if (storyP !== storyTarget) storyRaf = requestAnimationFrame(easeStory);
+    };
+
     const updateScroll = () => {
       raf.current = null;
       const vh = Math.max(window.innerHeight, 1);
@@ -105,27 +118,11 @@ export function HomeArtMotion() {
       }
 
       if (story && storyR) {
-        const p = clamp((vh * .86 - storyR.top) / Math.max(vh * .95, 1));
-        const inv = 1 - p;
-        story.style.setProperty("--story", String(p));
-        story.style.setProperty("--story-a-x", `${inv * -vw * .55}px`);
-        story.style.setProperty("--story-a-y", `${inv * vh * .24}px`);
-        story.style.setProperty("--story-b-x", `${inv * vw * .55}px`);
-        story.style.setProperty("--story-b-y", `${inv * -vh * .18}px`);
-        story.style.setProperty("--story-c-x", `${inv * vw * .40}px`);
-        story.style.setProperty("--story-c-y", `${inv * vh * .20}px`);
-        story.style.setProperty("--story-a-rot", `${-11 + p * 7}deg`);
-        story.style.setProperty("--story-b-rot", `${12 - p * 8}deg`);
-        story.style.setProperty("--story-c-rot", `${-8 + p * 5}deg`);
-        story.style.setProperty("--story-slot-a-x", `${inv * -vw * .38}px`);
-        story.style.setProperty("--story-slot-a-y", `${inv * vh * .18}px`);
-        story.style.setProperty("--story-slot-b-x", `${inv * vw * .38}px`);
-        story.style.setProperty("--story-slot-b-y", `${inv * -vh * .14}px`);
-        story.style.setProperty("--story-float-x", `${inv * vw * .26}px`);
-        story.style.setProperty("--story-float-y", `${inv * vh * .16}px`);
-        story.style.setProperty("--story-photo-opacity", String(clamp((p - .12) / .35)));
-        story.style.setProperty("--story-photo-scale", String(.72 + clamp((p - .08) / .5) * .28));
-        story.style.setProperty("--story-gap", `${clamp((p - .05) / .65) * 1.0}em`);
+        // Only the target is computed here; a separate eased loop moves --story-p toward it so
+        // wheel steps glide instead of jumping. Everything else is derived from --story-p in CSS.
+        storyTarget = clamp((vh * .86 - storyR.top) / Math.max(vh * .95, 1));
+        if (reduced.matches) { storyP = storyTarget; story.style.setProperty("--story-p", storyP.toFixed(4)); }
+        else if (storyRaf == null) storyRaf = requestAnimationFrame(easeStory);
       }
 
       if (proof && proofR) {
@@ -314,6 +311,7 @@ export function HomeArtMotion() {
       if (raf.current != null) cancelAnimationFrame(raf.current);
       if (pointerRaf.current != null) cancelAnimationFrame(pointerRaf.current);
       if (ribbonRaf.current != null) cancelAnimationFrame(ribbonRaf.current);
+      if (storyRaf != null) cancelAnimationFrame(storyRaf);
       dragCleanups.forEach((cleanup) => cleanup());
       delete document.documentElement.dataset.homeScene;
     };

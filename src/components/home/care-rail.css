@@ -2,6 +2,8 @@
 
 .cr {
   --cr-fade: 34vh;
+  --cr-top: 28vh;
+  margin-top: calc(-1 * var(--cr-top));
   position: relative;
   z-index: 4;
   overflow-x: clip;
@@ -15,8 +17,9 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--cr-fade)), transparent 100%);
-  mask-image: linear-gradient(180deg, #000 calc(100% - var(--cr-fade)), transparent 100%);
+  /* Fades in over the reviews above and out into the CTA below. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, .55) calc(var(--cr-top) * .55), #000 var(--cr-top), #000 calc(100% - var(--cr-fade)), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, .55) calc(var(--cr-top) * .55), #000 var(--cr-top), #000 calc(100% - var(--cr-fade)), transparent 100%);
 }
 .cr::before {
   background:
@@ -36,7 +39,7 @@
   z-index: 1;
   width: min(1320px, 100% - 2 * clamp(18px, 4vw, 56px));
   margin: 0 auto;
-  padding: clamp(5rem, 9vw, 8rem) 0 calc(var(--cr-fade) * .55 + 3rem);
+  padding: calc(var(--cr-top) + clamp(3rem, 6vw, 5.5rem)) 0 calc(var(--cr-fade) * .55 + 3rem);
 }
 
 .cr-head {
@@ -210,4 +213,5 @@
 }
 @media (max-width: 900px) {
   .cr, .cr + .v29-close { --cr-fade: 24vh; }
+  .cr { --cr-top: 18vh; }
 }
