@@ -9217,3 +9217,16 @@ html.ed-motion [data-reveal="stagger"][data-revealed="true"]>*{animation:ed-reve
   .bk-done .bk-kicker .bk-dot{animation:ed-dot-pulse 1.4s ease-out .2s 2}
 }
 @keyframes ed-dot-pulse{0%{box-shadow:0 0 0 0 rgba(213,104,101,.5)}100%{box-shadow:0 0 0 12px rgba(213,104,101,0)}}
+
+/* Blog tables (price grids, tip math) */
+.prose-ed table{width:100%;margin:2rem 0 2.2rem;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1rem;line-height:1.35}
+.prose-ed thead th{padding:0 .9rem .7rem 0;border-bottom:2px solid #202020;text-align:left;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#202020;white-space:nowrap}
+.prose-ed tbody td{padding:.8rem .9rem .8rem 0;border-bottom:1px solid rgb(32 32 32 / .14);vertical-align:top}
+.prose-ed tbody td:first-child{font-weight:600;color:#202020}
+.prose-ed tbody tr:last-child td{border-bottom:0}
+@media(max-width:640px){
+  .prose-ed table{font-size:.92rem}
+  .prose-ed thead th{padding-right:.6rem;font-size:.62rem;letter-spacing:.1em}
+  .prose-ed tbody td{padding-right:.6rem}
+  .prose-ed tbody td:first-child{white-space:nowrap}
+}
