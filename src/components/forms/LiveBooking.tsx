@@ -189,6 +189,7 @@ type Props = {
   fromQuote?: boolean;
   fromHome?: boolean;
   fromResume?: boolean;
+  initialGiftCode?: string;
 };
 
 type BookingLine = {
@@ -235,7 +236,7 @@ const prettyPhone = (digits: string) =>
 /* Component                                                           */
 /* ------------------------------------------------------------------ */
 
-export function LiveBooking({ account, email, garage = [], initialVehicle, initialService, initialAddons = [], initialPaint = [], fromQuote = false, fromHome = false, fromResume = false }: Props) {
+export function LiveBooking({ account, email, garage = [], initialVehicle, initialService, initialAddons = [], initialPaint = [], fromQuote = false, fromHome = false, fromResume = false, initialGiftCode }: Props) {
   const { vehicle: siteVehicle, hydrated: siteVehicleHydrated, openPicker: openSiteVehiclePicker } = useVehicle();
   const { serviceIntent, location: journeyLocation, selectedSlot: journeySelectedSlot, setServiceIntent, setLocation: setJourneyLocation, setSelectedSlot: setJourneySelectedSlot, setBookingResumeHref } = useJourney();
   const signedIn = !!account;
@@ -320,7 +321,7 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
   const [postBookingAddonError, setPostBookingAddonError] = useState<string | null>(null);
   const [postBookingAddonAdded, setPostBookingAddonAdded] = useState<AddonId | null>(null);
 
-  const [giftCardCode, setGiftCardCode] = useState("");
+  const [giftCardCode, setGiftCardCode] = useState(initialGiftCode ?? "");
   const [giftCardBusy, setGiftCardBusy] = useState(false);
   const [giftCardError, setGiftCardError] = useState<string | null>(null);
   const [giftCardPreview, setGiftCardPreview] = useState<{ codeLast4: string; balanceCents: number } | null>(null);
@@ -710,6 +711,15 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
   }
 
   /* ----- gift card ----- */
+  // Arriving from a gift card QR (/book?gift=CODE): check the code once so the balance shows up front.
+  const giftChecked = useRef(false);
+  useEffect(() => {
+    if (!initialGiftCode || giftChecked.current) return;
+    giftChecked.current = true;
+    void validateGiftCard();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialGiftCode]);
+
   async function validateGiftCard() {
     const code = giftCardCode.trim();
     if (!code) {

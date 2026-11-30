@@ -19,9 +19,11 @@ export const metadata = pageMetadata({
 export default async function BookPage({
   searchParams,
 }: {
-  searchParams: Promise<{ vehicle?: string; service?: string; addons?: string; paint?: string; from?: string }>;
+  searchParams: Promise<{ vehicle?: string; service?: string; addons?: string; paint?: string; from?: string; gift?: string }>;
 }) {
-  const { vehicle, service, addons, paint, from } = await searchParams;
+  const { vehicle, service, addons, paint, from, gift } = await searchParams;
+  const giftCode = (gift ?? "").trim().toUpperCase();
+  const initialGiftCode = /^ED-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/.test(giftCode) ? giftCode : undefined;
   const initialVehicle = isVehicleId(vehicle) ? vehicle : undefined;
   const initialService = isServiceId(service) ? service : undefined;
   const initialAddons = (addons ?? "").split(",").filter(isAddonId) as AddonId[];
@@ -67,6 +69,7 @@ export default async function BookPage({
         fromQuote={fromQuote}
         fromHome={fromHome}
         fromResume={fromResume}
+        initialGiftCode={initialGiftCode}
       />
     </div>
   );
