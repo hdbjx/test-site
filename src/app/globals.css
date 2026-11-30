@@ -9239,25 +9239,19 @@ html.ed-motion [data-reveal="stagger"][data-revealed="true"]>*{animation:ed-reve
   overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important;
 }
 
-/* ===== Hero stamp ===== */
-.hero-stamp{
-  position:absolute;z-index:2;left:0;top:0;visibility:hidden;
-  width:clamp(118px,10.5vw,160px);aspect-ratio:1;pointer-events:auto;
-  transform:rotate(-11deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1);
-  filter:drop-shadow(0 1px 0 rgba(0,0,0,.25)) drop-shadow(0 14px 18px rgba(0,0,0,.38));
+/* ===== Hero tag (HeroStamp.tsx) — same build as the MENU button: cream, ink border, hard offset shadow ===== */
+.hero-tag{position:absolute;z-index:3;left:0;top:0;visibility:hidden;pointer-events:none;transform-origin:0 100%}
+.hero-tag[data-placed]{visibility:visible}
+.hero-tag-inner{
+  display:grid;gap:.18rem;padding:.6rem .95rem .62rem;
+  background:#f3eddf;border:2px solid #0b0a09;box-shadow:4px 4px 0 #0b0a09;
+  animation:hero-tag-in .55s cubic-bezier(.2,1.4,.4,1) 1.15s both;
 }
-.hero-stamp[data-placed]{visibility:visible}
-.hero-stamp:hover{transform:rotate(-4deg) scale(1.04)}
-.hero-stamp svg{display:block;width:100%;height:100%;overflow:visible;animation:hero-stamp-in .8s cubic-bezier(.2,1.3,.4,1) .9s both}
-.hero-stamp-paper{fill:#f1e8d6}
-.hero-stamp-line{fill:none;stroke:#6e292d}
-.hero-stamp-ringtext{font-family:var(--font-numeral);font-size:19px;fill:#6e292d}
-.hero-stamp-center{font-family:var(--font-numeral);font-size:28px;letter-spacing:.02em;fill:#b8363d}
-.hero-stamp-ring{transform-origin:100px 100px;animation:hero-stamp-spin 48s linear infinite}
-@keyframes hero-stamp-spin{to{transform:rotate(360deg)}}
-@keyframes hero-stamp-in{from{opacity:0;transform:rotate(-20deg) scale(1.7)}to{opacity:1;transform:none}}
-@media(max-width:900px){.hero-stamp{width:90px}}
-@media(prefers-reduced-motion:reduce){.hero-stamp svg,.hero-stamp-ring{animation:none}}
+.hero-tag strong{font:800 clamp(.95rem,1.15vw,1.12rem)/1 var(--font-display);letter-spacing:-.02em;text-transform:uppercase;color:#0b0a09;white-space:nowrap}
+.hero-tag-inner>span{font:600 clamp(.8rem,.9vw,.88rem)/1.1 var(--font-body);color:#b8363d;white-space:nowrap}
+@keyframes hero-tag-in{from{opacity:0;transform:translateY(-14px) rotate(-6deg) scale(1.12)}to{opacity:1;transform:none}}
+@media(max-width:900px){.hero-tag-inner{padding:.45rem .7rem .48rem;box-shadow:3px 3px 0 #0b0a09}.hero-tag strong{font-size:.85rem}.hero-tag-inner>span{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){.hero-tag-inner{animation:none}}
 .v15-service-label,.v15-service-label span{
   font:700 .92rem/1.2 var(--font-display)!important;letter-spacing:-.005em!important;text-transform:none!important;
 }
