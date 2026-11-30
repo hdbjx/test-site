@@ -13,7 +13,7 @@ import { vehicleClassForYear, vehicleMatches, yearFromVehicleQuery } from "@/lib
 import { areas } from "@/data/areas";
 import { site } from "@/data/site";
 import { track } from "@/lib/analytics";
-import { duration, usd } from "@/lib/format";
+import { duration, durationShort, usd } from "@/lib/format";
 import type { AccountInfo, GarageVehicle } from "@/lib/supabase/account";
 import { AutofillSafeNotes } from "./AutofillSafeNotes";
 import { LeadSourceField } from "./LeadSourceField";
@@ -94,18 +94,21 @@ function useSchoolHours() {
 /* ------------------------------------------------------------------ */
 
 const PACKAGE_ORDER: ServiceId[] = ["maintenance", "premium", "factoryReset"];
-const PACKAGE_COPY: Record<ServiceId, { label: string; points: string[]; badge?: string }> = {
+const PACKAGE_COPY: Record<ServiceId, { label: string; points: string[]; badge?: string; line: string }> = {
   factoryReset: {
     label: "The full restart",
+    line: "Everything in Premium, plus carpet and upholstery extraction, clay and paint decon, every crevice and vent.",
     points: services.factoryReset.includes,
   },
   premium: {
     label: "Bring it back",
     badge: "Most popular",
+    line: "Everything in Maintenance, plus a full interior deep clean and spray sealant.",
     points: services.premium.includes,
   },
   maintenance: {
     label: "Keep it clean",
+    line: "Exterior hand wash, interior vacuum and wipe-down, windows and wheels.",
     points: services.maintenance.includes,
   },
 };
@@ -1006,7 +1009,7 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
           </button>
         )}
         <div className="bk-step-body" hidden={!isActive}>
-          <p className="bk-step-num"><b>{number}</b>{STEP_LABEL[step]}</p>
+          <p className="bk-step-num"><b>{STAGE_OF[step] + 1}</b> of 4</p>
           <h2 className="bk-q">{title}</h2>
           {content}
           {stepError?.step === step && <p className="bk-error" role="alert">{stepError.message}</p>}
@@ -1340,9 +1343,10 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
 
       <div className="bk-intro">
         <div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="bk-intro-photo" src="/images/mobile-rig-open-driveway.webp" alt="" aria-hidden="true" decoding="async" />
           <h1 className="bk-intro-title">Book your detail.</h1>
-          <p className="bk-intro-sub">We bring the shop to your driveway.</p>
-          <p className="bk-intro-facts">Power + water included <i>•</i> Mobile service <i>•</i> Decatur + Atlanta</p>
+          <p className="bk-intro-sub">We bring the shop to your driveway. Power and water included.</p>
           {!signedIn && (
             <p className="bk-intro-signin">Booked with us before? <Link href="/account/sign-in?next=/book">Sign in</Link> to use your saved vehicles.</p>
           )}
@@ -1356,9 +1360,9 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
             <Honeypot />
             <TurnstileField action="booking" />
           </div>
-          {renderStep("service", "01", "What does your car need?", (
+          {renderStep("service", "01", "Pick your detail", (
             <div className="bk-pkgs" role="radiogroup" aria-label="Choose your detail">
-              {PACKAGE_ORDER.map((id, i) => {
+              {PACKAGE_ORDER.map((id) => {
                 const copy = PACKAGE_COPY[id];
                 const on = primaryLine.service === id;
                 const price = primaryLine.vehicle ? PRICING[primaryLine.vehicle][id].price : null;
@@ -1375,18 +1379,17 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
                       if (firstSelection) window.setTimeout(() => goTo("car"), 240);
                     }}
                   >
-                    {on && <span className="bk-pkg-tab">Selected</span>}
-                    <span className="bk-pkg-top">
-                      <span className="bk-pkg-no">0{i + 1}</span>
-                      {copy.badge && <span className="bk-pkg-badge">{copy.badge}</span>}
+                    <span className="bk-pkg-head">
+                      <span className="bk-pkg-name">{services[id].name.replace(/ Detail$/, "")}</span>
+                      <span className="bk-pkg-price">{price ? usd(price) : <><small>from</small>{usd(startingPrice(id))}</>}</span>
                     </span>
-                    <span className="bk-label">{copy.label}</span>
-                    <span className="bk-pkg-name">{services[id].name}</span>
-                    <span className="bk-pkg-points">{copy.points.map((p) => <span key={p}>{p}</span>)}</span>
-                    <span className="bk-pkg-price">
-                      {price ? <>{usd(price)} <small>for your {sizeLabel(primaryLine.vehicle).toLowerCase()}</small></> : <>From {usd(startingPrice(id))}</>}
-                    </span>
-                    <span className="bk-pkg-cta">{on ? "✓ Chosen" : `Choose ${services[id].name}`}</span>
+                    <span className="bk-pkg-line">{copy.line}</span>
+                    {(copy.badge || (on && primaryLine.vehicle)) && (
+                      <span className="bk-pkg-meta">
+                        <span className="bk-pkg-pop">{copy.badge ? "Most people pick this one" : ""}</span>
+                        {on && primaryLine.vehicle && <span>About {durationShort(PRICING[primaryLine.vehicle][id].minutes)} for your {sizeLabel(primaryLine.vehicle).toLowerCase()}</span>}
+                      </span>
+                    )}
                   </button>
                 );
               })}

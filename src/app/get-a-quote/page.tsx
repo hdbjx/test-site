@@ -18,11 +18,10 @@ export default async function QuotePage({ searchParams }: { searchParams: Promis
       <QuoteTopBar />
       <main id="quote-tool" className="q53-tool" data-header-tone="ink" tabIndex={-1}>
         <div className="q53-intro">
-          <div>
-            <p>FIND MY DETAIL</p>
-            <h1>WHAT DOES YOUR CAR NEED?</h1>
+          <div className="fn-band">
+            <h1>What does your car need?</h1>
+            <p>Four quick questions, about a minute.</p>
           </div>
-          <span>4 QUICK STEPS</span>
         </div>
         <QuoteRecommender defaultInterest={interest} />
       </main>
