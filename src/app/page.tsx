@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HomeArtMotion } from "@/components/HomeArtMotion";
+import { HeroStamp } from "@/components/HeroStamp";
 import { XmasOrnaments } from "@/components/christmas/XmasOrnaments"; // CHRISTMAS
 import { XmasLights } from "@/components/christmas/XmasLights"; // CHRISTMAS
 import { XMAS_TAPE } from "@/components/christmas/tape"; // CHRISTMAS
@@ -61,6 +62,7 @@ export default async function Home() {
         <div className="v29-hero-shade" aria-hidden="true" />
         <div className="v30-hero-focus" aria-hidden="true" />
         <XmasOrnaments /> {/* CHRISTMAS */}
+        <HeroStamp />
         <div className="v29-shell v29-hero-inner">
           <PersonalizedHeroTitle />
           <HeroVehicleField />

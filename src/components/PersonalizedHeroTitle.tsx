@@ -40,9 +40,9 @@ export function PersonalizedHeroTitle() {
     <h1 id="v29-hero-title" className="v29-hero-title v43-hero-title v90-hero-build" data-v29-hero-type style={{ "--hero-fit-chars": personalized.length } as CSSProperties}>
       <AnimatedLine text={personalized} line={0} />
       <AnimatedLine text="BACK TO ITS BEST." line={1} />
-      {/* SEO line, part of the h1. Last in the DOM so the span:nth-child sizing rules are untouched (no spans inside it).
-          Reads as a normal sentence under the slogan rather than a label above it. */}
-      <small className="v29-hero-kicker">Mobile detailing that comes to your driveway in Decatur and Atlanta.</small>
+      {/* SEO line, part of the h1. Shown visually by the round stamp in the hero (HeroStamp), so it's visually hidden here.
+          Last in the DOM so the span:nth-child sizing rules are untouched. */}
+      <small className="v29-hero-kicker">Mobile detailing in Decatur and Atlanta</small>
     </h1>
   );
 }

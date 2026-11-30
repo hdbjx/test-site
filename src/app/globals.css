@@ -9233,12 +9233,31 @@ html.ed-motion [data-reveal="stagger"][data-revealed="true"]>*{animation:ed-reve
 
 /* ===== Eyebrow cleanup (Nov 2026) =====
    Fewer tiny tracked-caps labels. The ones that stay read as normal sentences. */
+/* The hero SEO line lives in the h1 but is shown by the stamp (HeroStamp), so hide it visually. */
 .v29-hero-title>.v29-hero-kicker{
-  order:3!important;max-width:30rem;margin:clamp(1rem,1.8vw,1.4rem) auto 0!important;
-  font:500 clamp(1.05rem,1.35vw,1.25rem)/1.4 var(--font-body)!important;
-  letter-spacing:0!important;text-transform:none!important;text-align:center;
-  color:rgb(243 237 223 / .92)!important;text-wrap:balance;
+  position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;
+  overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important;
 }
+
+/* ===== Hero stamp ===== */
+.hero-stamp{
+  position:absolute;z-index:2;left:0;top:0;visibility:hidden;
+  width:clamp(118px,10.5vw,160px);aspect-ratio:1;pointer-events:auto;
+  transform:rotate(-11deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1);
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.25)) drop-shadow(0 14px 18px rgba(0,0,0,.38));
+}
+.hero-stamp[data-placed]{visibility:visible}
+.hero-stamp:hover{transform:rotate(-4deg) scale(1.04)}
+.hero-stamp svg{display:block;width:100%;height:100%;overflow:visible;animation:hero-stamp-in .8s cubic-bezier(.2,1.3,.4,1) .9s both}
+.hero-stamp-paper{fill:#f1e8d6}
+.hero-stamp-line{fill:none;stroke:#6e292d}
+.hero-stamp-ringtext{font-family:var(--font-numeral);font-size:19px;fill:#6e292d}
+.hero-stamp-center{font-family:var(--font-numeral);font-size:28px;letter-spacing:.02em;fill:#b8363d}
+.hero-stamp-ring{transform-origin:100px 100px;animation:hero-stamp-spin 48s linear infinite}
+@keyframes hero-stamp-spin{to{transform:rotate(360deg)}}
+@keyframes hero-stamp-in{from{opacity:0;transform:rotate(-20deg) scale(1.7)}to{opacity:1;transform:none}}
+@media(max-width:900px){.hero-stamp{width:90px}}
+@media(prefers-reduced-motion:reduce){.hero-stamp svg,.hero-stamp-ring{animation:none}}
 .v15-service-label,.v15-service-label span{
   font:700 .92rem/1.2 var(--font-display)!important;letter-spacing:-.005em!important;text-transform:none!important;
 }
