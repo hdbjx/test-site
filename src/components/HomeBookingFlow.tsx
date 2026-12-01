@@ -17,22 +17,22 @@ const HOME_ORDER: ServiceId[] = ["premium", "factoryReset", "maintenance"];
 const serviceMeta: Record<ServiceId, { number: string; cue: string; subline: string; includes: string; detail: string }> = {
   maintenance: {
     number: "03",
-    cue: "Top-up",
-    subline: "For cars already on a regular schedule. A quick reset between full details.",
+    cue: "Between details",
+    subline: "A lighter clean for cars that are already kept up.",
     includes: services.maintenance.includes.join(" · "),
     detail: "Only if detailed in the last 2 months",
   },
   premium: {
     number: "01",
-    cue: "Bring it back",
-    subline: "The full inside-and-out clean most cars need.",
+    cue: "Inside and out",
+    subline: "The full clean most cars need, and where most first visits start.",
     includes: services.premium.includes.join(" · "),
     detail: "Full interior + exterior",
   },
   factoryReset: {
     number: "02",
-    cue: "Start over",
-    subline: "Like it just rolled off the lot. Maybe better.",
+    cue: "Kids, pets, stains",
+    subline: "Carpet and seat extraction, paint clay, and time in every seam and vent.",
     includes: services.factoryReset.includes.join(" · "),
     detail: "Deepest clean · Heavy reset",
   },

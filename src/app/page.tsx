@@ -88,7 +88,7 @@ export default async function Home() {
         <div className="v29-sweep" aria-hidden="true" />
       </section>
 
-      {/* CHRISTMAS — when removing, restore: <CurvedTape text="WE BRING THE DETAIL SHOP TO YOUR DRIVEWAY • REAL CREW • POWER + WATER INCLUDED • WE COME TO YOU • " label="Every Detail promise" /> */}
+      {/* CHRISTMAS — when removing, restore: <CurvedTape text="ELECTRIC RIGS • OUR OWN POWER + WATER • BEST OF DECATURISH 2025 + 2026 • DECATUR TO DUNWOODY • " label="Every Detail promise" /> */}
       <CurvedTape {...XMAS_TAPE} /> {/* CHRISTMAS */}
 
       <section className="v29-choice fx-pixel-out" data-header-tone="ink" id="pricing" data-v29-scene="choice" aria-labelledby="v29-choice-title">
@@ -111,7 +111,7 @@ export default async function Home() {
             <figure className="v29-shot v29-shot-c" data-v29-tilt><Photo id="work-finished-0771" sizes="64vw" fill /></figure>
             <figure className="v29-shot v29-shot-d" data-v29-tilt><Photo id="hq-mobile-rig-fleet" sizes="52vw" fill /></figure>
             <div className="v29-work-end">
-              <p>EVERY PHOTO</p><p>HERE IS</p><strong>OUR WORK.</strong>
+              <p>AND</p><p>PLENTY</p><strong>MORE.</strong>
               <Link href="/our-work">See the full archive ↗</Link>
             </div>
           </div>
