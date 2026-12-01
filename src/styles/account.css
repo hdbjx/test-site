@@ -948,6 +948,77 @@
   justify-content: space-between;
 }
 
+/* Add a gift card by code */
+.acct-gift-claim {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.9rem;
+  border-radius: 4px;
+  background: var(--a-card);
+  box-shadow: 0 0 0 1px var(--a-line);
+}
+
+.acct-gift-claim label {
+  font: 800 0.62rem/1 var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.acct-gift-claim > div {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.acct-gift-claim input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0 0.8rem;
+  border: 1px solid rgb(11 10 9 / 0.3);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--a-ink);
+  font: 600 0.95rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.acct-gift-claim input::placeholder {
+  color: rgb(11 10 9 / 0.35);
+}
+
+.acct-gift-claim input:focus {
+  outline: 2px solid var(--a-ink);
+  outline-offset: 1px;
+}
+
+.acct-gift-claim .acct-btn {
+  width: auto;
+  flex: none;
+}
+
+.acct-gift-claim .acct-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.acct-gift-claim p {
+  margin: 0;
+  color: var(--a-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.acct-gift-claim p.is-ok {
+  color: #1f6b43;
+  font-weight: 700;
+}
+
+.acct-gift-claim p.is-error {
+  color: var(--a-red-deep);
+  font-weight: 700;
+}
+
 .acct-settings {
   border-radius: 4px;
   background: var(--a-card);

@@ -317,7 +317,7 @@ export function buildGiftCardActivatedEmail(input: {
     ${reward ? `<div style="margin:0 0 24px;">${noteBlock(`${reward} is yours.`, `Your holiday bonus is in your Every Detail rewards now. Sign in with this email to see it, or just mention it when you book. It’s separate from the gift card, so the gift stays whole.`)}</div>` : ""}
 
     <div style="margin:0 0 12px;">${actionButton("Book your detail", "https://www.everydetail.co/book")}</div>
-    <div style="margin:0 0 22px;">${actionButton("View account", "https://www.everydetail.co/account", true)}</div>
+    <div style="margin:0 0 22px;">${actionButton("Add it to your account", `https://www.everydetail.co/account?claim=${encodeURIComponent(input.code)}`, true)}</div>
 
     <p style="margin:0;font-size:13px;line-height:1.7;color:${BRAND.gray};">Use part or all of the balance. Anything left stays available for a future visit. No expiration and no inactivity fee.</p>
   `, `${purchaser} sent you a ${amount} Every Detail gift card. Your code is ${input.code}.`);

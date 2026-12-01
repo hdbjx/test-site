@@ -4,6 +4,7 @@ import { LiveJobPortal } from "@/components/account/LiveJobPortal";
 import { XmasLights } from "@/components/christmas/XmasLights"; // CHRISTMAS
 import type { PortalJob } from "@/lib/client-portal";
 import { ProfileForm } from "@/components/account/ProfileForm";
+import { GiftCardClaim } from "@/components/account/GiftCardClaim";
 import { VehicleManager } from "@/components/account/VehicleManager";
 import { getMyGiftCards, getMyJobs, getMyPortalJobs, getMyRewardBalance, getSession, type ClientGiftCard, type ClientJob } from "@/lib/supabase/account";
 import { supabaseConfigured } from "@/lib/supabase/config";
@@ -24,10 +25,15 @@ export const dynamic = "force-dynamic";
 const TZ = "America/New_York";
 const when = (iso: string) => new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "short", day: "numeric", year: "numeric" }).format(new Date(iso));
 
-export default async function AccountPage() {
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ claim?: string }> }) {
   if (!supabaseConfigured) redirect("/book");
   const session = await getSession();
-  if (session.state === "signed-out") redirect("/account/sign-in");
+  if (session.state === "signed-out") {
+    // Came from a gift card's "Add to my account": come back here with the code after signing in.
+    const { claim } = await searchParams;
+    const code = (claim ?? "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 20);
+    redirect(code ? `/account/sign-in?next=${encodeURIComponent(`/account?claim=${code}`)}` : "/account/sign-in");
+  }
 
   if (session.state === "unconfirmed" || session.state === "staff") {
     return (
@@ -142,6 +148,7 @@ export default async function AccountPage() {
             </section>
             <div className="acct-credit-actions">
               {totalCredit > 0 && <Link href="/book" className="acct-btn acct-btn-ink">Use your {credit(totalCredit)} <span aria-hidden="true">↗</span></Link>}
+              <GiftCardClaim />
               <Link href="/gift-cards" className="acct-btn acct-btn-ghost">Buy a gift card <span aria-hidden="true">↗</span></Link>
             </div>
 

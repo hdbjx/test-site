@@ -74,6 +74,7 @@ export default async function GiftCardBalancePage({ params }: { params: Promise<
             {card && state !== "missing" && <p className={styles.heroLede} style={{ marginTop: "1rem", fontFamily: "var(--font-mono, ui-monospace, monospace)", letterSpacing: "0.08em" }}>{card.code}</p>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.8rem", marginTop: "2rem" }}>
               {state === "ready" && <Link className={styles.lightCta} href={`/book?gift=${encodeURIComponent(code)}`}>Book with this card</Link>}
+              {(state === "ready" || state === "used") && <Link className={styles.lightLink} href={`/account?claim=${encodeURIComponent(code)}`}>Add to my account</Link>}
               {state === "used" && <Link className={styles.lightCta} href="/book">Book a detail</Link>}
               {(state === "inactive" || state === "missing") && <a className={styles.lightCta} href={site.phone.sms}>Text us</a>}
               {state !== "ready" && <Link className={styles.lightLink} href="/gift-cards">Gift cards</Link>}
@@ -85,7 +86,7 @@ export default async function GiftCardBalancePage({ params }: { params: Promise<
             )}
           </div>
           <div className={styles.heroCard} aria-hidden="true">
-            <GiftCardFace amount={state === "ready" ? Math.floor(balance / 100) : 0} to={card?.recipient_name ?? undefined} />
+            <div className={styles.heroTilt}><GiftCardFace amount={state === "ready" ? Math.floor(balance / 100) : 0} to={card?.recipient_name ?? undefined} /></div>
           </div>
         </div>
       </section>
