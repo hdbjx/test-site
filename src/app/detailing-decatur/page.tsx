@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { contact, episodes, venueFromSlug } from "@/data/detailingDecatur";
+import { contact, episodes, hero, venueFromSlug } from "@/data/detailingDecatur";
 import { pageMetadata } from "@/lib/seo";
 import s from "./page.module.css";
 
@@ -16,6 +16,7 @@ export default async function DetailingDecaturPage({ searchParams }: { searchPar
   const venue = venueFromSlug(params.for);
   const subject = venue ? `Detailing Decatur: ${venue}` : "Detailing Decatur";
   const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
+  const nextEpisode = (episodes[0]?.number ?? 0) + 1;
 
   return (
     <div className={s.page}>
@@ -42,18 +43,30 @@ export default async function DetailingDecaturPage({ searchParams }: { searchPar
                 <a href={contact.dm} target="_blank" rel="noopener noreferrer" className="btn btn-primary">We&rsquo;re in</a>
                 <a href="#episodes" className="btn btn-secondary">Watch an episode</a>
               </div>
+              <p className={s.proof}>From Every Detail, the student-run mobile detailing crew voted Best Car Wash in Decatur two years running.</p>
             </div>
-            <figure className={s.heroPhoto}>
-              <Image
-                src="/images/detailing-decatur/dd-intro-street.webp"
-                alt="Every Detail host standing on a Decatur sidewalk, filming the intro to an episode"
-                width={1200}
-                height={1600}
-                sizes="(min-width: 900px) 30vw, 15rem"
-                priority
-              />
-              <figcaption>
-                Every Detail is a student-run mobile detailing business, voted Best Car Wash in Decatur two years in a row.
+            <figure className={s.viewfinder} aria-label="Detailing Decatur camera view">
+              <div className={s.vfMedia}>
+                {hero.video ? (
+                  <video src={hero.video} poster={hero.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+                ) : (
+                  <Image
+                    src={hero.poster}
+                    alt="Every Detail host on a Decatur sidewalk, filming the intro to an episode"
+                    fill
+                    sizes="(min-width: 900px) 36vw, 90vw"
+                    priority
+                  />
+                )}
+              </div>
+              <span className={s.vfCorners} aria-hidden="true"><i /><i /><i /><i /></span>
+              <div className={s.vfTop} aria-hidden="true">
+                <span className={s.rec}><b />REC</span>
+                <span>Decatur, GA</span>
+              </div>
+              <figcaption className={s.lowerThird}>
+                <small>Detailing Decatur · Episode {nextEpisode}</small>
+                <strong>{venue ?? "Your business"}</strong>
               </figcaption>
             </figure>
           </div>
@@ -67,12 +80,21 @@ export default async function DetailingDecaturPage({ searchParams }: { searchPar
             {episodes.map((ep) => (
               <article key={ep.reelId} className={s.episode}>
                 <div className={s.reel}>
-                  <iframe
-                    src={`https://www.instagram.com/reel/${ep.reelId}/embed`}
-                    title={`Detailing Decatur, Episode ${ep.number}: ${ep.venue}`}
-                    loading="lazy"
-                    allowFullScreen
-                  />
+                  {ep.video ? (
+                    <video src={ep.video} poster={ep.poster} controls playsInline preload="none" />
+                  ) : (
+                    <a
+                      className={s.reelCover}
+                      href={`https://www.instagram.com/reel/${ep.reelId}/`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Watch Detailing Decatur, Episode ${ep.number}: ${ep.venue} on Instagram`}
+                    >
+                      <Image src={ep.poster} alt="" fill sizes="340px" />
+                      <span className={s.play} aria-hidden="true" />
+                      <span className={s.reelTag}>Ep {ep.number} · {ep.venue}</span>
+                    </a>
+                  )}
                 </div>
                 <div className={s.episodeCopy}>
                   <p className={s.episodeNo}>Episode {ep.number}</p>
