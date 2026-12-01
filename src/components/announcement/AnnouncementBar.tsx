@@ -5,14 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import styles from "./announcement.module.css";
 
-type Props = { text: string; linkText?: string; linkUrl?: string };
+type Props = { text: string; linkText?: string; linkUrl?: string; /** A page where this notice would just repeat the page. */ hideOn?: string };
 
 /**
  * Site-wide notice set in Team HQ → Settings (holiday closure, booked-out
  * week). Floats at the bottom so it never fights the fixed header, and stays
  * dismissed for that message once closed.
  */
-export function AnnouncementBar({ text, linkText, linkUrl }: Props) {
+export function AnnouncementBar({ text, linkText, linkUrl, hideOn }: Props) {
   const key = `ed-announcement:${text}`;
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -26,7 +26,7 @@ export function AnnouncementBar({ text, linkText, linkUrl }: Props) {
   }, [key]);
 
   // The booking flow has its own sticky controls along the bottom.
-  if (!open || pathname === "/book" || pathname === "/get-a-quote") return null;
+  if (!open || pathname === "/book" || pathname === "/get-a-quote" || (hideOn && pathname === hideOn)) return null;
 
   const close = () => {
     setOpen(false);

@@ -948,6 +948,13 @@
   justify-content: space-between;
 }
 
+.acct-gift-deal {
+  margin: 0.1rem 0 0;
+  color: var(--a-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
 /* Add a gift card by code */
 .acct-gift-claim {
   display: grid;

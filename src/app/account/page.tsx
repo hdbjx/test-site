@@ -5,12 +5,14 @@ import { XmasLights } from "@/components/christmas/XmasLights"; // CHRISTMAS
 import type { PortalJob } from "@/lib/client-portal";
 import { ProfileForm } from "@/components/account/ProfileForm";
 import { GiftCardClaim } from "@/components/account/GiftCardClaim";
+import { giftPromoEnds, giftPromoLive, GIFT_CARD_PROMO } from "@/data/giftCards";
 import { VehicleManager } from "@/components/account/VehicleManager";
 import { getMyGiftCards, getMyJobs, getMyPortalJobs, getMyRewardBalance, getSession, type ClientGiftCard, type ClientJob } from "@/lib/supabase/account";
 import { supabaseConfigured } from "@/lib/supabase/config";
 import { pageMetadata } from "@/lib/seo";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { conditionReportJobIds } from "@/lib/condition-report";
+import { ensureLiveCatalog } from "@/lib/live-catalog-server";
 
 /** Past jobs store the service as a display name; match it back to a bookable service. */
 function bookAgainHref(serviceName: string | null | undefined) {
@@ -27,6 +29,7 @@ const when = (iso: string) => new Intl.DateTimeFormat("en-US", { timeZone: TZ, m
 
 export default async function AccountPage({ searchParams }: { searchParams: Promise<{ claim?: string }> }) {
   if (!supabaseConfigured) redirect("/book");
+  await ensureLiveCatalog(); // holiday gift card deal line
   const session = await getSession();
   if (session.state === "signed-out") {
     // Came from a gift card's "Add to my account": come back here with the code after signing in.
@@ -150,6 +153,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               {totalCredit > 0 && <Link href="/book" className="acct-btn acct-btn-ink">Use your {credit(totalCredit)} <span aria-hidden="true">↗</span></Link>}
               <GiftCardClaim />
               <Link href="/gift-cards" className="acct-btn acct-btn-ghost">Buy a gift card <span aria-hidden="true">↗</span></Link>
+              {giftPromoLive() && <p className="acct-gift-deal">Every ${GIFT_CARD_PROMO.every} you give someone else puts ${GIFT_CARD_PROMO.reward} in your rewards{giftPromoEnds() ? `, through ${giftPromoEnds()}` : ""}.</p>}
             </div>
 
             <details className="acct-settings">

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { giftPromoEnds, giftPromoLive, GIFT_CARD_PROMO } from "@/data/giftCards";
 import { useEffect, useRef } from "react";
 import "./christmas.css";
 
@@ -12,6 +13,9 @@ import "./christmas.css";
 type Props = { kind: "booking" | "quote"; date?: Date };
 
 export function HolidayNote({ kind, date }: Props) {
+  // Holiday gift card deal (company_settings 'gift_card_promo'): one line under the note while it's live.
+  const deal = giftPromoLive();
+  const ends = giftPromoEnds();
   const beforeHolidays = !!date && date.getMonth() === 11 && date.getDate() <= 24;
   const line =
     kind === "booking"
@@ -27,11 +31,15 @@ export function HolidayNote({ kind, date }: Props) {
         <span className="xmas-note-bow" aria-hidden="true" />
         {line}
       </p>
-      {kind === "quote" && (
+      {deal ? (
+        <Link href="/gift-cards" className="xmas-note-gift">
+          {kind === "booking" ? "Gifting a detail this year?" : "Know someone who’d want one?"} Give ${GIFT_CARD_PROMO.every}, get ${GIFT_CARD_PROMO.reward} back{ends ? ` through ${ends}` : ""} <span aria-hidden="true">→</span>
+        </Link>
+      ) : kind === "quote" ? (
         <Link href="/gift-cards" className="xmas-note-gift">
           Know someone who’d want one? Give an Every Detail gift card <span aria-hidden="true">→</span>
         </Link>
-      )}
+      ) : null}
     </div>
   );
 }

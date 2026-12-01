@@ -9277,3 +9277,18 @@ html.ed-motion [data-reveal="stagger"][data-revealed="true"]>*{animation:ed-reve
   --story-photo-scale:calc(.72 + clamp(0, (var(--sp) - .08) / .5, 1) * .28);
 }
 .v37-story-photo{backface-visibility:hidden}
+
+/* Holiday gift card deal under "Gift Cards" in the menu (only while the deal is live) */
+.site-shared-menu-deal{
+  display:block;
+  margin:.5rem 0 .7rem;
+  color:#ef6f62;
+  font-family:var(--font-body);
+  font-size:.86rem;
+  font-weight:700;
+  letter-spacing:0;
+  line-height:1.2;
+  text-transform:none;
+}
+/* The floating notice stays out of the way while the menu is open */
+body:has(header[data-menu-open="true"]) aside[aria-label="Announcement"]{display:none}

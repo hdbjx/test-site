@@ -1,4 +1,5 @@
 import { teamEmailPhoto } from "@/data/team";
+import { giftPromoEnds, giftPromoLive, GIFT_CARD_PROMO } from "@/data/giftCards";
 import { xmasEmailPhoto } from "@/components/christmas/emailHats"; // CHRISTMAS
 import { site } from "@/data/site";
 import { emailOverride, liveReviewUrl, type EmailKind } from "@/lib/email-copy";
@@ -184,6 +185,20 @@ function noteBlock(title: string, body: string) {
       <tr><td style="padding:18px 20px;">
         <div style="font-size:11px;line-height:1.3;color:${BRAND.black};font-weight:900;">${escapeHtml(title)}</div>
         <div style="margin-top:6px;font-size:14px;line-height:1.65;color:${BRAND.gray};">${body}</div>
+      </td></tr>
+    </table>
+  `;
+}
+
+/** Holiday gift card deal, one quiet line with a link. Empty when the deal isn't live. */
+function giftDealLine(lead: string) {
+  if (!giftPromoLive()) return "";
+  const ends = giftPromoEnds();
+  return `
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:14px 0 0;border-top:1px solid rgba(17,17,17,.14);">
+      <tr><td style="padding:16px 0 0;font-size:14px;line-height:1.6;color:${BRAND.gray};">
+        ${escapeHtml(lead)} Give $${GIFT_CARD_PROMO.every} in gift cards and get $${GIFT_CARD_PROMO.reward} back for yourself${ends ? ` through ${escapeHtml(ends)}` : ""}.
+        <a href="https://www.everydetail.co/gift-cards" style="color:${BRAND.oxblood};font-weight:800;text-decoration:underline;text-underline-offset:3px;">Gift cards ↗</a>
       </td></tr>
     </table>
   `;
@@ -541,6 +556,19 @@ export async function sendAfterJobEmail(input: AfterJobEmail, receiptBase64?: st
       </table>
     </td></tr>` : "";
 
+  const dealEnds = giftPromoEnds();
+  const giftDealModule = giftPromoLive() ? `
+    <tr><td style="padding:0 4px 14px;">
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;border:1px solid rgba(17,17,17,.14);border-radius:12px;">
+        <tr><td style="padding:25px 26px;">
+          <div style="font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:#590d07;font-weight:800;">HOLIDAY GIFT CARDS</div>
+          <div style="margin:8px 0 7px;font-size:23px;line-height:1.15;font-weight:700;letter-spacing:-.5px;">Know someone who’d want this?</div>
+          <div style="font-size:14px;line-height:1.6;color:#666666;">Give $${GIFT_CARD_PROMO.every} in Every Detail gift cards and get $${GIFT_CARD_PROMO.reward} back in rewards for yourself${dealEnds ? `, through ${escapeHtml(dealEnds)}` : ""}.</div>
+          <div style="margin-top:17px;"><a href="https://www.everydetail.co/gift-cards" style="display:inline-block;color:#590d07;font-size:13px;font-weight:700;text-decoration:underline;text-decoration-color:#b8363d;text-underline-offset:4px;">Give a gift card ↗</a></div>
+        </td></tr>
+      </table>
+    </td></tr>` : "";
+
   const receiptModule = input.includeReceipt ? `
     <tr><td style="padding:5px 4px 0;">
       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="border-top:1px solid rgba(17,17,17,.14);">
@@ -575,6 +603,7 @@ export async function sendAfterJobEmail(input: AfterJobEmail, receiptBase64?: st
       </table>
     </td></tr>
     ${reviewModule}
+    ${giftDealModule}
     ${detailPlusModule}
     ${receiptModule}
   `, `Your ${input.service} is complete. See the transformation inside.`);
@@ -629,6 +658,7 @@ export async function sendBookingEmails(booking: BookingEmail) {
       </table>
 
       ${noteBlock("Plans change?", "Reply to this email and we’ll help. If your appointment is formally rescheduled or cancelled, we’ll send an updated confirmation automatically.")}
+      ${giftDealLine("Gifting a detail this year?")}
     `,
     `${booking.service} confirmed for ${appointment}`,
   );
@@ -777,6 +807,7 @@ export async function sendLeadEmails({ type, fields }: LeadEmail) {
           ${fields.message ? `<div style="margin:0 0 22px;padding:0 0 0 17px;border-left:3px solid ${BRAND.coral};font-size:13px;line-height:1.65;color:${BRAND.gray};"><strong style="display:block;color:${BRAND.black};margin-bottom:4px;">Vehicle notes</strong>${escapeHtml(fields.message)}</div>` : ""}
 
           ${noteBlock("What happens next", "A real person on the Every Detail team will look it over. If the build already makes sense, we’ll help you move straight into scheduling. Reply here if you forgot anything.")}
+          ${giftDealLine("Know someone who’d want one?")}
         `,
         `Your Every Detail build is saved for ${vehicle}`,
       );

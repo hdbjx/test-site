@@ -8,6 +8,7 @@ import { track } from "@/lib/analytics";
 import { supabaseConfigured } from "@/lib/supabase/config";
 import { siteVehicleLabel, useVehicle } from "@/components/vehicle/VehicleContext";
 import { vehicleLabel } from "@/data/services";
+import { giftPromoLive, GIFT_CARD_PROMO } from "@/data/giftCards";
 import { catalogPrice, catalogService } from "@/data/serviceCatalog";
 import { usd } from "@/lib/format";
 import { useJourney } from "@/components/journey/JourneyContext";
@@ -271,7 +272,12 @@ export function Header() {
                   { n: "05", label: "Gift Cards", href: "/gift-cards" },
                 ].map((item) => (
                   <Link key={item.href} href={item.href} className="site-shared-menu-link" aria-current={isActive(item.href) ? "page" : undefined}>
-                    <span>{item.n}</span><strong>{item.label}</strong><i aria-hidden="true">↗</i>
+                    <span>{item.n}</span>
+                    <strong>
+                      {item.label}
+                      {item.href === "/gift-cards" && giftPromoLive() && <small className="site-shared-menu-deal">${GIFT_CARD_PROMO.reward} back on every ${GIFT_CARD_PROMO.every}</small>}
+                    </strong>
+                    <i aria-hidden="true">↗</i>
                   </Link>
                 ))}
               </div>

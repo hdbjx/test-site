@@ -17,6 +17,7 @@ import { localBusinessSchema } from "@/lib/seo";
 import { CatalogSync } from "@/components/CatalogSync";
 import { ensureLiveCatalog } from "@/lib/live-catalog-server";
 import { AnnouncementBar } from "@/components/announcement/AnnouncementBar";
+import { giftPromoEnds, giftPromoLive, GIFT_CARD_PROMO } from "@/data/giftCards";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { MotionLayer } from "@/components/motion/MotionLayer";
 import { SnowCaps } from "@/components/christmas/SnowCaps"; // CHRISTMAS
@@ -46,7 +47,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const catalog = await ensureLiveCatalog();
   // Hide the notice after its end date (Eastern time).
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
-  const notice = site.announcement && (!site.announcement.endsOn || site.announcement.endsOn >= today) ? site.announcement : null;
+  const manual = site.announcement && (!site.announcement.endsOn || site.announcement.endsOn >= today) ? site.announcement : null;
+  // No notice written in Team HQ: show the holiday gift card deal while it's live.
+  const ends = giftPromoEnds();
+  const dealNotice = !manual && giftPromoLive()
+    ? { text: `Holiday deal: give $${GIFT_CARD_PROMO.every} in gift cards, get $${GIFT_CARD_PROMO.reward} back${ends ? ` through ${ends}` : ""}.`, linkText: "Gift cards", linkUrl: "/gift-cards" }
+    : null;
+  const notice = manual ?? dealNotice;
   // suppressHydrationWarning: the homepage intro script sets data-hero-intro on <html> before hydration.
   return (
     <html lang="en" suppressHydrationWarning>
@@ -63,7 +70,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <Footer />
-        {notice ? <AnnouncementBar text={notice.text} linkText={notice.linkText} linkUrl={notice.linkUrl} /> : null}
+        {notice ? <AnnouncementBar text={notice.text} linkText={notice.linkText} linkUrl={notice.linkUrl} hideOn={dealNotice ? "/gift-cards" : undefined} /> : null}
         <ChatWidget />
         <MotionLayer />
         <SnowCaps /> {/* CHRISTMAS */}
