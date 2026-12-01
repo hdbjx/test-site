@@ -28,7 +28,7 @@ export default async function DetailPlusPage() {
       <section className="dpx-hero" data-header-tone="light">
         <Photo id="two-tech-interior-detail" priority fill sizes="(min-width: 900px) 64vw, 90vw" className="dpx-hero-photo" />
         <DetailPlusHeroIntro>
-          <h1 className="dpx-hero-title">Detail+</h1>
+          <h1 className="dpx-hero-title" aria-label="Detail+">Detail<sup className="dpx-plus">+</sup></h1>
           <div className="dpx-hero-more">
             <p>Your regular Maintenance Detail on a schedule you pick. One flat price a visit, the same crew, no contract.</p>
             <div className="dpx-hero-row">
@@ -52,23 +52,40 @@ export default async function DetailPlusPage() {
         </p>
       </section>
 
-      <section className="dpx-covered" data-header-tone="ink">
-        <div className="dpx-shell dpx-covered-grid">
-          <div className="dpx-covered-head">
-            <h2>Detail+{" "}<br /><em>Insurance.</em></h2>
-            <p>New messes between visits are covered. A spill, a muddy week, a dog that shed everywhere: if it&rsquo;s part of your plan, we handle it on the next visit with no add-on charge.</p>
-            <figure className="dpx-covered-photo">
-              <Photo id="hq-interior-team-front-seats" sizes="(min-width: 900px) 38vw, 92vw" />
+      <section className="dpx-ins" data-header-tone="light" aria-labelledby="dpx-ins-title">
+        <div className="dpx-shell">
+          <div className="dpx-ins-top">
+            <div>
+              <h2 id="dpx-ins-title" aria-label="Detail+ Insurance">Detail<sup className="dpx-plus">+</sup>{" "}<br /><em>Insurance.</em></h2>
+              <p>Life happens between visits. If the mess is part of what your plan covers, we take care of it on your next visit. No add-on charge, no new quote, same flat price.</p>
+            </div>
+            <figure className="dpx-ins-photo">
+              <Photo id="hq-interior-team-front-seats" fill sizes="(min-width: 900px) 40vw, 92vw" />
             </figure>
           </div>
-          <div className="dpx-covered-list">
-            {detailPlusBenefits.filter((benefit) => benefit.title !== "Detail+ Insurance").map((benefit) => (
-              <div key={benefit.title} className="dpx-covered-row">
-                <strong>{benefit.title}</strong>
-                <p>{benefit.body}</p>
+          <div className="dpx-ins-cases">
+            {[
+              ["Coffee on the seat", "Covered when seat and upholstery cleaning is in your plan."],
+              ["A muddy week", "Covered by the wash, wheels and floor mats in every Maintenance plan."],
+              ["Dog hair everywhere", "Covered when pet hair removal is in your plan."],
+            ].map(([what, how]) => (
+              <div key={what} className="dpx-ins-case">
+                <strong>{what}</strong>
+                <span>{how}</span>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="dpx-perks" data-header-tone="ink" aria-label="Also included">
+        <div className="dpx-shell dpx-perks-grid">
+          {detailPlusBenefits.filter((benefit) => benefit.title !== "Detail+ Insurance").map((benefit) => (
+            <div key={benefit.title} className="dpx-perk">
+              <strong>{benefit.title}</strong>
+              <p>{benefit.body}</p>
+            </div>
+          ))}
         </div>
       </section>
 

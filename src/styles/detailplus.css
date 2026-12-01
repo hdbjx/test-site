@@ -221,3 +221,71 @@
   /* Deep scrim behind the copy so the cream text reads over the light end of the gradient. */
   .dpx-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(74, 26, 30, 0) 38%, rgba(74, 26, 30, .55) 66%, rgba(58, 20, 24, .86) 100%); }
 }
+
+/* The plus in Detail+ reads like an exponent. */
+.dpx-plus {
+  position: relative;
+  top: 0;
+  display: inline-block;
+  margin-left: .04em;
+  font-size: .56em;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: top;
+  letter-spacing: 0;
+  transform: translateY(-.02em);
+}
+.dpx-hero .dpx-plus { color: #ffd9bf; }
+
+/* ---------- Detail+ Insurance ---------- */
+.dpx-ins {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(4rem, 8vw, 7rem) 0 clamp(3.4rem, 7vw, 5.5rem);
+  color: var(--cream);
+  background:
+    var(--fx-grain) 0 0 / var(--fx-grain-size),
+    radial-gradient(70% 90% at 100% 100%, rgba(213, 104, 101, .45), transparent 60%),
+    radial-gradient(60% 80% at 0% 0%, rgba(110, 41, 45, .7), transparent 62%),
+    #140b0c;
+  background-blend-mode: overlay, normal, normal, normal;
+}
+.dpx-ins::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--fx-grain) 0 0 / var(--fx-grain-size); mix-blend-mode: soft-light; opacity: .8; }
+.dpx-ins-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(28px, 6vw, 80px); align-items: center; }
+.dpx-ins h2 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 7vw, 7rem);
+  font-weight: 900;
+  line-height: .84;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+}
+.dpx-ins h2 em { font-style: normal; color: #ffd9bf; }
+.dpx-ins h2 .dpx-plus { color: var(--red); }
+.dpx-ins-top p { max-width: 30rem; margin: 1.2rem 0 0; color: rgba(243, 237, 223, .84); font-size: clamp(1.02rem, 1.4vw, 1.15rem); line-height: 1.5; }
+.dpx-ins-photo { position: relative; margin: 0; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 10px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+.dpx-ins-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(110, 41, 45, 0) 50%, rgba(20, 11, 12, .45) 100%), var(--fx-grain) 0 0 / var(--fx-grain-size); background-blend-mode: normal, soft-light; pointer-events: none; }
+.dpx-ins-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: clamp(2.4rem, 5vw, 4rem); border-top: 1.5px solid rgba(243, 237, 223, .5); }
+.dpx-ins-case { padding: 18px clamp(14px, 2vw, 24px) 4px 0; }
+.dpx-ins-case + .dpx-ins-case { padding-left: clamp(14px, 2vw, 24px); border-left: 1px solid rgba(243, 237, 223, .16); }
+.dpx-ins-case strong { display: block; font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 800; letter-spacing: -.025em; }
+.dpx-ins-case span { display: block; margin-top: .45rem; font-size: .95rem; line-height: 1.45; color: rgba(243, 237, 223, .72); }
+
+/* ---------- Also included ---------- */
+.dpx-perks { padding: clamp(2.4rem, 5vw, 3.4rem) 0; border-bottom: 1.5px solid var(--ink); }
+.dpx-perks-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(18px, 3vw, 36px); }
+.dpx-perk { padding-top: 14px; border-top: 1.5px solid var(--ink); }
+.dpx-perk strong { display: block; font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; letter-spacing: -.02em; }
+.dpx-perk p { margin: .35rem 0 0; font-size: .93rem; line-height: 1.45; color: rgba(11, 10, 9, .64); }
+.dpx-faq { border-top: 0; }
+
+@media (max-width: 900px) {
+  .dpx-ins-top { grid-template-columns: 1fr; }
+  .dpx-ins-cases { grid-template-columns: 1fr; }
+  .dpx-ins-case, .dpx-ins-case + .dpx-ins-case { padding: 16px 0; border-left: 0; border-bottom: 1px solid rgba(243, 237, 223, .16); }
+  .dpx-perks-grid { grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+}
+@media (max-width: 520px) { .dpx-perks-grid { grid-template-columns: 1fr; } }
