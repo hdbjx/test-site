@@ -69,7 +69,7 @@
 
 .hero {
   overflow: hidden;
-  padding: clamp(8rem, 14vw, 10.5rem) 0 clamp(4rem, 7vw, 6rem);
+  padding: clamp(7rem, 10vw, 8.5rem) 0 clamp(3.5rem, 6vw, 5rem);
   background: var(--gc-ink);
   color: var(--gc-paper);
 }
@@ -86,9 +86,35 @@
   font-size: clamp(3.6rem, 9vw, 8.6rem);
 }
 
+/* The holiday deal as the headline: cream, one accent, a touch more air between lines */
+.heroTitleDeal {
+  line-height: 0.9;
+}
+
+.heroTitleDeal span {
+  font-size: clamp(2.6rem, 5.3vw, 5.1rem);
+  white-space: nowrap;
+}
+
+.heroTitle.heroTitleDeal span:last-child {
+  color: var(--gc-paper);
+}
+
+.heroTitleDeal em {
+  color: #ef6f62;
+  font-style: normal;
+}
+
+.heroKicker {
+  margin: 0 0 1.1rem;
+  color: rgba(242, 236, 223, 0.86);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
 .heroLede {
   max-width: 32rem;
-  margin: 1.6rem 0 0;
+  margin: 1.4rem 0 1.6rem;
   color: rgba(242, 236, 223, 0.78);
   font-size: clamp(1rem, 1.4vw, 1.12rem);
   line-height: 1.55;
@@ -181,41 +207,83 @@
   color: var(--gc-ink);
 }
 
+.quick button[aria-checked="true"] {
+  border-color: var(--gc-paper);
+  background: var(--gc-paper);
+  color: var(--gc-ink);
+}
+
 .quick button:focus-visible {
   outline: 2px solid var(--gc-red);
   outline-offset: 3px;
 }
 
-.heroFacts {
+.heroBuyRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem clamp(1.5rem, 4vw, 3rem);
-  margin: clamp(2.2rem, 5vw, 3.2rem) 0 0;
-  padding-top: 1.2rem;
-  border-top: 1px solid rgba(242, 236, 223, 0.22);
+  align-items: center;
+  gap: 0.8rem 1.3rem;
+  margin-top: 1.1rem;
 }
 
-.heroFacts div {
-  display: grid;
-  gap: 0.2rem;
-}
-
-.heroFacts dt {
-  order: 2;
-  color: rgba(242, 236, 223, 0.55);
+.heroBuy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 60px;
+  padding: 0 1.6rem;
+  border: 0;
+  background: #ef6f62;
+  color: var(--gc-ink);
   font-family: var(--font-display);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
 }
 
-.heroFacts dd {
-  order: 1;
+.heroBuy:hover {
+  background: #f5877b;
+}
+
+.heroBuy:active {
+  transform: translateY(1px);
+}
+
+.heroBuy:focus-visible {
+  outline: 2px solid var(--gc-paper);
+  outline-offset: 3px;
+}
+
+.heroBuy span {
+  font-size: 1.2em;
+}
+
+.heroBuyBonus {
   margin: 0;
+  color: rgba(242, 236, 223, 0.86);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.heroBuyBonus b {
+  margin-right: 0.15rem;
+  color: #ef6f62;
   font-family: var(--font-numeral);
-  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
-  line-height: 1;
+  font-size: 1.8rem;
+  font-weight: 400;
+  vertical-align: -0.12em;
+}
+
+.heroProof {
+  margin: 1.4rem 0 0;
+  color: rgba(242, 236, 223, 0.72);
+  font-size: 0.9rem;
+}
+
+.heroProof span {
+  color: #f2c14e;
 }
 
 .heroCard {
@@ -982,6 +1050,11 @@
 
   .amounts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .heroBuy {
+    width: 100%;
+    justify-content: center;
   }
 
   /* "Any amount" takes its own row instead of sitting alone under three packages */

@@ -208,7 +208,8 @@ export function Header() {
         </Link>
 
         <div className="site-shared-nav-actions">
-          {vehicleHydrated && (
+          {/* A vehicle means nothing on the gift card page; the gift's vehicle is picked in the builder. */}
+          {vehicleHydrated && pathname !== "/gift-cards" && (
             <button
               type="button"
               className={`site-context-pill ${vehicle ? "is-set" : ""}`}

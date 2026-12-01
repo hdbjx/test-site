@@ -35,8 +35,9 @@ export function GiftCardPurchaseForm() {
 
   useEffect(() => {
     const onAmount = (event: Event) => {
-      const service = (event as CustomEvent<string>).detail as GiftPackageService;
-      if (GIFT_PACKAGE_SERVICES.includes(service)) setPreset(service);
+      const pick = (event as CustomEvent<string>).detail;
+      if (pick === "custom") setPreset("custom");
+      else if (GIFT_PACKAGE_SERVICES.includes(pick as GiftPackageService)) setPreset(pick as GiftPackageService);
     };
     window.addEventListener("ed:gift-amount", onAmount);
     return () => window.removeEventListener("ed:gift-amount", onAmount);
