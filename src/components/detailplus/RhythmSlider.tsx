@@ -52,19 +52,19 @@ export function RhythmSlider({ stops, value, onChange }: { stops: RhythmStop[]; 
       const a = (v - phys.prevV) / r;
       phys.prevX = x;
       phys.prevV = v;
-      const force = -0.085 * phys.angle - 0.11 * phys.spin - 0.14 * v - 0.9 * a + kickNext;
+      const force = -0.1 * phys.angle - 0.21 * phys.spin - 0.08 * v - 0.45 * a + kickNext;
       kickNext = 0;
       phys.spin += force * r;
-      phys.angle = gsap.utils.clamp(-42, 42, phys.angle + phys.spin * r);
+      phys.angle = gsap.utils.clamp(-24, 24, phys.angle + phys.spin * r);
       if (Math.abs(phys.angle) < 0.02 && Math.abs(phys.spin) < 0.02 && Math.abs(v) < 0.01) {
         if (phys.angle !== 0) { phys.angle = 0; phys.spin = 0; gsap.set(bubble, { rotation: 0, skewX: 0 }); }
         return;
       }
       // Lean plus a little skew so it reads as being dragged through the air, not just rotated.
-      gsap.set(bubble, { rotation: phys.angle, skewX: phys.angle * -0.3 });
+      gsap.set(bubble, { rotation: phys.angle, skewX: phys.angle * -0.18 });
     };
     gsap.ticker.add(tick);
-    const nudge = (deg: number) => { kickNext = deg * 0.35; };
+    const nudge = (deg: number) => { kickNext = deg * 0.22; };
 
     const sync = () => {
       const x = Number(gsap.getProperty(thumb, "x"));
