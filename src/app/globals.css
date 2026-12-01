@@ -9303,3 +9303,25 @@ body:has(header[data-menu-open="true"]) aside[aria-label="Announcement"]{display
 .v15-maint-nudge b{color:var(--color-paper)}
 .v15-maint-nudge button{flex:none;padding:.65rem 1rem;border-radius:.5rem;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-display);font-weight:700;font-size:.9rem}
 @media(max-width:640px){.v15-flow .v15-service-maintenance:not(.is-active) .v15-service-copy strong{font-size:clamp(2rem,10vw,2.6rem)!important}.v15-most-inline{display:inline-block}.v15-service-premium:not(.is-active){padding-left:.8rem}}
+
+/* Quote progress rail: finished steps are tappable to go back. */
+.q51-progress>button{appearance:none;background:none;border:0;border-top:3px solid var(--q51-ink,#0b0a09);border-radius:0;padding:.45rem 0 .3rem;text-align:left;font:inherit;font-family:var(--font-display);font-size:.66rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:var(--q51-ink,#0b0a09);cursor:pointer;transition:color .15s,border-color .15s}
+.q51-progress>button b{margin-right:.4rem}
+.q51-progress>button:hover{color:var(--q51-coral,#d56865);border-color:var(--q51-coral,#d56865)}
+.q51-back{margin-left:.75rem;padding:.2rem .1rem;font-family:var(--font-display);font-size:.85rem;font-weight:700;color:var(--q51-coral,#d56865);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;letter-spacing:0;text-transform:none}
+@media(max-width:640px){
+  .q51-progress>button{font-size:0;padding:.45rem 0 .7rem}
+  .q51-progress>button b{font-size:.64rem;margin:0}
+}
+
+/* Booking progress: finished stages are tappable to go back. */
+.bk-progress-btn{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
+.bk-progress-btn:hover{color:var(--bk-coral)}
+.bk-progress-mobile p{display:flex;align-items:center;gap:.75rem}
+.bk-progress-back{flex:none;padding:.15rem 0;font-size:.82rem;font-weight:800;color:var(--bk-coral);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.bk-progress-segs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.bk-progress-segs button{height:14px;padding:5px 0;border:0;background:none;cursor:pointer}
+.bk-progress-segs button::before{content:"";display:block;height:3px;background:rgba(11,10,9,.14);transition:background-color .35s}
+.bk-progress-segs button.is-on::before{background:var(--bk-coral)}
+.bk-progress-segs button:disabled{cursor:default}
+.bk-progress-mobile p em{font-style:normal}

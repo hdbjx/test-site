@@ -8,10 +8,9 @@ export const BOOKING_STAGES = ["Detail", "Car", "Schedule", "Confirm"] as const;
 const MOBILE_LABELS = ["Your detail", "Your vehicle", "Time + place", "Confirm"];
 
 /** Compact funnel header: logo, title, text-us link, and a 4-stage progress rail. */
-export function BookingTopBar({ stage = -1 }: { stage?: number }) {
+export function BookingTopBar({ stage = -1, onStage }: { stage?: number; onStage?: (stage: number) => void }) {
   const { vehicle, openPicker } = useVehicle();
   const showProgress = stage >= 0;
-  const pct = showProgress ? ((stage + 1) / BOOKING_STAGES.length) * 100 : 0;
   return (
     <div className="bk-top">
       <a href="#booking-main" className="bk-skip">Skip to booking</a>
@@ -36,13 +35,35 @@ export function BookingTopBar({ stage = -1 }: { stage?: number }) {
                 className={index === stage ? "is-current" : index < stage ? "is-done" : ""}
                 aria-current={index === stage ? "step" : undefined}
               >
-                <b>{index + 1}</b> {label}
+                {onStage && index < stage ? (
+                  <button type="button" className="bk-progress-btn" onClick={() => onStage(index)} aria-label={`Back to step ${index + 1}, ${label}`}>
+                    <b>{index + 1}</b> {label}
+                  </button>
+                ) : (
+                  <><b>{index + 1}</b> {label}</>
+                )}
               </li>
             ))}
           </ol>
-          <div className="bk-progress-mobile" aria-hidden="true">
-            <p>Step {stage + 1} of {BOOKING_STAGES.length} · {MOBILE_LABELS[stage]}</p>
-            <span><i style={{ width: `${pct}%` }} /></span>
+          <div className="bk-progress-mobile">
+            <p>
+              {onStage && stage > 0 && (
+                <button type="button" className="bk-progress-back" onClick={() => onStage(stage - 1)}>← Back</button>
+              )}
+              <em>Step {stage + 1} of {BOOKING_STAGES.length} · {MOBILE_LABELS[stage]}</em>
+            </p>
+            <div className="bk-progress-segs">
+              {BOOKING_STAGES.map((label, index) => (
+                <button
+                  key={label}
+                  type="button"
+                  className={index <= stage ? "is-on" : ""}
+                  disabled={!onStage || index >= stage}
+                  onClick={() => onStage?.(index)}
+                  aria-label={`Step ${index + 1}, ${label}`}
+                />
+              ))}
+            </div>
           </div>
         </>
       )}

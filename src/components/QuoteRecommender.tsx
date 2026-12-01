@@ -278,6 +278,19 @@ export function QuoteRecommender({ defaultInterest }: { defaultInterest?: string
     if (sent) setQuoteDirty(true);
   }
 
+  // Progress rail + Back: on phones the "Your car" summary is off-screen, so this is the way back.
+  function backTo(step: "vehicle" | "condition") {
+    if (step === "vehicle") {
+      setVehicle(null);
+      setSearch("");
+    } else {
+      setCondition(null);
+    }
+    setResult(null);
+    setService(null);
+    window.setTimeout(() => document.getElementById("quote-tool")?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+  }
+
   function reset() {
     setVehicle(null);
     setSearch("");
@@ -508,12 +521,20 @@ export function QuoteRecommender({ defaultInterest }: { defaultInterest?: string
   return (
     <div className="quote-rec-shell q51-rec q53-rec" onFocus={start} onPointerDown={start}>
       <div className="q51-rec-main q53-rec-main">
-        <div className="q51-progress" aria-label="Quote progress">
-          <span className={vehicle ? "is-done" : "is-current"}><b>{vehicle ? "✓" : "01"}</b> Vehicle</span>
-          <span className={condition ? "is-done" : vehicle ? "is-current" : ""}><b>{condition ? "✓" : "02"}</b> Condition</span>
-          <span className={condition ? "is-current" : ""}><b>03</b> Issues</span>
+        <nav className="q51-progress" aria-label="Quote progress">
+          {vehicle ? (
+            <button type="button" className="is-done" onClick={() => backTo("vehicle")} aria-label="Back to step 1, vehicle"><b>✓</b> Vehicle</button>
+          ) : (
+            <span className="is-current" aria-current="step"><b>01</b> Vehicle</span>
+          )}
+          {condition ? (
+            <button type="button" className="is-done" onClick={() => backTo("condition")} aria-label="Back to step 2, condition"><b>✓</b> Condition</button>
+          ) : (
+            <span className={vehicle ? "is-current" : ""} aria-current={vehicle ? "step" : undefined}><b>02</b> Condition</span>
+          )}
+          <span className={condition ? "is-current" : ""} aria-current={condition ? "step" : undefined}><b>03</b> Issues</span>
           <span><b>04</b> Your price</span>
-        </div>
+        </nav>
 
         {!vehicle && (
           <section data-art-number="01" className="q51-step is-active q53-active-step">
@@ -550,7 +571,7 @@ export function QuoteRecommender({ defaultInterest }: { defaultInterest?: string
         {vehicle && !condition && (
           <section ref={conditionRef} data-art-number="02" className="q51-step is-active q53-active-step">
             <div className="q51-step-body">
-              <p className="q51-step-label"><b>2</b> of 4</p>
+              <p className="q51-step-label"><b>2</b> of 4 <button type="button" className="q51-back" onClick={() => backTo("vehicle")}>← Back</button></p>
               <h2>What shape is it in?</h2>
               <p className="q51-step-help">Pick the closest match.</p>
               <div className="quote-rec-condition-grid q51-condition-grid">
@@ -567,7 +588,7 @@ export function QuoteRecommender({ defaultInterest }: { defaultInterest?: string
         {vehicle && condition && (
           <section ref={concernsRef} data-art-number="03" className="q51-step is-active q53-active-step">
             <div className="q51-step-body">
-              <p className="q51-step-label"><b>3</b> of 4</p>
+              <p className="q51-step-label"><b>3</b> of 4 <button type="button" className="q51-back" onClick={() => backTo("condition")}>← Back</button></p>
               <h2>Anything bothering you?</h2>
               <p className="q51-step-help">Optional. Choose anything that applies.</p>
               <div className="quote-rec-concern-grid q51-concern-grid">

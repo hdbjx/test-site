@@ -1378,7 +1378,14 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
 
   return (
     <div className="bk-shell">
-      <BookingTopBar stage={STAGE_OF[active]} />
+      <BookingTopBar
+        stage={STAGE_OF[active]}
+        onStage={(stage) => {
+          // Jump back to the first step of an earlier stage.
+          const step = STEPS.find((s) => STAGE_OF[s] === stage);
+          if (step && STEPS.indexOf(step) <= reached) goTo(step);
+        }}
+      />
 
       <div className="bk-intro">
         <div>
