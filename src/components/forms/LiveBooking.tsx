@@ -268,6 +268,8 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
 
   const firstStep: StepId = (() => {
     const vehicleKnown = !!initialVehicle || !!(primary && vehicleIdFromSize(primary.vehicle_size));
+    // Maintenance needs an interior photo, which is asked for on the car step.
+    if (initialService === "maintenance") return "car";
     if (initialService && vehicleKnown && (fromQuote || fromHome)) return "schedule";
     if (initialService && initialVehicle) return "extras";
     if (initialService) return "car";
@@ -645,6 +647,14 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
     scrollToStep(active);
   }, [active]);
 
+  // On long steps the error line can sit below the fold: bring it (and the field) into view.
+  function scrollToError(delay = 90) {
+    window.setTimeout(() => {
+      const target = document.querySelector<HTMLElement>(".bk-step.is-active .bk-photo.is-bad, .bk-step.is-active .is-bad, .bk-step.is-active .bk-error");
+      target?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    }, delay);
+  }
+
   function goTo(step: StepId) {
     setStepError(null);
     setDrawerOpen(false);
@@ -659,11 +669,11 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
   function validate(step: StepId): { message: string; field?: string } | null {
     switch (step) {
       case "service":
-        if (!allServicesChosen) return { message: "Choose a detail to continue." };
+        return allServicesChosen ? null : { message: "Choose a detail to continue." };
+      case "car":
+        if (!allVehiclesReady) return { message: "Tell us which vehicle so we can price it.", field: "vehicle" };
         if (needsPhoto && photos.length === 0) return { message: "Add a photo of the interior to book Maintenance, or switch to Premium.", field: "photo" };
         return null;
-      case "car":
-        return allVehiclesReady ? null : { message: "Tell us which vehicle so we can price it.", field: "vehicle" };
       case "extras":
         return null;
       case "schedule":
@@ -687,7 +697,7 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
       setStepError({ step: active, message: problem.message });
       setBadField(problem.field ?? null);
       setDrawerOpen(false);
-      scrollToStep(active);
+      scrollToError();
       return;
     }
     setBadField(null);
@@ -764,6 +774,7 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
         setBadField(problem.field ?? null);
         goTo(step);
         setStepError({ step, message: problem.message });
+        scrollToError(400);
         return;
       }
     }
@@ -1429,8 +1440,7 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
                       onClick={() => {
                         const firstPick = !pickedService.current;
                         chooseService(primaryLine, 0, id);
-                        // Maintenance stays here for the photo; anything else moves on.
-                        if (firstPick && id !== "maintenance") window.setTimeout(() => goTo("car"), 240);
+                        if (firstPick) window.setTimeout(() => goTo("car"), 240);
                       }}
                     >
                       <span className="bk-pkg-head">
@@ -1460,6 +1470,12 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
                 })}
               </div>
 
+            </>
+          ))}
+
+          {renderStep("car", "02", "What are we working with?", (
+            <>
+              {resolved.map((line, index) => renderVehicleEditor(line, index))}
               {needsPhoto && (
                 <>
                   <p className="bk-upsell">
@@ -1476,12 +1492,6 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
                   />
                 </>
               )}
-            </>
-          ))}
-
-          {renderStep("car", "02", "What are we working with?", (
-            <>
-              {resolved.map((line, index) => renderVehicleEditor(line, index))}
               {lines.length < 2 && (
                 <button type="button" className="bk-link bk-add" onClick={addVehicle}>Booking two cars in one visit? + Add a second vehicle</button>
               )}
