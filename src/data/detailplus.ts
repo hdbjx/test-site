@@ -80,8 +80,8 @@ export const detailPlusBenefits = [
     body: "Your price is set when you join and stays the same visit to visit, whatever the car looks like that day.",
   },
   {
-    title: "Extra messes are covered",
-    body: "A spill, a muddy week, a dog that shed everywhere. If it's in your plan, we handle it on that visit with no add-on charge.",
+    title: "Detail+ Insurance",
+    body: "New messes between visits are covered. A spill, a muddy week, a dog that shed everywhere: if it's part of your plan, we handle it on that visit with no add-on charge.",
   },
   {
     title: "Scheduling runs itself",
@@ -117,4 +117,4 @@ export type DetailPlusBaseId = (typeof detailPlusBases)[number]["id"];
 export const detailPlusOutsideExtras = ["sealant", "jambs", "clay"];
 export const detailPlusInsideExtras = ["seats", "interior", "petHair", "trunk", "extract", "crevices"];
 
-export const detailPlusGuarantee = "Your visit follows the plan you chose, so included messes do not turn into surprise add-on charges.";
+export const detailPlusGuarantee = "Detail+ Insurance: new messes between visits are covered. If it's part of your plan, we handle it on the next visit with no add-on charge.";

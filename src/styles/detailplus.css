@@ -190,3 +190,34 @@
      where the page would show through. Offset + spread only extends down and sideways. */
   .dpx-bar { box-shadow: 0 -10px 24px rgba(11, 10, 9, .18), 0 140px 0 140px #0b0a09; }
 }
+
+/* ---------- Hero entrance (DetailPlusHeroIntro) ---------- */
+.dpx-intro:not(.is-in) .dpx-hero-title,
+.dpx-intro:not(.is-in) .dpx-hero-more { visibility: hidden; animation: dpx-failsafe 0s linear 3s forwards; }
+@keyframes dpx-failsafe { to { visibility: visible; } }
+.dpx-hero-title .dpx-char { will-change: transform; }
+.dpx-hero .dpx-hero-photo { transform-origin: 70% 50%; }
+
+/* Phones: the hero is one full screen of gradient photo with DETAIL+ big at the bottom. */
+@media (max-width: 700px) {
+  .dpx-hero { min-height: 100svh; }
+  .dpx-hero .dpx-hero-photo {
+    width: 100%;
+    opacity: .7;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0, 0, 0, .25) 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0, 0, 0, .25) 78%, transparent 100%);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+  .dpx-hero .dpx-hero-photo img { object-position: 62% 40%; }
+  .dpx-hero-copy { padding: 0 0 max(2rem, calc(env(safe-area-inset-bottom) + 1.4rem)); }
+  .dpx-hero h1 { font-size: clamp(5rem, 27vw, 7.4rem); line-height: .78; letter-spacing: -.065em; }
+  .dpx-hero p { margin-top: 1rem; font-size: 1.04rem; }
+  .dpx-hero-row { margin-top: 1.3rem; gap: 16px 20px; }
+}
+.dpx-hero-title { white-space: nowrap; }
+@media (max-width: 700px) {
+  .dpx-hero h1 { font-size: clamp(4.2rem, 23vw, 6.6rem); }
+  /* Deep scrim behind the copy so the cream text reads over the light end of the gradient. */
+  .dpx-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(74, 26, 30, 0) 38%, rgba(74, 26, 30, .55) 66%, rgba(58, 20, 24, .86) 100%); }
+}

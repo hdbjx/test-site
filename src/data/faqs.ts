@@ -168,7 +168,7 @@ export const detailPlusFaqs: Faq[] = [
   },
   {
     q: "What if my car is extra dirty one visit?",
-    a: "Spills, stains, crumbs and pet hair that are included in your plan are handled on that visit with no add-on charge.",
+    a: "That's what Detail+ Insurance is for. Spills, stains, crumbs and pet hair that are part of your plan are handled on that visit with no add-on charge.",
     confirmed: true,
   },
   {

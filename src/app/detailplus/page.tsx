@@ -3,8 +3,9 @@ import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
 import { DetailPlusForm } from "@/components/forms/DetailPlusForm";
+import { DetailPlusHeroIntro } from "@/components/detailplus/DetailPlusHeroIntro";
 import { getDetailPlusCatalog } from "@/lib/detailPlusCatalog";
-import { detailPlusBenefits, detailPlusGuarantee, detailPlusMinimum, detailPlusSteps } from "@/data/detailplus";
+import { detailPlusBenefits, detailPlusMinimum, detailPlusSteps } from "@/data/detailplus";
 import { startingPrice } from "@/data/services";
 import { detailPlusFaqs } from "@/data/faqs";
 import { usd } from "@/lib/format";
@@ -26,14 +27,16 @@ export default async function DetailPlusPage() {
     <div className="dpx-page">
       <section className="dpx-hero" data-header-tone="light">
         <Photo id="two-tech-interior-detail" priority fill sizes="(min-width: 900px) 64vw, 90vw" className="dpx-hero-photo" />
-        <div className="dpx-shell dpx-hero-copy">
-          <h1>Detail+</h1>
-          <p>Your regular Maintenance Detail on a schedule you pick. One flat price a visit, the same crew, no contract.</p>
-          <div className="dpx-hero-row">
-            <span className="dpx-from"><small>from</small>{usd(catalog.minimum)}<small>a visit</small></span>
-            <a href="#club-builder" className="dpx-btn dpx-btn-light">Build your plan</a>
+        <DetailPlusHeroIntro>
+          <h1 className="dpx-hero-title">Detail+</h1>
+          <div className="dpx-hero-more">
+            <p>Your regular Maintenance Detail on a schedule you pick. One flat price a visit, the same crew, no contract.</p>
+            <div className="dpx-hero-row">
+              <span className="dpx-from"><small>from</small>{usd(catalog.minimum)}<small>a visit</small></span>
+              <a href="#club-builder" className="dpx-btn dpx-btn-light">Build your plan</a>
+            </div>
           </div>
-        </div>
+        </DetailPlusHeroIntro>
       </section>
 
       <section id="how-it-works" className="dpx-shell dpx-how" data-header-tone="ink">
@@ -52,14 +55,14 @@ export default async function DetailPlusPage() {
       <section className="dpx-covered" data-header-tone="ink">
         <div className="dpx-shell dpx-covered-grid">
           <div className="dpx-covered-head">
-            <h2>If it&rsquo;s in the plan,{" "}<br /><em>it&rsquo;s covered.</em></h2>
-            <p>{detailPlusGuarantee}</p>
+            <h2>Detail+{" "}<br /><em>Insurance.</em></h2>
+            <p>New messes between visits are covered. A spill, a muddy week, a dog that shed everywhere: if it&rsquo;s part of your plan, we handle it on the next visit with no add-on charge.</p>
             <figure className="dpx-covered-photo">
               <Photo id="hq-interior-team-front-seats" sizes="(min-width: 900px) 38vw, 92vw" />
             </figure>
           </div>
           <div className="dpx-covered-list">
-            {detailPlusBenefits.map((benefit) => (
+            {detailPlusBenefits.filter((benefit) => benefit.title !== "Detail+ Insurance").map((benefit) => (
               <div key={benefit.title} className="dpx-covered-row">
                 <strong>{benefit.title}</strong>
                 <p>{benefit.body}</p>
