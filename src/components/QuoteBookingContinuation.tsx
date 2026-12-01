@@ -8,6 +8,7 @@ import { AddressFields } from "@/components/forms/AddressFields";
 import { LeadSourceField } from "@/components/forms/LeadSourceField";
 import { Honeypot } from "@/components/forms/parts";
 import { TurnstileField } from "@/components/forms/TurnstileField";
+import { BookingPhotoField, type BookingPhoto } from "@/components/forms/BookingPhotoField";
 import { track } from "@/lib/analytics";
 
 const TZ = "America/New_York";
@@ -35,6 +36,7 @@ export function QuoteBookingContinuation({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [booked, setBooked] = useState<{start:string; price:number} | null>(null);
+  const [photos, setPhotos] = useState<BookingPhoto[]>([]);
   const availabilityRef = useRef<HTMLElement>(null);
   const finishRef = useRef<HTMLFormElement>(null);
 
@@ -112,11 +114,12 @@ export function QuoteBookingContinuation({
     const leadSource = get("leadSource");
     if (!address) { setError("Add the service address to finish booking."); return; }
     if (!leadSource) { setError("Tell us how you heard about Every Detail."); return; }
+    if (service === "maintenance" && photos.length === 0) { setError("Add a photo of the interior to book Maintenance."); return; }
     setSending(true); setError(null);
     void behavior("booking_started", { selectedSlot:selected.toISOString() });
     const res = await fetch("/api/book", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({
       vehicles:[{vehicle,service,vehicleId:null,addons,paint}], start:selected.toISOString(), name, phone:phone.replace(/\D/g,""), email, address,
-      notes:get("service_notes"), leadSource, leadSourceDetail:get("leadSourceDetail"),
+      notes:get("service_notes"), leadSource, leadSourceDetail:get("leadSourceDetail"), photoPaths:photos.map(p => p.path),
       ed_trap:get("ed_trap"), turnstileToken:get("turnstileToken"),
     })}).catch(() => null);
     const json = res ? await res.json().catch(() => ({})) : {};
@@ -150,6 +153,7 @@ export function QuoteBookingContinuation({
       <TurnstileField action="booking" />
       <div className="quote-inline-selected"><span>Your time</span><strong>{fmtDay(selected)} at {fmtTime(selected)}</strong><button type="button" onClick={() => setSelected(null)}>Change</button></div>
       <div><p className="field-label">Where are we coming?</p><p className="quote-inline-help">You already gave us your name, phone, email, vehicle and service. We only need the service address.</p><AddressFields /></div>
+      {service === "maintenance" && <BookingPhotoField photos={photos} onChange={setPhotos} />}
       <div className="quote-inline-source"><LeadSourceField /></div>
       {error && <p className="quote-rec-error" role="alert">{error}</p>}
       <button type="submit" className="btn btn-primary quote-inline-confirm" disabled={sending}>{sending ? "Booking…" : `Confirm ${fmtDay(selected)} at ${fmtTime(selected)} ↗`}</button>

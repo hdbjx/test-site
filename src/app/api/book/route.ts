@@ -17,6 +17,7 @@ import { refreshMeetTimes } from "@/lib/meet-times";
 import { upsertWebsiteContact } from "@/lib/website-contact";
 import { enforceRateLimits, ipLimit, normalizedEmail, normalizedPhone, valueLimit, verifyTurnstile } from "@/lib/public-security";
 import { ensureLiveCatalog } from "@/lib/live-catalog-server";
+import { BOOKING_PHOTO_BUCKET, LAST_DETAILED, MAX_BOOKING_PHOTOS, isBookingPhotoPath, isLastDetailed } from "@/lib/booking-photos";
 
 export const dynamic = "force-dynamic";
 
@@ -117,6 +118,8 @@ export async function POST(req: Request) {
   const leadSourceDetail = str(body.leadSourceDetail, 200);
   const giftCardCode = str(body.giftCardCode, 64).toUpperCase();
   const requested = rawItems(body);
+  const photoPaths = (Array.isArray(body.photoPaths) ? body.photoPaths : []).filter(isBookingPhotoPath).slice(0, MAX_BOOKING_PHOTOS);
+  const lastDetailed = isLastDetailed(body.lastDetailed) ? body.lastDetailed : null;
 
   if (!start || Number.isNaN(Date.parse(start)) || requested.length < 1 || requested.length > 2) {
     return NextResponse.json({ ok: false, error: "Pick your vehicle, service and time." }, { status: 422 });
@@ -282,6 +285,17 @@ export async function POST(req: Request) {
 
   const totalPrice = lines.reduce((sum, line) => sum + line.price, 0);
   const minutes = Math.max(...lines.map((line) => line.minutes));
+  // Maintenance is for cars already in good shape: a photo of the interior is required.
+  if (lines.some((line) => line.service === "maintenance") && photoPaths.length === 0) {
+    return NextResponse.json({ ok: false, error: "Add a photo of the interior to book a Maintenance Detail, or switch to Premium.", field: "photo" }, { status: 422 });
+  }
+  const photoUrls: string[] = [];
+  for (const path of photoPaths) {
+    const signed = await supabaseAdmin().storage.from(BOOKING_PHOTO_BUCKET).createSignedUrl(path, 60 * 60 * 24 * 365);
+    if (signed.data?.signedUrl) photoUrls.push(signed.data.signedUrl);
+    else console.error("[book] photo sign", signed.error);
+  }
+
   const baseCrew = Math.max(...lines.map((line) => line.crew));
   const crew = baseCrew + Math.max(0, lines.length - 1);
   const appointmentService = lines.length === 1 ? lines[0].serviceName : `${lines.length}-vehicle appointment`;
@@ -301,6 +315,8 @@ export async function POST(req: Request) {
     variablePricing.length ? `Price to confirm before service: ${[...new Set(variablePricing)].join(", ")}` : "",
     hasPaintWork ? "Paint correction/coating selected from website quote. Confirm separate paint-production scheduling with client." : "",
     selectedGiftCard ? `Gift card selected at booking: •••• ${selectedGiftCard.code.slice(-4)}. Apply at checkout, not at booking.` : "",
+    lastDetailed ? `Last detailed: ${LAST_DETAILED[lastDetailed]}` : "",
+    photoUrls.length ? `Customer interior photo${photoUrls.length > 1 ? "s" : ""}: ${photoUrls.join(" ")}` : "",
   ].filter(Boolean).join(" | ");
 
   const { data, error } = await supabaseAdmin().rpc("book_multi_vehicle_job", {

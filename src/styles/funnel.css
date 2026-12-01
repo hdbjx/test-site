@@ -557,3 +557,71 @@
 .q51-top-actions { display: flex; align-items: center; justify-content: flex-end; gap: clamp(.6rem, 1.6vw, 1.4rem); min-width: 0; }
 .q51-top-actions .q51-top-vehicle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .q51-top-book { white-space: nowrap; }
+
+/* ---------- Detail choice nudges (Premium default, Maintenance photo) ---------- */
+.bk-page .bk-last { margin-bottom: 18px; }
+.bk-page .bk-last-q { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: -.01em; }
+.bk-page .bk-last-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.bk-page .bk-last-opt {
+  min-height: 2.6rem;
+  padding: .5rem .9rem;
+  border: 1.5px solid var(--fn-rule);
+  border-radius: 999px;
+  background: transparent;
+  font-size: .92rem;
+  font-weight: 600;
+  color: rgba(11, 10, 9, .78);
+  transition: border-color .15s, background-color .15s, color .15s;
+}
+.bk-page .bk-last-opt:hover { border-color: var(--fn-ink); }
+.bk-page .bk-last-opt.is-on { border-color: var(--fn-ink); background: var(--fn-ink); color: var(--fn-cream); }
+
+.bk-page .bk-pkg-name { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.bk-page .bk-pkg-badge {
+  display: inline-block;
+  padding: .22rem .5rem .2rem;
+  border-radius: 999px;
+  background: var(--fn-deep);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1.2;
+}
+.bk-page .bk-pkg-premium .bk-pkg-price small { color: var(--fn-deep) !important; font-family: var(--font-display) !important; font-weight: 700 !important; }
+.bk-page .bk-pkg-premium.is-on { box-shadow: 4px 4px 0 var(--fn-deep) !important; }
+.bk-page .bk-pkg-maintenance:not(.is-on) .bk-pkg-name { font-size: 1.1rem !important; }
+.bk-page .bk-pkg-maintenance:not(.is-on) .bk-pkg-price { font-size: 1.55rem !important; color: rgba(11, 10, 9, .7); }
+.bk-page .bk-pkg-skips { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: .45rem; font-size: .82rem; color: rgba(11, 10, 9, .5); }
+.bk-page .bk-pkg-warn { display: block; margin-top: .45rem; font-size: .85rem; font-weight: 600; color: var(--fn-deep); }
+
+.bk-page .bk-upsell {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--fn-deep);
+  background: rgba(184, 54, 61, .07);
+  font-size: .95rem;
+  line-height: 1.45;
+}
+.bk-page .bk-upsell button, .bk-page .bk-photo-alt button {
+  font-weight: 700;
+  color: var(--fn-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.bk-photo { margin-top: 16px; padding: 16px; border: 1.5px solid var(--fn-ink, #0b0a09); border-radius: 8px; background: var(--fn-paper, #faf6ec); }
+.bk-photo.is-bad { border-color: var(--fn-deep, #b8363d); box-shadow: 0 0 0 3px rgba(184, 54, 61, .18); }
+.bk-photo-copy strong { display: block; font-family: var(--font-display); font-size: 1.05rem; }
+.bk-photo-copy p { margin-top: 4px; font-size: .9rem; line-height: 1.45; color: rgba(11, 10, 9, .68); }
+.bk-photo-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.bk-photo-thumb { position: relative; width: 84px; height: 84px; overflow: hidden; border: 1.5px solid var(--fn-ink, #0b0a09); border-radius: 6px; }
+.bk-photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bk-photo-thumb button { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; background: rgba(11, 10, 9, .8); color: #fff; font-size: 15px; line-height: 22px; }
+.bk-photo-add { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 84px; padding: 0 18px; border: 1.5px dashed rgba(11, 10, 9, .45); border-radius: 6px; font-weight: 700; cursor: pointer; }
+.bk-photo-add:hover { border-color: var(--fn-ink, #0b0a09); }
+.bk-photo-add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.bk-photo-error { margin-top: 8px; font-size: .88rem; font-weight: 600; color: var(--fn-deep, #b8363d); }
+.bk-photo-alt { margin-top: 10px; font-size: .88rem; color: rgba(11, 10, 9, .62); }

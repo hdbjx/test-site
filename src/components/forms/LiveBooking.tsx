@@ -21,6 +21,8 @@ import { BookingTopBar } from "./BookingTopBar";
 import { Honeypot } from "./parts";
 import { TurnstileField } from "./TurnstileField";
 import { HolidayNote } from "@/components/christmas/HolidayNote"; // CHRISTMAS
+import { BookingPhotoField, type BookingPhoto } from "./BookingPhotoField";
+import { LAST_DETAILED, type LastDetailed } from "@/lib/booking-photos";
 
 /* ------------------------------------------------------------------ */
 /* Time helpers (all scheduling is Eastern)                            */
@@ -102,16 +104,19 @@ const PACKAGE_COPY: Record<ServiceId, { label: string; points: string[]; badge?:
   },
   premium: {
     label: "Bring it back",
-    badge: "Most popular",
-    line: "Everything in Maintenance, plus a full interior deep clean and spray sealant.",
+    badge: "Most booked",
+    line: "Everything in Maintenance, plus a full interior deep clean and spray sealant. Where most first-time clients start.",
     points: services.premium.includes,
   },
   maintenance: {
     label: "Keep it clean",
-    line: "Exterior hand wash, interior vacuum and wipe-down, windows and wheels.",
+    line: "For cars already on a regular schedule. A quick reset between full details.",
     points: services.maintenance.includes,
   },
 };
+
+/** What Maintenance leaves out, shown on its row. */
+const MAINTENANCE_SKIPS = ["Interior deep clean", "Seats and console detailed", "Paint sealant"];
 
 const ADDON_DESC: Record<AddonId, string> = {
   Sealant: "Adds exterior protection and makes future washes easier.",
@@ -245,7 +250,8 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
   const inClass = useSchoolHours();
 
   const [lines, setLines] = useState<BookingLine[]>(() => {
-    const service = initialService ?? null;
+    // Premium is preselected: it's the right detail for most cars that aren't on a schedule.
+    const service: ServiceId = initialService ?? "premium";
     return [{
       key: 1,
       savedId: primary && !initialVehicle ? primary.id : "size",
@@ -307,6 +313,9 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
   const [phone, setPhone] = useState(nationalPhone(account?.phone ?? ""));
   const [contactEmail, setContactEmail] = useState("");
   const [badField, setBadField] = useState<string | null>(null);
+  const pickedService = useRef(false);
+  const [photos, setPhotos] = useState<BookingPhoto[]>([]);
+  const [lastDetailed, setLastDetailed] = useState<LastDetailed | null>(null);
 
   const [slots, setSlots] = useState<Date[] | null>(null);
   const [slotsError, setSlotsError] = useState<string | null>(null);
@@ -415,8 +424,8 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
 
   // Reuse explicit session choices, but never override a service/vehicle supplied in the booking URL.
   useEffect(() => {
-    if (initialService || !serviceIntent || !isServiceId(serviceIntent)) return;
-    setLines((current) => current.map((line, index) => index === 0 && !line.service ? { ...line, service: serviceIntent } : line));
+    if (initialService || pickedService.current || !serviceIntent || !isServiceId(serviceIntent)) return;
+    setLines((current) => current.map((line, index) => index === 0 ? { ...line, service: serviceIntent } : line));
   }, [initialService, serviceIntent]);
 
   // Quote handoff: carry the contact info captured on the quote page.
@@ -447,6 +456,7 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
     return { ...line, saved, savedSize, vehicle, typed, title, base, extras: addonTotal + paintTotal };
   });
   const allServicesChosen = resolved.every((line) => !!line.service);
+  const needsPhoto = resolved.some((line) => line.service === "maintenance");
   const allVehiclesReady = resolved.every((line) => !!line.vehicle);
   const priced = allServicesChosen && allVehiclesReady;
   const detailTotal = priced ? resolved.reduce((sum, l) => sum + (l.base ?? 0), 0) : null;
@@ -649,7 +659,9 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
   function validate(step: StepId): { message: string; field?: string } | null {
     switch (step) {
       case "service":
-        return allServicesChosen ? null : { message: "Choose a detail to continue." };
+        if (!allServicesChosen) return { message: "Choose a detail to continue." };
+        if (needsPhoto && photos.length === 0) return { message: "Add a photo of the interior to book Maintenance, or switch to Premium.", field: "photo" };
+        return null;
       case "car":
         return allVehiclesReady ? null : { message: "Tell us which vehicle so we can price it.", field: "vehicle" };
       case "extras":
@@ -694,6 +706,7 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
 
 
   function chooseService(line: (typeof resolved)[number], index: number, service: ServiceId) {
+    if (index === 0) pickedService.current = true;
     updateLine(line.key, { service, addons: line.addons.filter((addon) => !isAddonIncludedInService(service, addon)) });
     if (index === 0) setServiceIntent(service);
     track("service_select", { service, vehicle: line.vehicle, location: "book", vehicleNumber: index + 1 });
@@ -787,6 +800,8 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
         leadSource: get("leadSource"),
         leadSourceDetail: get("leadSourceDetail"),
         giftCardCode: giftCardPreview ? giftCardCode.trim().toUpperCase() : null,
+        photoPaths: needsPhoto ? photos.map((photo) => photo.path) : [],
+        lastDetailed,
         ed_trap: get("ed_trap"),
         turnstileToken: get("turnstileToken"),
       }),
@@ -1339,6 +1354,9 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
   }
 
   const primaryLine = resolved[0];
+  const upgradeGap = primaryLine.vehicle
+    ? PRICING[primaryLine.vehicle].premium.price - PRICING[primaryLine.vehicle].maintenance.price
+    : startingPrice("premium") - startingPrice("maintenance");
   const barPrice = total !== null ? `${usd(total)}${hasVariableAddons ? "+" : ""}` : fromTotal ? `From ${usd(fromTotal)}` : "";
   const barName = primaryLine.service ? services[primaryLine.service].name : "Choose a detail";
   const servicePicked = !!primaryLine.service;
@@ -1371,39 +1389,96 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
             <TurnstileField action="booking" />
           </div>
           {renderStep("service", "01", "Pick your detail", (
-            <div className="bk-pkgs" role="radiogroup" aria-label="Choose your detail">
-              {PACKAGE_ORDER.map((id) => {
-                const copy = PACKAGE_COPY[id];
-                const on = primaryLine.service === id;
-                const price = primaryLine.vehicle ? PRICING[primaryLine.vehicle][id].price : null;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    role="radio"
-                    aria-checked={on}
-                    className={`bk-pkg ${on ? "is-on" : ""}`}
-                    onClick={() => {
-                      const firstSelection = !primaryLine.service;
-                      chooseService(primaryLine, 0, id);
-                      if (firstSelection) window.setTimeout(() => goTo("car"), 240);
-                    }}
-                  >
-                    <span className="bk-pkg-head">
-                      <span className="bk-pkg-name">{services[id].name.replace(/ Detail$/, "")}</span>
-                      <span className="bk-pkg-price">{price ? usd(price) : <><small>from</small>{usd(startingPrice(id))}</>}</span>
-                    </span>
-                    <span className="bk-pkg-line">{copy.line}</span>
-                    {(copy.badge || (on && primaryLine.vehicle)) && (
-                      <span className="bk-pkg-meta">
-                        <span className="bk-pkg-pop">{copy.badge ? "Most people pick this one" : ""}</span>
-                        {on && primaryLine.vehicle && <span>About {durationShort(PRICING[primaryLine.vehicle][id].minutes)} for your {sizeLabel(primaryLine.vehicle).toLowerCase()}</span>}
+            <>
+              <div className="bk-last" role="radiogroup" aria-label="When was it last professionally detailed?">
+                <p className="bk-last-q">When was it last professionally detailed?</p>
+                <div className="bk-last-opts">
+                  {(Object.keys(LAST_DETAILED) as LastDetailed[]).map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      role="radio"
+                      aria-checked={lastDetailed === key}
+                      className={`bk-last-opt ${lastDetailed === key ? "is-on" : ""}`}
+                      onClick={() => {
+                        setLastDetailed(key);
+                        track("booking_last_detailed", { answer: key });
+                        // Not on a schedule: Premium is the right call. Recent: leave their pick alone.
+                        if (key !== "recent" && primaryLine.service === "maintenance") chooseService(primaryLine, 0, "premium");
+                      }}
+                    >
+                      {LAST_DETAILED[key]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bk-pkgs" role="radiogroup" aria-label="Choose your detail">
+                {PACKAGE_ORDER.map((id) => {
+                  const copy = PACKAGE_COPY[id];
+                  const on = primaryLine.service === id;
+                  const price = primaryLine.vehicle ? PRICING[primaryLine.vehicle][id].price : null;
+                  const notForThisCar = id === "maintenance" && !!lastDetailed && lastDetailed !== "recent";
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      className={`bk-pkg bk-pkg-${id} ${on ? "is-on" : ""}`}
+                      onClick={() => {
+                        const firstPick = !pickedService.current;
+                        chooseService(primaryLine, 0, id);
+                        // Maintenance stays here for the photo; anything else moves on.
+                        if (firstPick && id !== "maintenance") window.setTimeout(() => goTo("car"), 240);
+                      }}
+                    >
+                      <span className="bk-pkg-head">
+                        <span className="bk-pkg-name">
+                          {services[id].name.replace(/ Detail$/, "")}
+                          {copy.badge && <span className="bk-pkg-badge">{copy.badge}</span>}
+                        </span>
+                        <span className="bk-pkg-price">
+                          {id === "premium" ? (
+                            <><small>+{usd(upgradeGap)}</small>{price ? usd(price) : usd(startingPrice(id))}</>
+                          ) : price ? usd(price) : <><small>from</small>{usd(startingPrice(id))}</>}
+                        </span>
                       </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+                      <span className="bk-pkg-line">{copy.line}</span>
+                      {id === "maintenance" && (
+                        <span className="bk-pkg-skips">
+                          {MAINTENANCE_SKIPS.map((item) => <span key={item}>✕ {item}</span>)}
+                        </span>
+                      )}
+                      {notForThisCar && <span className="bk-pkg-warn">Best for cars detailed in the last 2 months.</span>}
+                      {on && primaryLine.vehicle && (
+                        <span className="bk-pkg-meta">
+                          <span />
+                          <span>About {durationShort(PRICING[primaryLine.vehicle][id].minutes)} for your {sizeLabel(primaryLine.vehicle).toLowerCase()}</span>
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {needsPhoto && (
+                <>
+                  <p className="bk-upsell">
+                    <b>Most first-time clients go Premium.</b> It&rsquo;s {usd(upgradeGap)} more and adds a full interior deep clean and spray sealant.{" "}
+                    <button type="button" onClick={() => { resolved.forEach((line, i) => line.service === "maintenance" && chooseService(line, i, "premium")); setPhotos([]); }}>
+                      Switch to Premium
+                    </button>
+                  </p>
+                  <BookingPhotoField
+                    photos={photos}
+                    onChange={setPhotos}
+                    invalid={badField === "photo"}
+                    onSwitchToPremium={() => { resolved.forEach((line, i) => line.service === "maintenance" && chooseService(line, i, "premium")); setPhotos([]); }}
+                  />
+                </>
+              )}
+            </>
           ))}
 
           {renderStep("car", "02", "What are we working with?", (

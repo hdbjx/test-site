@@ -10,6 +10,7 @@ export type EventName =
   | "service_select" // { service, vehicle?, location }
   | "booking_submit" // booking request sent: { vehicle, service }
   | "booking_add_vehicle" // second vehicle added to a booking: { count }
+  | "booking_last_detailed" // "when was it last detailed" answered on /book: { answer }
   | "addon_select" // add-on toggled during booking: { addon, action, service, location }
   | "post_booking_addon" // add-on attached from booking confirmation: { addon, service, price }
   | "quote_start" // first interaction with the quote form
