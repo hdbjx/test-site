@@ -23,7 +23,7 @@ export function RhythmSlider({ stops, value, onChange }: { stops: RhythmStop[]; 
   const last = stops.length - 1;
   const index = Math.max(0, stops.findIndex((stop) => stop.id === value));
   const [shown, setShown] = useState(index);
-  const api = useRef<{ goTo: (i: number, nudge?: number) => void } | null>(null);
+  const api = useRef<{ goTo: (i: number, kick?: number) => void; step: (d: number) => void } | null>(null);
   const valueRef = useRef(value);
   valueRef.current = value;
 
@@ -39,27 +39,51 @@ export function RhythmSlider({ stops, value, onChange }: { stops: RhythmStop[]; 
     const stepX = () => width() / last;
     const nearest = (x: number) => Math.max(0, Math.min(last, Math.round(x / stepX())));
 
-    const tilt = gsap.quickTo(bubble, "rotation", { duration: reduce ? 0 : 0.9, ease: "elastic.out(1, 0.32)" });
+    // Bubble physics: the pin hangs off the thumb like a balloon on a spring. Pulling the thumb
+    // drags it back (lean against the motion), acceleration jerks it, and on release it swings
+    // back and forth past upright until the damping settles it.
+    const phys = { prevX: 0, prevV: 0, angle: 0, spin: 0 };
+    let kickNext = 0;
+    const tick = () => {
+      if (reduce) return;
+      const r = gsap.ticker.deltaRatio(60);
+      const x = Number(gsap.getProperty(thumb, "x"));
+      const v = (x - phys.prevX) / r;
+      const a = (v - phys.prevV) / r;
+      phys.prevX = x;
+      phys.prevV = v;
+      const force = -0.085 * phys.angle - 0.11 * phys.spin - 0.14 * v - 0.9 * a + kickNext;
+      kickNext = 0;
+      phys.spin += force * r;
+      phys.angle = gsap.utils.clamp(-42, 42, phys.angle + phys.spin * r);
+      if (Math.abs(phys.angle) < 0.02 && Math.abs(phys.spin) < 0.02 && Math.abs(v) < 0.01) {
+        if (phys.angle !== 0) { phys.angle = 0; phys.spin = 0; gsap.set(bubble, { rotation: 0, skewX: 0 }); }
+        return;
+      }
+      // Lean plus a little skew so it reads as being dragged through the air, not just rotated.
+      gsap.set(bubble, { rotation: phys.angle, skewX: phys.angle * -0.3 });
+    };
+    gsap.ticker.add(tick);
+    const nudge = (deg: number) => { kickNext = deg * 0.35; };
+
     const sync = () => {
       const x = Number(gsap.getProperty(thumb, "x"));
       gsap.set(bubble, { x });
       gsap.set(fill, { width: x + thumb.offsetWidth / 2 + 4 });
       const i = nearest(x);
       setShown((cur) => (cur === i ? cur : i));
-      if (!reduce) {
-        const v = InertiaPlugin.isTracking(thumb) ? Number(InertiaPlugin.getVelocity(thumb, "x")) : 0;
-        tilt(gsap.utils.clamp(-30, 30, -v / 45));
-      }
     };
     const settle = () => {
       const i = nearest(Number(gsap.getProperty(thumb, "x")));
-      tilt(0);
+      target = i;
       gsap.to(bubble, { scale: 1, duration: reduce ? 0 : 0.6, ease: "elastic.out(1, 0.45)" });
       const id = stops[i]?.id;
       if (id && id !== valueRef.current) onChange(id);
     };
 
+    let target = index;
     gsap.set(thumb, { x: index * stepX() });
+    phys.prevX = index * stepX();
     sync();
 
     const [drag] = Draggable.create(thumb, {
@@ -71,16 +95,17 @@ export function RhythmSlider({ stops, value, onChange }: { stops: RhythmStop[]; 
       onPress: () => { gsap.to(bubble, { scale: 1.14, duration: 0.25, ease: "back.out(2)" }); },
       onDrag: sync,
       onThrowUpdate: sync,
-      onRelease: function (this: Draggable) { if (!this.isThrowing) { const i = nearest(this.x); gsap.to(thumb, { x: i * stepX(), duration: 0.35, ease: "power3.out", onUpdate: sync, onComplete: settle }); } },
+      onRelease: function (this: Draggable) { if (!this.isThrowing) { const i = nearest(this.x); gsap.to(thumb, { x: i * stepX(), duration: 0.35, ease: "back.out(1.6)", onUpdate: sync, onComplete: settle }); } },
       onThrowComplete: settle,
     });
 
-    const goTo = (i: number, nudge = 0) => {
+    const goTo = (i: number, kick = 0) => {
       const clamped = Math.max(0, Math.min(last, i));
-      if (!reduce && nudge) tilt(nudge);
-      gsap.to(thumb, { x: clamped * stepX(), duration: reduce ? 0 : 0.55, ease: "power3.out", onUpdate: sync, onComplete: settle });
+      target = clamped;
+      if (kick) nudge(kick);
+      gsap.to(thumb, { x: clamped * stepX(), duration: reduce ? 0 : 0.5, ease: "back.out(1.4)", overwrite: true, onUpdate: sync, onComplete: settle });
     };
-    api.current = { goTo };
+    api.current = { goTo, step: (d: number) => goTo(target + d, d > 0 ? -16 : 16) };
 
     // Tap anywhere on the track to jump there.
     const onTrackDown = (e: PointerEvent) => {
@@ -101,6 +126,7 @@ export function RhythmSlider({ stops, value, onChange }: { stops: RhythmStop[]; 
     ro.observe(track);
 
     return () => {
+      gsap.ticker.remove(tick);
       ro.disconnect();
       track.removeEventListener("pointerdown", onTrackDown);
       drag.kill();
@@ -120,11 +146,10 @@ export function RhythmSlider({ stops, value, onChange }: { stops: RhythmStop[]; 
   }, [index, last]);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    const go = (i: number, nudge: number) => { e.preventDefault(); api.current?.goTo(i, nudge); };
-    if (e.key === "ArrowRight" || e.key === "ArrowUp") go(index + 1, -16);
-    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") go(index - 1, 16);
-    else if (e.key === "Home") go(0, 0);
-    else if (e.key === "End") go(last, 0);
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); api.current?.step(1); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); api.current?.step(-1); }
+    else if (e.key === "Home") { e.preventDefault(); api.current?.goTo(0); }
+    else if (e.key === "End") { e.preventDefault(); api.current?.goTo(last); }
   };
 
   const stop = stops[shown] ?? stops[0];

@@ -153,7 +153,7 @@ export const ceramicFaqs: Faq[] = [
 export const detailPlusFaqs: Faq[] = [
   {
     q: "How much does Detail+ cost?",
-    a: "You build the plan and see the price right away. Each task is priced for your vehicle, tighter schedules get a discount, and every visit has a $100 minimum. The price is flat every visit.",
+    a: "You build the plan and see the price right away. Each task is priced for your vehicle, tighter schedules get a discount, and every visit has a $90 minimum. The price is flat every visit.",
     confirmed: true,
   },
   {

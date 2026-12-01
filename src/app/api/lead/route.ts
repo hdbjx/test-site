@@ -170,7 +170,7 @@ export async function POST(req: Request) {
       );
     }
     fields.quotedPerVisit = String(quote.perVisit);
-    fields.quoteDisplay = `$${quote.perVisit} per visit (${quote.discountPct}% rhythm discount${quote.minimumApplied ? ", $100 minimum applied" : ""}; tasks total $${quote.subtotal})`;
+    fields.quoteDisplay = `$${quote.perVisit} per visit (${quote.discountPct}% rhythm discount${quote.minimumApplied ? `, $${catalog.minimum} minimum applied` : ""}; tasks total $${quote.subtotal})`;
   }
 
   if ((fields.phone.match(/\d/g) ?? []).length < 10) {

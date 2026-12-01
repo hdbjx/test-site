@@ -47,7 +47,7 @@ export default function Mock() {
           <h1>Detail+</h1>
           <p>Your regular Maintenance Detail on a schedule you pick. One flat price a visit, the same crew, no contract.</p>
           <div className="dpm-hero-row">
-            <span className="dpm-from"><small>from</small>$100<small>a visit</small></span>
+            <span className="dpm-from"><small>from</small>{usd(cat.minimum)}<small>a visit</small></span>
             <a href="#plan" className="dpm-btn">Build your plan</a>
           </div>
         </div>
