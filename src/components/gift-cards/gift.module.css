@@ -289,7 +289,27 @@
 .heroCard {
   justify-self: center;
   width: min(460px, 100%);
+}
+
+.heroTilt {
   transform: rotate(-4deg);
+}
+
+/* Phones get the card right under the headline; the desktop one sits in the right column. */
+.heroCardMobile {
+  display: none;
+}
+
+/* Entrance (GiftCardIntro): hidden until the script starts, shown anyway after 3s. */
+.heroIntro:not(.isIn) h1,
+.heroIntro:not(.isIn) [data-hero-card],
+.heroIntro:not(.isIn) [data-hero-more] {
+  visibility: hidden;
+  animation: gc-failsafe 0s linear 3s forwards;
+}
+
+@keyframes gc-failsafe {
+  to { visibility: visible; }
 }
 
 /* ---------- the card face ---------- */
@@ -1029,9 +1049,27 @@
     grid-template-columns: 1fr;
   }
 
-  /* The builder's live preview shows the same card a scroll later. */
+  /* One column: the card moves up under the headline (heroCardMobile). */
   .heroCard {
     display: none;
+  }
+
+  .heroCardMobile {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: min(460px, 92%);
+    margin: 2.4rem 0 0.4rem 2%;
+  }
+
+  /* warm light behind the card so it lifts off the green */
+  .heroCardMobile::before {
+    content: "";
+    position: absolute;
+    inset: -28% -18%;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgb(239 111 98 / 0.42), rgb(239 111 98 / 0.14) 55%, transparent);
+    pointer-events: none;
   }
 
   .previewCol {
@@ -1055,6 +1093,60 @@
   .heroBuy {
     width: 100%;
     justify-content: center;
+  }
+
+  /* Mobile hero: big headline, the card front and center, picks in a tidy 2 x 2 */
+  .hero {
+    padding-bottom: 3rem;
+  }
+
+  .heroTitleDeal span {
+    font-size: 12.3vw;
+  }
+
+  .heroKicker {
+    margin-bottom: 0.8rem;
+  }
+
+  .heroCardMobile {
+    width: 92%;
+    margin: 2.6rem 0 0.6rem 3%;
+  }
+
+  .heroCardMobile .heroTilt {
+    transform: rotate(-5deg);
+  }
+
+  .heroCardMobile .card {
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25), 0 30px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .heroLede {
+    margin-top: 1.6rem;
+  }
+
+  .quick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .quick button {
+    min-width: 0;
+    padding: 0.55rem 0.5rem;
+  }
+
+  .heroBuyRow {
+    gap: 0.7rem;
+  }
+
+  .heroBuyBonus {
+    width: 100%;
+    text-align: center;
+  }
+
+  .heroProof {
+    text-align: center;
   }
 
   /* "Any amount" takes its own row instead of sitting alone under three packages */

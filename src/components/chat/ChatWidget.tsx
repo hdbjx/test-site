@@ -145,7 +145,7 @@ export function ChatWidget() {
   };
 
   return (
-    <div className={styles.root} data-open={open} data-funnel={pathname === "/get-a-quote" || pathname === "/detailplus" || undefined}>
+    <div className={styles.root} data-open={open} data-funnel={pathname === "/get-a-quote" || pathname === "/detailplus" || pathname === "/gift-cards" || undefined}>
       {open && (
         <section className={styles.panel} role="dialog" aria-label="Chat with Every Detail">
           <header className={styles.head}>
