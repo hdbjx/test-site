@@ -9281,7 +9281,7 @@ html.ed-motion [data-reveal="stagger"][data-revealed="true"]>*{animation:ed-reve
 /* Holiday gift card deal under "Gift Cards" in the menu (only while the deal is live) */
 .site-shared-menu-deal{
   display:block;
-  margin:.5rem 0 .7rem;
+  margin:.45rem 0 0;
   color:#ef6f62;
   font-family:var(--font-body);
   font-size:.86rem;
@@ -9292,3 +9292,4 @@ html.ed-motion [data-reveal="stagger"][data-revealed="true"]>*{animation:ed-reve
 }
 /* The floating notice stays out of the way while the menu is open */
 body:has(header[data-menu-open="true"]) aside[aria-label="Announcement"]{display:none}
+.site-shared-menu-link:has(.site-shared-menu-deal){padding-top:.85rem!important;padding-bottom:.85rem!important}

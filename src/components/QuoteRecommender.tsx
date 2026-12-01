@@ -443,21 +443,31 @@ export function QuoteRecommender({ defaultInterest }: { defaultInterest?: string
     }
 
     return (
-      <div ref={resultRef} className="quote-rec-result q100-result" id="quote-personal-result">
-        <section className="q100-match is-revealed" role="status">
-          <p className="q79-eyebrow">{firstName ? `Here's your quote, ${firstName}` : "Your quote"} · {vehicleName}</p>
-          <div className="q100-reveal-row">
-            <h2>{activeService.name}</h2>
-            <div className="q100-price"><strong>{totalDisplay}</strong>{extrasSummary.length > 0 && <small>Includes {extrasSummary.join(", ")}</small>}</div>
-          </div>
-          <p className="q100-reason">{personalReason}</p>
-          <ul className="q100-includes">{included.map((item) => <li key={item}>{item}</li>)}</ul>
-          <p className="q100-note">{totalNote} A copy is on its way to {email.trim()}.</p>
-          <HolidayNote kind="quote" /> {/* CHRISTMAS */}
-          <details className="quote-rec-why-details"><summary>Why this fits your {vehicle.model}</summary><p>{result.why}</p></details>
+      <div ref={resultRef} className="quote-rec-result q100-result qr-revealed" id="quote-personal-result">
+        <section className="qr-ticket" role="status">
+          <p className="qr-hello">{firstName ? `${firstName}, here’s your quote.` : "Here’s your quote."}</p>
+          <p className="qr-car">{vehicleName} · {vehicleLabel(vehicle.vehicle)}</p>
+          <h2 className="qr-service">{activeService.name}</h2>
+          <p className="qr-price">
+            <strong>{totalDisplay}</strong>
+            {extrasSummary.length > 0 && <span>with {extrasSummary.join(" + ")}</span>}
+          </p>
+          <a href="#quote-lock-in" className="qr-cta" onClick={(e) => { e.preventDefault(); document.getElementById("quote-lock-in")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+            Pick a time <span aria-hidden="true">→</span>
+          </a>
+          <p className="qr-fine">{totalNote} A copy is on its way to {email.trim()}.</p>
         </section>
 
-        <section className="q100-timing">
+        <section className="qr-why">
+          <h3>Why this one</h3>
+          <p>{personalReason}</p>
+          <ul className="qr-includes">{included.map((item) => <li key={item}>{item}</li>)}</ul>
+          <details className="qr-more"><summary>Everything we’ll do</summary><p>{result.why}</p></details>
+        </section>
+
+        <HolidayNote kind="quote" /> {/* CHRISTMAS */}
+
+        <section className="q100-timing qr-timing">
           <h3>When are you hoping to get it done?</h3>
           <div role="radiogroup" aria-label="When are you hoping to get it done?">
             {timingOptions.map((item) => (
@@ -466,6 +476,7 @@ export function QuoteRecommender({ defaultInterest }: { defaultInterest?: string
           </div>
         </section>
 
+        <div id="quote-lock-in" className="qr-lock-in">
         <QuoteBookingContinuation
           vehicle={vehicle.vehicle}
           service={service}
@@ -478,6 +489,7 @@ export function QuoteRecommender({ defaultInterest }: { defaultInterest?: string
           sessionId={sessionId}
           bookingHref={selectedBookingHref()}
         />
+        </div>
 
         <button type="button" className="q100-customize-toggle" onClick={() => setCustomizeExpanded((value) => !value)} aria-expanded={customizeExpanded}>{customizeExpanded ? "Hide options ↑" : "Add extras or upgrade +"}</button>
         {customizeExpanded && (
