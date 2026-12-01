@@ -29,10 +29,10 @@ export function GiftCardIntro() {
           </h1>
           <p className={styles.heroLede}>A real Every Detail gift card for any detail, add-on or upgrade. Pay by Venmo or Zelle and we activate it as soon as payment is confirmed.</p>
           {promoLive && (
-            <p className={styles.heroDeal}>
-              <b>${GIFT_CARD_PROMO.reward} back</b>
-              <span>for every ${GIFT_CARD_PROMO.every} you give someone else{ends ? `, through ${ends}` : ""}. It goes to your rewards, so the gift stays whole.</span>
-            </p>
+            <div className={styles.deal}>
+              <p>Give ${GIFT_CARD_PROMO.every}. <em>Get ${GIFT_CARD_PROMO.reward} back.</em></p>
+              <small>For every ${GIFT_CARD_PROMO.every} in gift cards you buy for someone else, ${GIFT_CARD_PROMO.reward} goes into your rewards{ends ? `. Through ${ends}.` : "."}</small>
+            </div>
           )}
           <p className={styles.quickLabel}>Gift a detail</p>
           <div className={styles.quick} role="group" aria-label="Gift card amounts">

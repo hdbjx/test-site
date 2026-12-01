@@ -150,7 +150,7 @@ export function GiftCardPurchaseForm() {
           {packages.map((pkg) => (
             <button key={pkg.service} type="button" aria-pressed={preset === pkg.service} onClick={() => setPreset(pkg.service)}>
               <span>{pkg.label}</span>${pkg.amount}
-              {promoLive && giftPromoReward(pkg.amount) > 0 && <small className={styles.amountBonus}>you get ${giftPromoReward(pkg.amount)}</small>}
+              {promoLive && giftPromoReward(pkg.amount) > 0 && <small className={styles.amountBonus}>+${giftPromoReward(pkg.amount)} for you</small>}
             </button>
           ))}
           <button type="button" aria-pressed={preset === "custom"} onClick={() => setPreset("custom")}>Any amount</button>
@@ -193,22 +193,26 @@ export function GiftCardPurchaseForm() {
         </div>
       </div>
 
+      {promoLive && (
+        <div className={styles.bonusTicket} data-off={reward <= 0 || !forSomeoneElse ? "" : undefined} aria-live="polite">
+          <b>+${forSomeoneElse ? reward : 0}</b>
+          <div>
+            <strong>{!forSomeoneElse ? "No holiday bonus on this one" : reward > 0 ? "Your holiday bonus" : `Gift $${GIFT_CARD_PROMO.every} to get $${GIFT_CARD_PROMO.reward}`}</strong>
+            <span>
+              {!forSomeoneElse
+                ? "The bonus is for gift cards you buy for someone else."
+                : reward > 0
+                  ? `$${GIFT_CARD_PROMO.reward} for every $${GIFT_CARD_PROMO.every} you give. It goes into your rewards when we activate the card, for your own next detail.`
+                  : `Every $${GIFT_CARD_PROMO.every} you give puts $${GIFT_CARD_PROMO.reward} in your rewards.`}
+            </span>
+          </div>
+        </div>
+      )}
+
       <div className={styles.total}>
         <div>
           <span>Total</span>
           <strong>${Number.isFinite(amount) ? amount : 0}</strong>
-          {promoLive && (
-            <p className={styles.bonus} data-off={reward <= 0 || !forSomeoneElse ? "" : undefined} aria-live="polite">
-              <b>+${forSomeoneElse ? reward : 0}</b>
-              <span>
-                {!forSomeoneElse
-                  ? "The holiday bonus is for cards you give to someone else."
-                  : reward > 0
-                    ? "back to you in rewards when we activate the card. Use it on your own next detail."
-                    : `Gift $${GIFT_CARD_PROMO.every} or more and you get rewards back.`}
-              </span>
-            </p>
-          )}
           <small>Activation happens after we confirm payment, normally the same day during business hours.</small>
         </div>
         <button className={styles.submit} disabled={busy || amount < 25 || amount > 2000}>
