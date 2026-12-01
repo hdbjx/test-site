@@ -589,7 +589,6 @@
   letter-spacing: .01em;
   line-height: 1.2;
 }
-.bk-page .bk-pkg-premium .bk-pkg-price small { color: var(--fn-deep) !important; font-family: var(--font-display) !important; font-weight: 700 !important; }
 .bk-page .bk-pkg-premium.is-on { box-shadow: 4px 4px 0 var(--fn-deep) !important; }
 .bk-page .bk-pkg-maintenance:not(.is-on) .bk-pkg-name { font-size: 1.1rem !important; }
 .bk-page .bk-pkg-maintenance:not(.is-on) .bk-pkg-price { font-size: 1.55rem !important; color: rgba(11, 10, 9, .7); }

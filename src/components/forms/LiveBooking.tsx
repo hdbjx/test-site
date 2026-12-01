@@ -1439,9 +1439,7 @@ export function LiveBooking({ account, email, garage = [], initialVehicle, initi
                           {copy.badge && <span className="bk-pkg-badge">{copy.badge}</span>}
                         </span>
                         <span className="bk-pkg-price">
-                          {id === "premium" ? (
-                            <><small>+{usd(upgradeGap)}</small>{price ? usd(price) : usd(startingPrice(id))}</>
-                          ) : price ? usd(price) : <><small>from</small>{usd(startingPrice(id))}</>}
+                          {price ? usd(price) : <><small>from</small>{usd(startingPrice(id))}</>}
                         </span>
                       </span>
                       <span className="bk-pkg-line">{copy.line}</span>
