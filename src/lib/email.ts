@@ -190,15 +190,20 @@ function noteBlock(title: string, body: string) {
   `;
 }
 
-/** Holiday gift card deal, one quiet line with a link. Empty when the deal isn't live. */
-function giftDealLine(lead: string) {
+/**
+ * Holiday gift card deal callout for customer emails. Bold red card with the
+ * offer, the end date and a button. Empty when the deal isn't live (Team HQ).
+ */
+function giftDealCallout(question = "Know someone who\u2019d want one?") {
   if (!giftPromoLive()) return "";
   const ends = giftPromoEnds();
   return `
-    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:14px 0 0;border-top:1px solid rgba(17,17,17,.14);">
-      <tr><td style="padding:16px 0 0;font-size:14px;line-height:1.6;color:${BRAND.gray};">
-        ${escapeHtml(lead)} Give $${GIFT_CARD_PROMO.every} in gift cards and get $${GIFT_CARD_PROMO.reward} back for yourself${ends ? ` through ${escapeHtml(ends)}` : ""}.
-        <a href="https://www.everydetail.co/gift-cards" style="color:${BRAND.oxblood};font-weight:800;text-decoration:underline;text-underline-offset:3px;">Gift cards ↗</a>
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:22px 0 0;background:${BRAND.coral};border:2px solid ${BRAND.black};box-shadow:4px 4px 0 ${BRAND.black};">
+      <tr><td style="padding:22px 22px 20px;">
+        <div style="font-size:10px;line-height:1.2;letter-spacing:1.8px;text-transform:uppercase;color:#ffe3dc;font-weight:900;">Holiday deal${ends ? ` · ends ${escapeHtml(ends)}` : ""}</div>
+        <div style="margin-top:9px;font-size:28px;line-height:1.02;letter-spacing:-.8px;color:#ffffff;font-weight:900;">Give $${GIFT_CARD_PROMO.every}, get $${GIFT_CARD_PROMO.reward} back.</div>
+        <div style="margin-top:10px;font-size:14px;line-height:1.55;color:#fff4f0;">${escapeHtml(question)} For every $${GIFT_CARD_PROMO.every} in Every Detail gift cards you give someone else, $${GIFT_CARD_PROMO.reward} goes into your own rewards for your next detail.</div>
+        <div style="margin-top:16px;"><a href="https://www.everydetail.co/gift-cards" style="display:inline-block;padding:12px 18px;background:${BRAND.cream};border:1px solid ${BRAND.black};color:${BRAND.black};text-decoration:none;font-size:13px;line-height:1.2;font-weight:900;">Give a gift card ↗</a></div>
       </td></tr>
     </table>
   `;
@@ -288,6 +293,7 @@ export function buildGiftCardRequestEmail(input: {
     ${input.paymentMethod === "venmo" && input.paymentUrl ? `<div style="margin:0 0 25px;">${actionButton("Open Venmo", input.paymentUrl)}</div>` : ""}
 
     ${noteBlock("Then you’re done.", `${deliveryCopy}${reward ? ` Your ${reward} holiday bonus goes into the rewards on this email at the same time, for your own next detail.` : ""} Purchased gift-card value does not expire and has no inactivity fee.`)}
+    ${giftDealCallout("Giving more than one?")}
   `, `${amount} gift card for ${input.recipientName}. Use reference ${input.reference} when you send payment.`);
 }
 
@@ -335,6 +341,7 @@ export function buildGiftCardActivatedEmail(input: {
     <div style="margin:0 0 22px;">${actionButton("Add it to your account", `https://www.everydetail.co/account?claim=${encodeURIComponent(input.code)}`, true)}</div>
 
     <p style="margin:0;font-size:13px;line-height:1.7;color:${BRAND.gray};">Use part or all of the balance. Anything left stays available for a future visit. No expiration and no inactivity fee.</p>
+    ${giftDealCallout("Want to pass the favor on?")}
   `, `${purchaser} sent you a ${amount} Every Detail gift card. Your code is ${input.code}.`);
 }
 
@@ -369,6 +376,7 @@ export function buildGiftCardSentConfirmationEmail(input: {
     ${reward ? `<div style="margin:0 0 14px;">${noteBlock(`${reward} for you, too.`, "Your holiday bonus is in your Every Detail rewards now. Sign in with this email to see it, or mention it when you book your own detail.")}</div>` : ""}
 
     ${noteBlock("You’re all set.", "We sent the active card directly to them. Keep this email for your records, and reply here if anything looks off.")}
+    ${giftDealCallout("Anyone else on your list?")}
   `, `Your ${amount} gift card for ${input.recipientName} has been sent.`);
 }
 
@@ -556,18 +564,8 @@ export async function sendAfterJobEmail(input: AfterJobEmail, receiptBase64?: st
       </table>
     </td></tr>` : "";
 
-  const dealEnds = giftPromoEnds();
-  const giftDealModule = giftPromoLive() ? `
-    <tr><td style="padding:0 4px 14px;">
-      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;border:1px solid rgba(17,17,17,.14);border-radius:12px;">
-        <tr><td style="padding:25px 26px;">
-          <div style="font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:#590d07;font-weight:800;">HOLIDAY GIFT CARDS</div>
-          <div style="margin:8px 0 7px;font-size:23px;line-height:1.15;font-weight:700;letter-spacing:-.5px;">Know someone who’d want this?</div>
-          <div style="font-size:14px;line-height:1.6;color:#666666;">Give $${GIFT_CARD_PROMO.every} in Every Detail gift cards and get $${GIFT_CARD_PROMO.reward} back in rewards for yourself${dealEnds ? `, through ${escapeHtml(dealEnds)}` : ""}.</div>
-          <div style="margin-top:17px;"><a href="https://www.everydetail.co/gift-cards" style="display:inline-block;color:#590d07;font-size:13px;font-weight:700;text-decoration:underline;text-decoration-color:#b8363d;text-underline-offset:4px;">Give a gift card ↗</a></div>
-        </td></tr>
-      </table>
-    </td></tr>` : "";
+  const giftDealCard = giftDealCallout("Know someone who\u2019d want this?");
+  const giftDealModule = giftDealCard ? `<tr><td style="padding:0 4px 14px;">${giftDealCard}</td></tr>` : "";
 
   const receiptModule = input.includeReceipt ? `
     <tr><td style="padding:5px 4px 0;">
@@ -653,12 +651,12 @@ export async function sendBookingEmails(booking: BookingEmail) {
 
       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:0 0 22px;">
         ${checklistRow("01", "You’re booked", "No deposit confirmation or extra form is needed right now.")}
-        ${checklistRow("02", "We’ll remind you", "You’ll get a practical reminder before the appointment.")}
+        ${checklistRow("02", "Clear out the car before we come", "Take personal items out ahead of time: bags, car seats, chargers, papers, trash, and anything in the trunk, glovebox, door pockets, and cupholders. We’ll send a reminder the day before.")}
         ${checklistRow("03", "Meet your team", "On the day of the detail, we’ll send your assigned crew once they’re set.")}
       </table>
 
       ${noteBlock("Plans change?", "Reply to this email and we’ll help. If your appointment is formally rescheduled or cancelled, we’ll send an updated confirmation automatically.")}
-      ${giftDealLine("Gifting a detail this year?")}
+      ${giftDealCallout("Gifting a detail this year?")}
     `,
     `${booking.service} confirmed for ${appointment}`,
   );
@@ -807,7 +805,7 @@ export async function sendLeadEmails({ type, fields }: LeadEmail) {
           ${fields.message ? `<div style="margin:0 0 22px;padding:0 0 0 17px;border-left:3px solid ${BRAND.coral};font-size:13px;line-height:1.65;color:${BRAND.gray};"><strong style="display:block;color:${BRAND.black};margin-bottom:4px;">Vehicle notes</strong>${escapeHtml(fields.message)}</div>` : ""}
 
           ${noteBlock("What happens next", "A real person on the Every Detail team will look it over. If the build already makes sense, we’ll help you move straight into scheduling. Reply here if you forgot anything.")}
-          ${giftDealLine("Know someone who’d want one?")}
+          ${giftDealCallout()}
         `,
         `Your Every Detail build is saved for ${vehicle}`,
       );
@@ -832,6 +830,7 @@ export async function sendLeadEmails({ type, fields }: LeadEmail) {
           </table>
 
           ${noteBlock("Next up", "We’ll confirm your plan and help set the first visit. There’s no contract. If you need to change the vehicle, tasks, or rhythm, reply here.")}
+          ${giftDealCallout()}
         `,
         `Your Detail+ plan: ${fields.frequency || "maintenance"} · ${vehicle}`,
       );
@@ -843,6 +842,7 @@ export async function sendLeadEmails({ type, fields }: LeadEmail) {
           ${headline(`${firstName ? `${escapeHtml(firstName)}, we’ve` : "We’ve"} got your request.`)}
           ${lede("Your request made it to the Every Detail team. We’ll review the details and follow up directly.")}
           ${noteBlock("Need to add something?", "Reply to this email and it’ll land with the same team reviewing your request.")}
+          ${giftDealCallout()}
         `,
         "Your request made it to Every Detail",
       );
@@ -976,7 +976,7 @@ export async function sendDayOfJobConfirmationEmail(booking: DayOfJobConfirmatio
 
       ${noteBlock(
         "No need to confirm anything.",
-        "We’ve got it from here. Just make sure we can access the vehicle at the scheduled time. We bring our own power and water. If anything changes, reply to this email.",
+        "We’ve got it from here. Just make sure we can access the vehicle at the scheduled time, and please take your personal items out first: bags, car seats, chargers, papers, trash, and anything in the trunk, glovebox, door pockets, and cupholders. We bring our own power and water. If anything changes, reply to this email.",
       )}
 
       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:18px 0 0;background:#ffffff;border:1px solid rgba(17,17,17,.14);">
@@ -991,6 +991,7 @@ export async function sendDayOfJobConfirmationEmail(booking: DayOfJobConfirmatio
           </td>
         </tr>
       </table>
+      ${giftDealCallout("Gifting a detail this year?")}
     `,
     `We’re all set for your ${appointmentTime} Every Detail appointment today.`,
   );
@@ -1034,12 +1035,13 @@ export async function sendJobReminderEmail(booking: JobReminderEmail) {
 
       <div style="margin:0 0 6px;font-size:10px;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:${BRAND.oxblood};font-weight:900;">Before we get there</div>
       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:0 0 22px;">
-        ${checklistRow("01", "Make the vehicle accessible", "Have it unlocked or the key available when the team arrives.")}
-        ${checklistRow("02", "Give us room to work", "If possible, have the vehicle parked where we can comfortably work around it.")}
-        ${checklistRow("03", "That’s basically it", "We bring our own power, water, equipment, and products.")}
+        ${checklistRow("01", "Take your stuff out", "Clear out personal items before we arrive: bags, car seats, chargers, papers, trash, and anything in the trunk, glovebox, door pockets, center console, and cupholders. We can only clean what we can reach, and we don’t want to move your things.")}
+        ${checklistRow("02", "Make the vehicle accessible", "Have it unlocked or the key available when the team arrives.")}
+        ${checklistRow("03", "Give us room to work", "If possible, have the vehicle parked where we can comfortably work around it. We bring our own power, water, equipment, and products.")}
       </table>
 
       ${noteBlock("Something changed?", "Reply to this email. If we formally move the appointment, you’ll receive a fresh confirmation with the new time.")}
+      ${giftDealCallout("Gifting a detail this year?")}
     `,
     `Your Every Detail appointment is ${appointment}`,
   );
@@ -1086,7 +1088,10 @@ export async function sendDetailPlusWeekReminderEmail(booking: JobReminderEmail)
         <a href="https://www.everydetail.co/account/sign-in?next=/account" style="display:block;padding:13px 16px;background:${BRAND.red};border:1px solid ${BRAND.black};box-shadow:3px 3px 0 ${BRAND.black};color:#ffffff;text-decoration:none;text-align:center;font-size:13px;line-height:1.2;font-weight:900;">View my visit ↗</a>
       </div>
 
+      ${noteBlock("Before the visit", "Take your personal items out of the car beforehand: bags, car seats, chargers, papers, trash, and anything in the trunk, glovebox, door pockets, and cupholders, so we can clean every surface.")}
+      <div style="height:12px;"></div>
       ${noteBlock("Need a different day?", `Reply to this email or text ${escapeHtml(phone)} and we’ll move it. Your plan and pricing stay the same.`)}
+      ${giftDealCallout()}
     `,
     `Your next Detail+ visit is ${appointment}`,
   );
@@ -1133,6 +1138,7 @@ export async function sendJobRescheduledEmail(booking: JobChangeEmail) {
       </table>
 
       ${noteBlock("You’re confirmed for the new time.", "You don’t need to do anything else. We’ll use the updated appointment for future reminders and your day-of team confirmation.")}
+      ${giftDealCallout()}
     `,
     `Your Every Detail appointment moved to ${newAppointment}`,
   );
@@ -1174,6 +1180,7 @@ export async function sendJobCancellationEmail(booking: JobChangeEmail) {
 
       <div style="margin:0 0 12px;">${actionButton("Book a new time", "https://www.everydetail.co/book")}</div>
       ${noteBlock("Need help?", "Reply to this email and we’ll help you find another time. If you meant to keep the appointment, contact us as soon as you can.")}
+      ${giftDealCallout()}
     `,
     `Your ${appointment} Every Detail appointment has been cancelled`,
   );
