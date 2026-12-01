@@ -35,7 +35,9 @@ export const episodes: Episode[] = [
  * and set `video`; until then the photo shows.
  */
 export const hero: { video?: string; poster: string } = {
-  poster: "/images/detailing-decatur/dd-intro-street.webp",
+  // 12s cut from the Churchill Grounds episode (walk-in, stage, interview).
+  video: "/videos/detailing-decatur/hero-loop.mp4",
+  poster: "/images/detailing-decatur/dd-hero-poster.webp",
 };
 
 /** Proper spellings for lowercase slugs whose title-cased version would be wrong. */

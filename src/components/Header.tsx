@@ -24,6 +24,7 @@ const ROUTE_HEADER_TONE: Record<string, HeaderTone> = {
   "/blog": "light",
   "/ceramic": "light",
   "/detailplus": "light",
+  "/detailing-decatur": "light",
   "/gift-cards": "light",
   "/info-form": "ink",
   "/mobile-car-detailing": "ink",
@@ -210,7 +211,7 @@ export function Header() {
 
         <div className="site-shared-nav-actions">
           {/* A vehicle means nothing on the gift card page; the gift's vehicle is picked in the builder. */}
-          {vehicleHydrated && pathname !== "/gift-cards" && (
+          {vehicleHydrated && pathname !== "/gift-cards" && !pathname.startsWith("/detailing-decatur") && (
             <button
               type="button"
               className={`site-context-pill ${vehicle ? "is-set" : ""}`}
