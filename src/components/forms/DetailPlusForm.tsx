@@ -71,6 +71,12 @@ export function DetailPlusForm({ catalog = staticDetailPlusCatalog }: { catalog?
   const cadence = rhythms.find((r) => r.id === freq) ?? rhythms[0];
   const quote = useMemo(() => quoteDetailPlus(vehicle, freq, taskIds, catalog), [vehicle, freq, taskIds.join(","), catalog]); // eslint-disable-line react-hooks/exhaustive-deps
   const baseTotal = baseTasks.reduce((n, id) => n + detailPlusTaskPrice(id, vehicle, catalog), 0);
+  // Every price on the page is shown at the chosen frequency's rate, so the numbers you
+  // read always add up to (about) the per-visit price in the summary and bottom bar.
+  const rate = (amount: number) => Math.round(amount * (1 - (cadence?.discount ?? 0)));
+  // The base uses the same $5 rounding and minimum as the real quote, so with no extras it
+  // matches the bottom bar exactly.
+  const baseShown = Math.max(minimum, Math.round((baseTotal * (1 - (cadence?.discount ?? 0))) / 5) * 5);
   const vehicleTypeLabel = vehicles.find((v) => v.id === vehicle)?.label ?? "";
   const displayVehicle = siteVehicle ? siteVehicleLabel(siteVehicle) : vehicleTypeLabel;
   const taskLabels = tasks.filter((t) => taskIds.includes(t.id)).map((t) => t.label);
@@ -177,18 +183,30 @@ export function DetailPlusForm({ catalog = staticDetailPlusCatalog }: { catalog?
             )}
           </fieldset>
 
+          <div className="dpx-block">
+            <p className="dpx-step" id="dpx-freq"><b>2</b> How often</p>
+            <RhythmSlider stops={stops} value={freq} onChange={(id) => { setFreq(id); touch(); }} />
+            <div className="dpx-cycle" aria-label={`${cadence.label}: visits across the next 13 weeks`}>
+              {marks.map((on, i) => <span key={i} className={on ? "on" : ""}>{i + 1}</span>)}
+            </div>
+            <p className="dpx-fine">Weeks we come over the next 13 weeks.</p>
+          </div>
+
           <fieldset className="dpx-block">
-            <legend className="dpx-step"><b>2</b> What we do every visit</legend>
+            <legend className="dpx-step"><b>3</b> What we do every visit</legend>
             <div className="dpx-seg" role="radiogroup" aria-label="What we clean">
               {detailPlusBases.map((b) => (
                 <button key={b.id} type="button" role="radio" aria-checked={b.id === baseId} className={b.id === baseId ? "on" : ""} onClick={() => pickBase(b.id)}>{b.label}</button>
               ))}
             </div>
             <div className="dpx-included">
-              <div className="dpx-included-head"><strong>{base.name}</strong><span>{usd(baseTotal)}</span></div>
+              <div className="dpx-included-head">
+                <strong>{base.name}</strong>
+                <span>{baseShown < baseTotal && <s>{usd(baseTotal)}</s>}{usd(baseShown)}</span>
+              </div>
               <p>{baseTasks.map((id) => tasks.find((t) => t.id === id)?.label).filter(Boolean).join(" · ")}</p>
             </div>
-            <p className="dpx-sub">Add anything else, every visit</p>
+            <p className="dpx-sub">Add anything else, every visit{cadence.discount > 0 ? ` (${Math.round(cadence.discount * 100)}% off included)` : ""}</p>
             <div className="dpx-list">
               {addons.map((t) => {
                 const on = extras.includes(t.id);
@@ -196,21 +214,13 @@ export function DetailPlusForm({ catalog = staticDetailPlusCatalog }: { catalog?
                   <button key={t.id} type="button" role="checkbox" aria-checked={on} className={`dpx-row ${on ? "on" : ""}`} onClick={() => toggle(t.id)}>
                     <i aria-hidden="true" />
                     <span><strong>{t.label}</strong><small>{cleanNote(t.note)}</small></span>
-                    <b>+{usd(detailPlusTaskPrice(t.id, vehicle, catalog))}</b>
+                    <b>+{usd(rate(detailPlusTaskPrice(t.id, vehicle, catalog)))}</b>
                   </button>
                 );
               })}
             </div>
           </fieldset>
 
-          <div className="dpx-block">
-            <p className="dpx-step" id="dpx-freq"><b>3</b> How often</p>
-            <RhythmSlider stops={stops} value={freq} onChange={(id) => { setFreq(id); touch(); }} />
-            <div className="dpx-cycle" aria-label={`${cadence.label}: visits across the next 13 weeks`}>
-              {marks.map((on, i) => <span key={i} className={on ? "on" : ""}>{i + 1}</span>)}
-            </div>
-            <p className="dpx-fine">Weeks we come over the next 13 weeks.</p>
-          </div>
         </div>
 
         <aside className="dpx-order" aria-live="polite" aria-label="Your Detail+ plan">

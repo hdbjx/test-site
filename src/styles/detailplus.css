@@ -181,3 +181,12 @@
 .dpx-car strong { display: block; font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; }
 .dpx-car span { display: block; margin-top: .15rem; font-size: .9rem; color: rgba(11, 10, 9, .6); }
 .dpx-car .dpx-link { flex: none; }
+
+/* List price struck through next to the price at the chosen frequency. */
+.dpx-included-head s { margin-right: 8px; font-size: 1.15rem; color: rgba(11, 10, 9, .4); text-decoration-thickness: 2px; }
+
+@media (max-width: 900px) {
+  /* Fill everything under the bar too: Safari's floating toolbar leaves a gap below it
+     where the page would show through. Offset + spread only extends down and sideways. */
+  .dpx-bar { box-shadow: 0 -10px 24px rgba(11, 10, 9, .18), 0 140px 0 140px #0b0a09; }
+}
