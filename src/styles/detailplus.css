@@ -175,3 +175,9 @@
   .dpx-chips button { flex: 1 1 calc(50% - 4px); }
   .dpx-from { font-size: 2.6rem; }
 }
+
+/* Saved car (from the site's vehicle picker) instead of size chips. */
+.dpx-car { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
+.dpx-car strong { display: block; font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; }
+.dpx-car span { display: block; margin-top: .15rem; font-size: .9rem; color: rgba(11, 10, 9, .6); }
+.dpx-car .dpx-link { flex: none; }

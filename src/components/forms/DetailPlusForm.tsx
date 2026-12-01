@@ -159,15 +159,22 @@ export function DetailPlusForm({ catalog = staticDetailPlusCatalog }: { catalog?
         <div className="dpx-main">
           <fieldset className="dpx-block">
             <legend className="dpx-step"><b>1</b> Your car</legend>
-            <div className="dpx-chips" role="radiogroup" aria-label="Vehicle size">
-              {vehicles.map((v) => (
-                <button key={v.id} type="button" role="radio" aria-checked={v.id === vehicle} className={v.id === vehicle ? "on" : ""} onClick={() => { setVehicle(v.id); touch(); }}>{v.label}</button>
-              ))}
-            </div>
-            <p className="dpx-fine">
-              {siteVehicle ? <>Priced for your {siteVehicleLabel(siteVehicle)}. </> : null}
-              <button type="button" className="dpx-link" onClick={openPicker}>{siteVehicle ? "Change car" : "Search your exact car"}</button>
-            </p>
+            {siteVehicle ? (
+              // A car saved on the site already sets the size: show it instead of asking again.
+              <div className="dpx-car">
+                <div><strong>{siteVehicleLabel(siteVehicle)}</strong><span>Priced as a {vehicleTypeLabel.toLowerCase()}</span></div>
+                <button type="button" className="dpx-link" onClick={openPicker}>Change car</button>
+              </div>
+            ) : (
+              <>
+                <div className="dpx-chips" role="radiogroup" aria-label="Vehicle size">
+                  {vehicles.map((v) => (
+                    <button key={v.id} type="button" role="radio" aria-checked={v.id === vehicle} className={v.id === vehicle ? "on" : ""} onClick={() => { setVehicle(v.id); touch(); }}>{v.label}</button>
+                  ))}
+                </div>
+                <p className="dpx-fine">Not sure? <button type="button" className="dpx-link" onClick={openPicker}>Search your exact car</button></p>
+              </>
+            )}
           </fieldset>
 
           <fieldset className="dpx-block">
