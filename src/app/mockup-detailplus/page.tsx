@@ -8,14 +8,28 @@ import { vehicles, type VehicleId } from "@/data/services";
 import { usd } from "@/lib/format";
 import "./mock.css";
 
-const BASE = ["wash", "wheels", "windows", "vacuum", "dash", "mats"];
+const BASES = [
+  { id: "full", label: "Inside and out", tasks: ["wash", "wheels", "windows", "vacuum", "dash", "mats"] },
+  { id: "outside", label: "Outside only", tasks: ["wash", "wheels", "windows"] },
+  { id: "inside", label: "Inside only", tasks: ["vacuum", "dash", "mats", "windows"] },
+] as const;
 const ADDONS = ["sealant", "seats", "interior", "petHair", "trunk", "jambs", "extract", "clay", "crevices"];
+const OUTSIDE_ONLY = new Set(["sealant", "jambs", "clay"]);
+const INSIDE_ONLY = new Set(["seats", "interior", "petHair", "trunk", "extract", "crevices"]);
 const SHORT: Record<string, string> = { weekly: "Weekly", biweekly: "2 wks", "3weeks": "3 wks", monthly: "4 wks", "6weeks": "6 wks", "2months": "2 mo", quarterly: "3 mo" };
 
 export default function Mock() {
   const [vehicle, setVehicle] = useState<VehicleId>("sedan");
   const [freq, setFreq] = useState("monthly");
   const [extras, setExtras] = useState<string[]>([]);
+  const [baseId, setBaseId] = useState<(typeof BASES)[number]["id"]>("full");
+  const base = BASES.find((b) => b.id === baseId)!;
+  const BASE = base.tasks as readonly string[];
+  const addons = ADDONS.filter((id) => (baseId === "outside" ? !INSIDE_ONLY.has(id) : baseId === "inside" ? !OUTSIDE_ONLY.has(id) : true));
+  const pickBase = (id: (typeof BASES)[number]["id"]) => {
+    setBaseId(id);
+    setExtras((cur) => cur.filter((x) => (id === "outside" ? !INSIDE_ONLY.has(x) : id === "inside" ? !OUTSIDE_ONLY.has(x) : true)));
+  };
   const tasks = [...BASE, ...extras];
   const quote = useMemo(() => quoteDetailPlus(vehicle, freq, tasks, cat), [vehicle, freq, tasks]);
   const rhythm = cat.rhythms.find((r) => r.id === freq)!;
@@ -55,13 +69,18 @@ export default function Mock() {
           </div>
 
           <p className="dpm-step"><b>2</b> What we do every visit</p>
+          <div className="dpm-seg" role="radiogroup" aria-label="What we clean">
+            {BASES.map((b) => (
+              <button key={b.id} type="button" role="radio" aria-checked={b.id === baseId} className={b.id === baseId ? "on" : ""} onClick={() => pickBase(b.id)}>{b.label}</button>
+            ))}
+          </div>
           <div className="dpm-included">
-            <div className="dpm-included-head"><strong>Maintenance Detail</strong><span>{usd(baseTotal)}</span></div>
+            <div className="dpm-included-head"><strong>{baseId === "full" ? "Maintenance Detail" : `Maintenance, ${base.label.toLowerCase()}`}</strong><span>{usd(baseTotal)}</span></div>
             <p>{BASE.map((id) => cat.tasks.find((t) => t.id === id)?.label).join(" · ")}</p>
           </div>
           <p className="dpm-sub">Add anything else, every visit</p>
           <div className="dpm-list">
-            {ADDONS.map((id) => {
+            {addons.map((id) => {
               const t = cat.tasks.find((x) => x.id === id)!;
               const on = extras.includes(id);
               return (
@@ -84,10 +103,11 @@ export default function Mock() {
 
         <aside className="dpm-order">
           <p className="dpm-order-title">Your plan</p>
-          <div className="dpm-line"><span>Maintenance Detail</span><b>{usd(baseTotal)}</b></div>
+          <div className="dpm-line"><span>{baseId === "full" ? "Maintenance Detail" : `Maintenance, ${base.label.toLowerCase()}`}</span><b>{usd(baseTotal)}</b></div>
           {extras.map((id) => <div key={id} className="dpm-line"><span>{cat.tasks.find((t) => t.id === id)?.label}</span><b>+{usd(detailPlusTaskPrice(id, vehicle, cat))}</b></div>)}
           <div className="dpm-line dpm-muted"><span>{rhythm.label}</span><span>−{quote?.discountPct ?? 0}%</span></div>
           <div className="dpm-total"><span>Per visit</span><b>{quote ? usd(quote.perVisit) : "—"}</b></div>
+          {quote?.minimumApplied && <p className="dpm-fine dpm-min">Visits have a {usd(cat.minimum)} minimum to cover the trip and setup.</p>}
           <button type="button" className="dpm-btn dpm-btn-wide">Continue</button>
           <p className="dpm-fine">No contract. Nothing is charged until the visit.</p>
         </aside>
