@@ -4,29 +4,33 @@ import { useEffect, useRef, useState } from "react";
 import { siteVehicleLabel, useVehicle } from "@/components/vehicle/VehicleContext";
 import { useJourney } from "@/components/journey/JourneyContext";
 import { bookingHref } from "@/data/booking";
-import { PRICING, serviceList, services, vehicleLabel, vehicles, type ServiceId, type VehicleId } from "@/data/services";
+import { PRICING, services, vehicleLabel, vehicles, type ServiceId, type VehicleId } from "@/data/services";
 import { track } from "@/lib/analytics";
 import { durationShort, usd } from "@/lib/format";
 import { TrackedLink } from "./TrackedLink";
 import { NextOpeningNote } from "@/components/journey/NextOpeningNote";
 
+// Premium leads: it's the right detail for most cars. Maintenance sits last,
+// framed as a top-up for cars already on a schedule.
+const HOME_ORDER: ServiceId[] = ["premium", "factoryReset", "maintenance"];
+
 const serviceMeta: Record<ServiceId, { number: string; cue: string; subline: string; includes: string; detail: string }> = {
   maintenance: {
-    number: "01",
-    cue: "Keep it clean",
-    subline: "For regularly detailed vehicles",
+    number: "03",
+    cue: "Top-up",
+    subline: "For cars already on a regular schedule. A quick reset between full details.",
     includes: services.maintenance.includes.join(" · "),
-    detail: "Best for already clean vehicles",
+    detail: "Only if detailed in the last 2 months",
   },
   premium: {
-    number: "02",
+    number: "01",
     cue: "Bring it back",
     subline: "The full inside-and-out clean most cars need.",
     includes: services.premium.includes.join(" · "),
     detail: "Full interior + exterior",
   },
   factoryReset: {
-    number: "03",
+    number: "02",
     cue: "Start over",
     subline: "Like it just rolled off the lot. Maybe better.",
     includes: services.factoryReset.includes.join(" · "),
@@ -137,6 +141,16 @@ export function HomeBookingFlow() {
               <button type="button" onClick={() => { setService(null); setVehicle(siteVehicle ? siteVehicle.vehicle : null); setServiceIntent(null); }}>Close ×</button>
             </div>
 
+            {service === "maintenance" && (
+              <div className="v15-maint-nudge">
+                <p>
+                  <b>Most first-time clients go Premium.</b> Maintenance is for cars detailed in the last couple of months, and booking it asks for a
+                  quick photo of the interior.
+                </p>
+                <button type="button" onClick={() => chooseService("premium")}>Switch to Premium</button>
+              </div>
+            )}
+
             <div className={`v15-stage-main ${siteVehicle ? "has-site-vehicle" : ""}`}>
               {siteVehicle ? (
                 <div className="v76-selected-vehicle">
@@ -196,16 +210,16 @@ export function HomeBookingFlow() {
       </div>
 
       <div className="v15-services" role="radiogroup" aria-label="Choose a detailing service">
-        {serviceList.map((s) => {
+        {HOME_ORDER.map((id) => services[id]).map((s) => {
           const active = service === s.id;
           const meta = serviceMeta[s.id];
           return (
-            <button key={s.id} type="button" role="radio" aria-checked={active} className={`v15-service ${active ? "is-active" : ""}`} onClick={() => chooseService(s.id)}>
+            <button key={s.id} type="button" role="radio" aria-checked={active} className={`v15-service v15-service-${s.id} ${active ? "is-active" : ""}`} onClick={() => chooseService(s.id)}>
               <span className="v15-service-num">{meta.number}</span>
               <span className="v15-service-copy">
                 <span className="v15-service-cue">{meta.cue}</span>
                 <span className="v15-service-main">
-                  <strong>{s.name.replace(" Detail", "")}</strong>
+                  <strong>{s.name.replace(" Detail", "")}{s.recommended && <span className="v15-most-inline">Most booked</span>}</strong>
                   {/* Price for the site vehicle (set from the hero), otherwise the starting price. */}
                   <span className="v15-service-price">
                     {siteVehicleHydrated && siteVehicle ? (
