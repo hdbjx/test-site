@@ -76,6 +76,7 @@ export default async function DetailingDecaturPage({ searchParams }: { searchPar
               </div>
             </div>
 
+            <div className={s.vfWrap}>
             <figure className={s.viewfinder} aria-label="Detailing Decatur camera view">
               <div className={s.vfMedia}>
                 {hero.video ? (
@@ -100,17 +101,18 @@ export default async function DetailingDecaturPage({ searchParams }: { searchPar
                 <strong>{venue ?? "Your business"}</strong>
               </figcaption>
             </figure>
+            </div>
           </div>
 
-          <p className={s.proof}>
-            From <strong>Every Detail</strong>, the student-run mobile detailing crew voted Best Car Wash in Decatur two years running.
-          </p>
         </div>
       </section>
 
       <section id="episodes" className={s.episodes} data-header-tone="light" aria-labelledby="dd-episodes">
         <div className={s.shell}>
           <h2 id="dd-episodes" className={s.h2}>See what an episode looks like.</h2>
+          <p className={s.proof}>
+            From <strong>Every Detail</strong>, the student-run mobile detailing crew voted Best Car Wash in Decatur two years running.
+          </p>
           <div className={s.episodeList}>
             {episodes.map((ep) => (
               <article key={ep.reelId} className={s.episode}>
