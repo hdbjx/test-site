@@ -5,8 +5,8 @@ import type { VehicleId } from "@/data/services";
  * check and the emails all follow.
  *
  * Tasks are priced per vehicle (sedan, smallSUV, smallTruck, largeSUV, minivan, largeTruck).
- * The "maintenance", "premium" and "reset" groups are the three packages split into their parts,
- * so ticking a whole group lands on the same price as booking that package.
+ * The Maintenance tasks (wash, wheels, windows, vacuum, dash, mats) are priced about 5% under the
+ * one-time Maintenance Detail, so a Detail+ visit is always the cheaper way to keep a car clean.
  * Tasks marked extra are not in any package yet: confirm the prices before launch.
  */
 export type DetailPlusTaskGroup = "exterior" | "interior" | "reset" | "extras";
@@ -23,14 +23,14 @@ export type DetailPlusTask = {
 export const detailPlusVehicleOrder: VehicleId[] = ["sedan", "smallSUV", "smallTruck", "largeSUV", "minivan", "largeTruck"];
 
 export const detailPlusTasks: DetailPlusTask[] = [
-  { id: "wash", label: "Hand wash and dry", note: "Full exterior wash, hand dried.", group: "exterior", prices: [45, 51, 54, 57, 60, 63] },
-  { id: "wheels", label: "Wheels and tires", note: "Wheels, tires and wheel wells cleaned.", group: "exterior", prices: [25, 28, 30, 32, 33, 35] },
-  { id: "windows", label: "Windows", note: "Inside and outside glass.", group: "exterior", prices: [20, 23, 24, 25, 27, 28] },
+  { id: "wash", label: "Hand wash and dry", note: "Full exterior wash, hand dried.", group: "exterior", prices: [43, 48, 51, 54, 57, 60] },
+  { id: "wheels", label: "Wheels and tires", note: "Wheels, tires and wheel wells cleaned.", group: "exterior", prices: [24, 27, 29, 30, 31, 33] },
+  { id: "windows", label: "Windows", note: "Inside and outside glass.", group: "exterior", prices: [19, 22, 23, 24, 26, 27] },
   { id: "sealant", label: "Spray sealant protection", note: "Paint protection that keeps the shine and makes the next wash easier.", group: "exterior", prices: [40, 38, 38, 40, 43, 43] },
   { id: "jambs", label: "Door jambs", note: "Jambs and sills wiped clean. Extra: confirm price.", group: "extras", prices: [15, 15, 20, 20, 20, 20] },
-  { id: "vacuum", label: "Interior vacuum", note: "Seats, carpets and floors.", group: "interior", prices: [30, 34, 36, 38, 40, 42] },
-  { id: "dash", label: "Dash, console, doors and cupholders", note: "Wiped and cleaned.", group: "interior", prices: [20, 23, 24, 25, 27, 28] },
-  { id: "mats", label: "Floor mats", note: "Mats pulled out and cleaned.", group: "interior", prices: [10, 11, 12, 13, 13, 14] },
+  { id: "vacuum", label: "Interior vacuum", note: "Seats, carpets and floors.", group: "interior", prices: [29, 32, 34, 36, 38, 40] },
+  { id: "dash", label: "Dash, console, doors and cupholders", note: "Wiped and cleaned.", group: "interior", prices: [19, 22, 23, 24, 26, 27] },
+  { id: "mats", label: "Floor mats", note: "Mats pulled out and cleaned.", group: "interior", prices: [10, 10, 11, 12, 12, 13] },
   { id: "seats", label: "Seat and upholstery clean", note: "Deeper clean of seats and upholstery.", group: "interior", prices: [40, 38, 38, 40, 44, 44] },
   { id: "interior", label: "Full interior deep clean", note: "Extra time and detail brushwork throughout the cabin.", group: "interior", prices: [30, 29, 29, 30, 33, 33] },
   { id: "trunk", label: "Trunk and cargo area", note: "Vacuumed and wiped. Extra: confirm price.", group: "extras", prices: [15, 15, 20, 20, 20, 20] },
@@ -56,20 +56,20 @@ export const detailPlusPresets = [
 ] as const;
 
 /** Lowest price for any one visit. Covers travel and setup. */
-export const detailPlusMinimum = 100;
+export const detailPlusMinimum = 90;
 
 /**
  * Weekly through every three months. discount is the share taken off the visit total:
  * cars visited more often arrive cleaner, so the visit takes less work.
  */
 export const frequencies = [
-  { id: "weekly", label: "Every week", short: "Weekly", weeks: 1, discount: 0.2, hint: "Always fresh" },
-  { id: "biweekly", label: "Every 2 weeks", short: "2 weeks", weeks: 2, discount: 0.15, hint: "Highest-frequency care" },
-  { id: "3weeks", label: "Every 3 weeks", short: "3 weeks", weeks: 3, discount: 0.12, hint: "Steady upkeep" },
-  { id: "monthly", label: "Every 4 weeks", short: "Monthly", weeks: 4, discount: 0.1, hint: "Most popular rhythm" },
-  { id: "6weeks", label: "Every 6 weeks", short: "6 weeks", weeks: 6, discount: 0.07, hint: "Lower-frequency upkeep" },
-  { id: "2months", label: "Every 2 months", short: "2 months", weeks: 8, discount: 0.05, hint: "Seasonal reset" },
-  { id: "quarterly", label: "Every 3 months", short: "3 months", weeks: 13, discount: 0.03, hint: "Quarterly refresh" },
+  { id: "weekly", label: "Every week", short: "Weekly", weeks: 1, discount: 0.23, hint: "Always fresh" },
+  { id: "biweekly", label: "Every 2 weeks", short: "2 weeks", weeks: 2, discount: 0.18, hint: "Highest-frequency care" },
+  { id: "3weeks", label: "Every 3 weeks", short: "3 weeks", weeks: 3, discount: 0.15, hint: "Steady upkeep" },
+  { id: "monthly", label: "Every 4 weeks", short: "Monthly", weeks: 4, discount: 0.13, hint: "Most popular rhythm" },
+  { id: "6weeks", label: "Every 6 weeks", short: "6 weeks", weeks: 6, discount: 0.1, hint: "Lower-frequency upkeep" },
+  { id: "2months", label: "Every 2 months", short: "2 months", weeks: 8, discount: 0.08, hint: "Seasonal reset" },
+  { id: "quarterly", label: "Every 3 months", short: "3 months", weeks: 13, discount: 0.06, hint: "Quarterly refresh" },
 ] as const;
 
 export type DetailPlusFrequencyId = (typeof frequencies)[number]["id"];
@@ -98,9 +98,23 @@ export const detailPlusBenefits = [
 ];
 
 export const detailPlusSteps = [
-  { title: "Choose your rhythm", body: "Pick a cadence from weekly to quarterly and choose what gets cleaned." },
-  { title: "Get your flat rate", body: "We quote a price for your car and plan. That's what you pay every visit." },
-  { title: "Stay on the schedule", body: "Visits recur with a reminder beforehand, so the car gets handled before it falls behind." },
+  { title: "Start with a Maintenance Detail", body: "Wash, wheels, windows, vacuum, dash and mats. Add anything else you want." },
+  { title: "Pick how often", body: "Every week up to every 3 months. The more often we come, the less each visit costs." },
+  { title: "We keep showing up", body: "Same crew, same price, a reminder before each visit. Pause or cancel whenever." },
 ];
+
+/**
+ * What every Detail+ visit starts from (the plan builder's base). Everything else in
+ * detailPlusTasks is an optional extra. Extras that don't fit a base are hidden for it.
+ */
+export const detailPlusBases = [
+  { id: "full", label: "Inside and out", name: "Maintenance Detail", tasks: ["wash", "wheels", "windows", "vacuum", "dash", "mats"] },
+  { id: "outside", label: "Outside only", name: "Maintenance, outside only", tasks: ["wash", "wheels", "windows"] },
+  { id: "inside", label: "Inside only", name: "Maintenance, inside only", tasks: ["vacuum", "dash", "mats", "windows"] },
+] as const;
+export type DetailPlusBaseId = (typeof detailPlusBases)[number]["id"];
+/** Extras that only make sense on the outside / inside of the car. */
+export const detailPlusOutsideExtras = ["sealant", "jambs", "clay"];
+export const detailPlusInsideExtras = ["seats", "interior", "petHair", "trunk", "extract", "crevices"];
 
 export const detailPlusGuarantee = "Your visit follows the plan you chose, so included messes do not turn into surprise add-on charges.";
