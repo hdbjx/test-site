@@ -1,12 +1,14 @@
 "use client";
 
 import styles from "./gift.module.css";
-import { giftCardPackages } from "@/data/giftCards";
+import { giftCardPackages, giftPromoEnds, giftPromoLive, GIFT_CARD_PROMO } from "@/data/giftCards";
 import { GiftCardFace } from "./GiftCardFace";
 
 
 /** Hero for /gift-cards. Quick amounts preselect the builder below via the "ed:gift-amount" event. */
 export function GiftCardIntro() {
+  const promoLive = giftPromoLive();
+  const ends = giftPromoEnds();
   const scrollToBuilder = () => {
     document.getElementById("gift-builder")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -26,6 +28,12 @@ export function GiftCardIntro() {
             <span>cleaner car.</span>
           </h1>
           <p className={styles.heroLede}>A real Every Detail gift card for any detail, add-on or upgrade. Pay by Venmo or Zelle and we activate it as soon as payment is confirmed.</p>
+          {promoLive && (
+            <p className={styles.heroDeal}>
+              <b>${GIFT_CARD_PROMO.reward} back</b>
+              <span>for every ${GIFT_CARD_PROMO.every} you give someone else{ends ? `, through ${ends}` : ""}. It goes to your rewards, so the gift stays whole.</span>
+            </p>
+          )}
           <p className={styles.quickLabel}>Gift a detail</p>
           <div className={styles.quick} role="group" aria-label="Gift card amounts">
             {giftCardPackages().map((pkg) => (

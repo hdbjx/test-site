@@ -5,6 +5,8 @@ import { GiftCardIntro } from "@/components/gift-cards/GiftCardIntro";
 import { GiftCardPurchaseForm } from "@/components/gift-cards/GiftCardPurchaseForm";
 import styles from "@/components/gift-cards/gift.module.css";
 import { pageMetadata } from "@/lib/seo";
+import { ensureLiveCatalog } from "@/lib/live-catalog-server";
+import { giftPromoEnds, giftPromoLive, GIFT_CARD_PROMO } from "@/data/giftCards";
 
 export const metadata = pageMetadata({
   title: "Gift Cards | Every Detail",
@@ -18,7 +20,10 @@ const steps = [
   { n: "03", title: "Send it", body: "Once payment is approved, we email the card to you or straight to them." },
 ];
 
-export default function GiftCardsPage() {
+export default async function GiftCardsPage() {
+  await ensureLiveCatalog(); // holiday bonus + amounts from Team HQ settings
+  const promoLive = giftPromoLive();
+  const ends = giftPromoEnds();
   return (
     <main className={styles.page}>
       <GiftCardIntro />
@@ -64,7 +69,7 @@ export default function GiftCardsPage() {
             <span>One account.</span>
           </h2>
           <div>
-            <p>Gift-card and reward balances stay separate, but both are ready to use when you check out.</p>
+            <p>Gift-card and reward balances stay separate, but both are ready to use when you check out.{promoLive && <> {ends ? `Through ${ends}` : "Right now"}, every ${GIFT_CARD_PROMO.every} you give someone else puts ${GIFT_CARD_PROMO.reward} in your rewards.</>}</p>
             <div className={styles.rewardsActions}>
               <TrackedLink href="/book" event="book_click" params={{ location: "gift_rewards" }} className={styles.lightCta}>Book a detail <span aria-hidden="true">↗</span></TrackedLink>
               <Link href="/account" className={styles.lightLink}>Open your account ↗</Link>

@@ -656,7 +656,7 @@
 .total > div {
   display: grid;
   gap: 0.15rem;
-  max-width: 20rem;
+  max-width: 24rem;
 }
 
 .total > div > span {
@@ -1014,4 +1014,72 @@
   .submit {
     transition: none;
   }
+}
+
+/* ---------- holiday bonus (shows only while company_settings.gift_card_promo is live) ---------- */
+
+.heroDeal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  max-width: 32rem;
+  margin: 1.5rem 0 0;
+  padding-left: 0.95rem;
+  border-left: 2px solid var(--gc-red);
+}
+
+.heroDeal b {
+  color: var(--gc-red);
+  font-family: var(--font-numeral);
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.heroDeal span {
+  flex: 1 1 16rem;
+  color: rgba(242, 236, 223, 0.8);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.amountBonus {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--gc-red);
+  font-family: var(--font-body, inherit);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.amounts button[aria-pressed="true"] .amountBonus {
+  color: #f0a19c;
+}
+
+.bonus {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0.45rem;
+}
+
+.bonus b {
+  flex: none;
+  color: var(--gc-red);
+  font-family: var(--font-numeral);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.bonus span {
+  color: rgba(11, 10, 9, 0.78);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.bonus[data-off] b {
+  color: rgba(11, 10, 9, 0.3);
 }

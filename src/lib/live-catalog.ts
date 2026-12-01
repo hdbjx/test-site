@@ -3,7 +3,7 @@ import { ADDON_INCLUDED_IN, ADDON_LABELS, ADDON_NOT_OFFERED_WITH, ADDON_PRICES, 
 import { PAINT_PRICING, paintServices, type PaintServiceId } from "@/data/paint";
 import { site } from "@/data/site";
 import { TIERS } from "@/data/coverage";
-import { GIFT_CARD_PRESETS } from "@/data/giftCards";
+import { GIFT_CARD_PRESETS, GIFT_CARD_PROMO } from "@/data/giftCards";
 import { setEmailCopy, setReviewUrl, type EmailCopyOverride, type EmailKind } from "@/lib/email-copy";
 
 /**
@@ -24,6 +24,7 @@ export type CompanySettings = {
   contact?: { phone?: string; email?: string; reviewUrl?: string };
   announcement?: { enabled?: boolean; text?: string; linkText?: string; linkUrl?: string; endsOn?: string };
   gift_cards?: { presets?: number[] };
+  gift_card_promo?: { enabled?: boolean; name?: string; every?: number; reward?: number; startsOn?: string; endsOn?: string };
   emails?: Partial<Record<EmailKind, EmailCopyOverride>>;
   payment_methods?: string[];
   service_area?: { core?: number; route?: number; fee?: number; premium?: number };
@@ -62,6 +63,21 @@ export function applySettings(settings: CompanySettings | null | undefined) {
 
   const presets = (settings.gift_cards?.presets ?? []).map(Number).filter((n) => Number.isInteger(n) && n >= 25 && n <= 2000);
   if (presets.length) GIFT_CARD_PRESETS.splice(0, GIFT_CARD_PRESETS.length, ...presets);
+
+  const promo = settings.gift_card_promo;
+  if (promo) {
+    const day = (v?: string) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "");
+    const every = Number(promo.every);
+    const reward = Number(promo.reward);
+    Object.assign(GIFT_CARD_PROMO, {
+      enabled: promo.enabled === true && every > 0 && reward > 0,
+      name: promo.name?.trim() || GIFT_CARD_PROMO.name,
+      every: every > 0 ? every : GIFT_CARD_PROMO.every,
+      reward: reward > 0 ? reward : GIFT_CARD_PROMO.reward,
+      startsOn: day(promo.startsOn),
+      endsOn: day(promo.endsOn),
+    });
+  }
 
   setEmailCopy(settings.emails);
 

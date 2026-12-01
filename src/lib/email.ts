@@ -233,8 +233,11 @@ export function buildGiftCardRequestEmail(input: {
   paymentTarget?: string;
   paymentUrl?: string;
   deliveryMode: "purchaser" | "recipient";
+  /** Holiday bonus locked in on this order, in dollars. */
+  reward?: number;
 }) {
   const recipient = escapeHtml(input.recipientName);
+  const reward = input.reward && input.reward > 0 ? formatMoney(input.reward) : "";
   const purchaserFirst = escapeHtml(input.purchaserName.trim().split(/\s+/)[0] || input.purchaserName || "there");
   const amount = formatMoney(input.amount);
   const methodLabel = input.paymentMethod === "venmo" ? "Venmo" : "Zelle";
@@ -264,11 +267,12 @@ export function buildGiftCardRequestEmail(input: {
       ${detailRow("Reference", input.reference)}
       ${detailRow("Method", methodLabel)}
       ${detailRow("Send to", target)}
+      ${reward ? detailRow("Your rewards", `+${reward}`) : ""}
     </table>
 
     ${input.paymentMethod === "venmo" && input.paymentUrl ? `<div style="margin:0 0 25px;">${actionButton("Open Venmo", input.paymentUrl)}</div>` : ""}
 
-    ${noteBlock("Then you’re done.", `${deliveryCopy} Purchased gift-card value does not expire and has no inactivity fee.`)}
+    ${noteBlock("Then you’re done.", `${deliveryCopy}${reward ? ` Your ${reward} holiday bonus goes into the rewards on this email at the same time, for your own next detail.` : ""} Purchased gift-card value does not expire and has no inactivity fee.`)}
   `, `${amount} gift card for ${input.recipientName}. Use reference ${input.reference} when you send payment.`);
 }
 
@@ -279,7 +283,10 @@ export function buildGiftCardActivatedEmail(input: {
   code: string;
   message?: string | null;
   deliveredToPurchaser?: boolean;
+  /** Holiday bonus paid to the buyer, in dollars. Only shown when the email goes to the buyer. */
+  reward?: number;
 }) {
+  const reward = input.deliveredToPurchaser && input.reward && input.reward > 0 ? formatMoney(input.reward) : "";
   const recipientFirst = escapeHtml(input.recipientName.trim().split(/\s+/)[0] || input.recipientName || "there");
   const purchaser = escapeHtml(input.purchaserName);
   const amount = formatMoney(input.amount);
@@ -307,6 +314,8 @@ export function buildGiftCardActivatedEmail(input: {
 
     ${note}
 
+    ${reward ? `<div style="margin:0 0 24px;">${noteBlock(`${reward} is yours.`, `Your holiday bonus is in your Every Detail rewards now. Sign in with this email to see it, or just mention it when you book. It’s separate from the gift card, so the gift stays whole.`)}</div>` : ""}
+
     <div style="margin:0 0 12px;">${actionButton("Book your detail", "https://www.everydetail.co/book")}</div>
     <div style="margin:0 0 22px;">${actionButton("View account", "https://www.everydetail.co/account", true)}</div>
 
@@ -320,8 +329,11 @@ export function buildGiftCardSentConfirmationEmail(input: {
   recipientEmail: string;
   amount: number;
   code: string;
+  /** Holiday bonus paid to the buyer, in dollars. */
+  reward?: number;
 }) {
   const first = escapeHtml(input.purchaserName.trim().split(/\s+/)[0] || input.purchaserName || "there");
+  const reward = input.reward && input.reward > 0 ? formatMoney(input.reward) : "";
   const recipient = escapeHtml(input.recipientName);
   const recipientEmail = escapeHtml(input.recipientEmail);
   const amount = formatMoney(input.amount);
@@ -336,7 +348,10 @@ export function buildGiftCardSentConfirmationEmail(input: {
       ${detailRow("Recipient", recipient)}
       ${detailRow("Delivered to", recipientEmail)}
       ${detailRow("Gift card code", code)}
+      ${reward ? detailRow("Your rewards", `+${reward}`) : ""}
     </table>
+
+    ${reward ? `<div style="margin:0 0 14px;">${noteBlock(`${reward} for you, too.`, "Your holiday bonus is in your Every Detail rewards now. Sign in with this email to see it, or mention it when you book your own detail.")}</div>` : ""}
 
     ${noteBlock("You’re all set.", "We sent the active card directly to them. Keep this email for your records, and reply here if anything looks off.")}
   `, `Your ${amount} gift card for ${input.recipientName} has been sent.`);

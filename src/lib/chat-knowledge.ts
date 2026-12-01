@@ -9,7 +9,7 @@ import { detailPlusBenefits, detailPlusGuarantee } from "@/data/detailplus";
 import { ceramicFaqs, detailPlusFaqs, homeFaqs, paintCorrectionFaqs, paintFaqs, visible } from "@/data/faqs";
 import { areas } from "@/data/areas";
 import { tierMinutes } from "@/data/coverage";
-import { GIFT_CARD_PRESETS } from "@/data/giftCards";
+import { GIFT_CARD_PRESETS, GIFT_CARD_PROMO, giftPromoEnds, giftPromoLive } from "@/data/giftCards";
 import { ensureLiveCatalog } from "@/lib/live-catalog-server";
 import { getDetailPlusCatalog } from "@/lib/detailPlusCatalog";
 import type { DetailPlusCatalog } from "@/lib/detailPlusPricing";
@@ -183,7 +183,7 @@ Areas served: ${areas.map((a) => a.name).join(", ")}. Coverage is based on one-w
 
 ## Gift cards
 Preset amounts: ${GIFT_CARD_PRESETS.map(usd).join(", ")}.
-${list(companyStory.giftCards)}
+${giftPromoLive() ? `${GIFT_CARD_PROMO.name}: for every ${usd(GIFT_CARD_PROMO.every)} in gift cards someone buys for another person, the buyer gets ${usd(GIFT_CARD_PROMO.reward)} in Every Detail rewards${giftPromoEnds() ? ` (through ${giftPromoEnds()})` : ""}. Rewards land when the card is activated, sit under the buyer's email, and are separate from the gift card. Cards bought for yourself don't count.\n` : ""}${list(companyStory.giftCards)}
 
 ## Real Google reviews (verbatim — quote only these, attributed to the reviewer)
 ${reviews.map((r) => `- ${r.author}: "${r.text}"`).join("\n")}

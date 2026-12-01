@@ -5,13 +5,13 @@ import { Honeypot } from "@/components/forms/parts";
 import { TurnstileField } from "@/components/forms/TurnstileField";
 import { track } from "@/lib/analytics";
 import { site } from "@/data/site";
-import { giftCardPackages, GIFT_PACKAGE_SERVICES, type GiftPackageService } from "@/data/giftCards";
+import { giftCardPackages, giftIsForSomeoneElse, giftPromoLive, giftPromoReward, GIFT_CARD_PROMO, GIFT_PACKAGE_SERVICES, type GiftPackageService } from "@/data/giftCards";
 import { vehicles, type VehicleId } from "@/data/services";
 import { GiftCardFace } from "./GiftCardFace";
 import styles from "./gift.module.css";
 
 
-type Result = { reference: string; amount: number; paymentMethod: "venmo" | "zelle"; paymentTarget?: string; paymentUrl?: string };
+type Result = { reference: string; amount: number; reward: number; email: string; paymentMethod: "venmo" | "zelle"; paymentTarget?: string; paymentUrl?: string };
 
 export function GiftCardPurchaseForm() {
   const [preset, setPreset] = useState<GiftPackageService | "custom">("premium");
@@ -25,7 +25,13 @@ export function GiftCardPurchaseForm() {
   // Live preview on the card while they type.
   const [to, setTo] = useState("");
   const [note, setNote] = useState("");
+  // Holiday bonus: only when the card is for someone else, same rule the database uses.
+  const [buyer, setBuyer] = useState({ name: "", email: "", recipientEmail: "" });
+  const promoLive = giftPromoLive();
   const amount = useMemo(() => (preset === "custom" ? custom : packages.find((p) => p.service === preset)?.amount ?? 0), [preset, custom, packages]);
+
+  const reward = giftPromoReward(amount);
+  const forSomeoneElse = !to.trim() || !buyer.name.trim() || giftIsForSomeoneElse(buyer.name, to, buyer.email, buyer.recipientEmail);
 
   useEffect(() => {
     const onAmount = (event: Event) => {
@@ -56,6 +62,8 @@ export function GiftCardPurchaseForm() {
       setResult({
         reference: data.reference,
         amount: data.amount,
+        reward: Number(data.rewardCents || 0) / 100,
+        email: String(body.purchaserEmail || ""),
         paymentMethod: data.paymentMethod,
         paymentTarget: data.paymentTarget,
         paymentUrl: data.paymentUrl,
@@ -63,6 +71,7 @@ export function GiftCardPurchaseForm() {
       formEl.reset();
       setTo("");
       setNote("");
+      setBuyer({ name: "", email: "", recipientEmail: "" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
@@ -85,12 +94,14 @@ export function GiftCardPurchaseForm() {
           <div><span>Amount</span><strong>${result.amount}</strong></div>
           <div><span>Reference</span><strong>{result.reference}</strong></div>
           <div><span>Payment</span><strong>{result.paymentMethod === "venmo" ? "Venmo" : "Zelle"}</strong></div>
+          {result.reward > 0 && <div><span>Your rewards</span><strong>+${result.reward}</strong></div>}
         </div>
 
         <div className={styles.successNote}>
           <b>What happens next</b>
           <span>If you chose recipient delivery, we do not send it early. The card is delivered only after payment is approved.</span>
           <span>The recipient does not need an account to use it.</span>
+          {result.reward > 0 && <span>Your ${result.reward} holiday bonus goes into the rewards on {result.email || "your email"} when we activate the card. Use it on your own next detail.</span>}
         </div>
 
         <div className={styles.successActions}>
@@ -139,6 +150,7 @@ export function GiftCardPurchaseForm() {
           {packages.map((pkg) => (
             <button key={pkg.service} type="button" aria-pressed={preset === pkg.service} onClick={() => setPreset(pkg.service)}>
               <span>{pkg.label}</span>${pkg.amount}
+              {promoLive && giftPromoReward(pkg.amount) > 0 && <small className={styles.amountBonus}>you get ${giftPromoReward(pkg.amount)}</small>}
             </button>
           ))}
           <button type="button" aria-pressed={preset === "custom"} onClick={() => setPreset("custom")}>Any amount</button>
@@ -155,7 +167,7 @@ export function GiftCardPurchaseForm() {
         <div className={styles.step}><b>02</b><span>Who is it for?</span></div>
         <div className={styles.fields}>
           <label><span>Recipient name</span><input name="recipientName" autoComplete="name" required placeholder="Their name" value={to} onChange={(e) => setTo(e.target.value)} /></label>
-          <label><span>Recipient email <small>{deliveryMode === "recipient" ? "required for direct delivery" : "optional but recommended"}</small></span><input name="recipientEmail" type="email" autoComplete="email" required={deliveryMode === "recipient"} placeholder="For delivery and later account linking" /></label>
+          <label><span>Recipient email <small>{deliveryMode === "recipient" ? "required for direct delivery" : "optional but recommended"}</small></span><input name="recipientEmail" type="email" autoComplete="off" onChange={(e) => setBuyer((b) => ({ ...b, recipientEmail: e.target.value }))} required={deliveryMode === "recipient"} placeholder="For delivery and later account linking" /></label>
         </div>
         <label className={styles.field}><span>Gift message <small>optional</small></span><textarea name="message" maxLength={300} rows={3} placeholder="A clean car is on me." value={note} onChange={(e) => setNote(e.target.value)} /></label>
         <fieldset className={styles.choices}>
@@ -168,8 +180,8 @@ export function GiftCardPurchaseForm() {
       <div className={styles.section}>
         <div className={styles.step}><b>03</b><span>Your details + payment</span></div>
         <div className={styles.fields}>
-          <label><span>Your name</span><input name="purchaserName" autoComplete="name" required placeholder="Your full name" /></label>
-          <label><span>Your email</span><input name="purchaserEmail" type="email" autoComplete="email" required placeholder="you@example.com" /></label>
+          <label><span>Your name</span><input name="purchaserName" autoComplete="name" required placeholder="Your full name" onChange={(e) => setBuyer((b) => ({ ...b, name: e.target.value }))} /></label>
+          <label><span>Your email</span><input name="purchaserEmail" type="email" autoComplete="email" required placeholder="you@example.com" onChange={(e) => setBuyer((b) => ({ ...b, email: e.target.value }))} /></label>
           <label><span>Your phone <small>optional</small></span><input name="purchaserPhone" type="tel" autoComplete="tel" placeholder="(404) 555-0123" /></label>
           <label>
             <span>Payment method</span>
@@ -185,6 +197,18 @@ export function GiftCardPurchaseForm() {
         <div>
           <span>Total</span>
           <strong>${Number.isFinite(amount) ? amount : 0}</strong>
+          {promoLive && (
+            <p className={styles.bonus} data-off={reward <= 0 || !forSomeoneElse ? "" : undefined} aria-live="polite">
+              <b>+${forSomeoneElse ? reward : 0}</b>
+              <span>
+                {!forSomeoneElse
+                  ? "The holiday bonus is for cards you give to someone else."
+                  : reward > 0
+                    ? "back to you in rewards when we activate the card. Use it on your own next detail."
+                    : `Gift $${GIFT_CARD_PROMO.every} or more and you get rewards back.`}
+              </span>
+            </p>
+          )}
           <small>Activation happens after we confirm payment, normally the same day during business hours.</small>
         </div>
         <button className={styles.submit} disabled={busy || amount < 25 || amount > 2000}>

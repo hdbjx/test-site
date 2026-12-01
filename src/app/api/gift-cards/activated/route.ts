@@ -54,6 +54,9 @@ export async function POST(req: Request) {
   if (cardError || !card) return NextResponse.json({ ok: false, error: "Activated gift card not found." }, { status: 404 });
 
   const amount = Number(card.initial_value_cents || order.amount_cents || 0) / 100;
+  // Holiday bonus paid on approval (gift_card_promo_awards). Missing table = no bonus to mention.
+  const { data: award } = await admin.from("gift_card_promo_awards").select("reward_cents").eq("gift_card_id", card.id).maybeSingle();
+  const reward = Number(award?.reward_cents || 0) / 100;
   const recipientDelivery = order.delivery_mode === "recipient";
   const deliveryEmail = recipientDelivery ? order.recipient_email : order.purchaser_email;
   if (!deliveryEmail) return NextResponse.json({ ok: false, error: "No delivery email is available for this order." }, { status: 422 });
@@ -65,6 +68,7 @@ export async function POST(req: Request) {
     code: card.code,
     message: order.message,
     deliveredToPurchaser: !recipientDelivery,
+    reward,
   });
 
   await sendEmail({
@@ -82,6 +86,7 @@ export async function POST(req: Request) {
       recipientEmail: deliveryEmail,
       amount,
       code: card.code,
+      reward,
     });
     await sendEmail({
       to: order.purchaser_email,

@@ -85,7 +85,7 @@ export async function POST(req: Request) {
     message: message || null,
     payment_method: paymentMethod,
     delivery_mode: deliveryMode,
-  }).select("id,reference,amount_cents,payment_method").single();
+  }).select("*").single(); // "*" so this still works before the holiday-bonus column exists
 
   if (error || !data) {
     console.error("[gift-cards] create failed", error);
@@ -93,6 +93,7 @@ export async function POST(req: Request) {
   }
 
   const dollars = data.amount_cents / 100;
+  const rewardCents = Number(data.promo_reward_cents) || 0; // worked out by the database, never by the browser
   const paymentTarget = data.payment_method === "venmo"
     ? (process.env.GIFT_CARD_VENMO_LABEL || "@Every-Detail")
     : (process.env.GIFT_CARD_ZELLE_LABEL || "");
@@ -106,6 +107,7 @@ export async function POST(req: Request) {
     paymentTarget: paymentTarget || undefined,
     paymentUrl: paymentUrl || undefined,
     deliveryMode: deliveryMode as "purchaser" | "recipient",
+    reward: rewardCents / 100,
   });
 
   const emailSent = await sendEmail({ to: purchaserEmail, subject: `Gift card request ${data.reference} · Every Detail`, html })
@@ -122,6 +124,7 @@ export async function POST(req: Request) {
     paymentMethod: data.payment_method,
     paymentTarget: paymentTarget || undefined,
     paymentUrl: paymentUrl || undefined,
+    rewardCents,
     confirmationEmailSent: emailSent,
   });
 }
