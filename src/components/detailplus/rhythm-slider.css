@@ -1,0 +1,103 @@
+/* Detail+ frequency slider — gradient track, pin bubble riding the thumb. */
+
+.rs { --rs-h: 18px; --rs-thumb: 32px; user-select: none; -webkit-user-select: none; }
+.rs-field { padding: 92px 0 4px; outline: none; touch-action: pan-y; }
+.rs-field:focus-visible .rs-thumb { box-shadow: 0 0 0 4px #f3eddf, 0 0 0 7px #d56865; }
+.rs-rail { position: relative; }
+
+.rs-track {
+  position: relative;
+  height: var(--rs-thumb);
+  cursor: pointer;
+}
+.rs-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--rs-h);
+  margin-top: calc(var(--rs-h) / -2);
+  border-radius: 999px;
+  background: rgba(11, 10, 9, .1);
+  box-shadow: inset 0 1px 2px rgba(11, 10, 9, .14);
+}
+.rs-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: var(--rs-h);
+  width: var(--rs-thumb);
+  margin-top: calc(var(--rs-h) / -2);
+  border-radius: 999px;
+  background:
+    var(--fx-grain) 0 0 / var(--fx-grain-size),
+    linear-gradient(90deg, #6e292d 0%, #b8363d 32%, #d56865 62%, #f0c49c 100%);
+  background-blend-mode: overlay, normal;
+}
+.rs-tick {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: rgba(11, 10, 9, .3);
+  pointer-events: none;
+}
+.rs-tick.is-on { background: rgba(243, 237, 223, .8); }
+.rs-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--rs-thumb);
+  height: var(--rs-thumb);
+  border: 3px solid #0b0a09;
+  border-radius: 50%;
+  background: #faf6ec;
+  box-shadow: 2px 3px 0 #0b0a09;
+  cursor: grab;
+  touch-action: none;
+  box-sizing: border-box;
+}
+.rs-thumb:active { cursor: grabbing; }
+
+/* The pin: a rounded teardrop pointing down at the thumb. */
+.rs-bubble {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--rs-thumb) + 12px);
+  width: 78px;
+  height: 78px;
+  margin-left: calc(var(--rs-thumb) / 2 - 39px);
+  transform-origin: 50% 125%;
+  pointer-events: none;
+}
+.rs-bubble::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid #0b0a09;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background:
+    var(--fx-grain) 0 0 / var(--fx-grain-size),
+    radial-gradient(80% 80% at 30% 25%, #fff6ea 0%, #f7d9c4 55%, #f0b49a 100%);
+  background-blend-mode: soft-light, normal;
+  box-shadow: 3px 3px 0 #0b0a09;
+}
+.rs-bubble-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #0b0a09;
+  text-align: center;
+  line-height: 1;
+}
+.rs-bubble-text b { font-family: var(--font-numeral), var(--font-display); font-size: 1.5rem; font-weight: 400; letter-spacing: .01em; }
+.rs-bubble-text small { margin-top: 3px; font-size: .68rem; font-weight: 700; color: #8e2a30; }
+
+.rs-ends { display: flex; justify-content: space-between; margin-top: 14px; font-size: .85rem; font-weight: 600; color: rgba(11, 10, 9, .55); }
