@@ -137,10 +137,11 @@ export function HomeBookingFlow() {
             </div>
 
             {/* Rows stay short; the details show once a package is opened. */}
-            <div className="v15-stage-includes">
-              <p><b>Included:</b> {chosenService.includes.join(" · ")}</p>
+            <details className="v15-stage-includes">
+              <summary>What&apos;s included</summary>
+              <p>{chosenService.includes.join(" · ")}</p>
               <Link href={`/our-services#${chosenService.slug}`}>Full details ↗</Link>
-            </div>
+            </details>
 
             {service === "maintenance" && (
               <div className="v15-maint-nudge">
@@ -190,9 +191,7 @@ export function HomeBookingFlow() {
               {quote && chosenVehicle && (
                 <>
                   <div className="v15-result-summary">
-                    <span>Your detail</span>
-                    <strong>{chosenService.name} · {siteVehicle ? siteVehicleLabel(siteVehicle) : chosenVehicle.label}</strong>
-                    <small>About {durationShort(quote.minutes)} in your driveway <span>· Power + water included</span></small>
+                    <small>About {durationShort(quote.minutes)} in your driveway</small>
                     <NextOpeningNote service={service} vehicle={vehicle} location="home_flow" />
                   </div>
                   <div className="v15-result-price"><span>Total</span><strong>{usd(quote.price)}</strong></div>

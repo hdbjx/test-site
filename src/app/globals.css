@@ -9326,8 +9326,11 @@ body:has(header[data-menu-open="true"]) aside[aria-label="Announcement"]{display
 .bk-progress-segs button:disabled{cursor:default}
 .bk-progress-mobile p em{font-style:normal}
 
-/* Homepage package panel: what's included + link to the full write-up. */
-.v15-stage-includes{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.6rem 1.5rem;margin:1.25rem 0 1.5rem;color:rgb(243 241 236/.82)}
-.v15-stage-includes p{max-width:46rem;margin:0;font-size:.95rem;line-height:1.5}
-.v15-stage-includes b{color:var(--color-paper)}
-.v15-stage-includes a{flex:none;font-size:.9rem;font-weight:700;color:var(--color-paper);text-decoration:underline;text-underline-offset:3px}
+/* Homepage package panel: what's included, folded away until asked for. */
+.v15-stage-includes{margin:1rem 0 1.25rem;color:rgb(243 241 236/.82)}
+.v15-stage-includes summary{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;list-style:none;font-size:.95rem;font-weight:700;color:var(--color-paper);text-decoration:underline;text-underline-offset:3px}
+.v15-stage-includes summary::-webkit-details-marker{display:none}
+.v15-stage-includes summary::after{content:"+";text-decoration:none;font-weight:400}
+.v15-stage-includes[open] summary::after{content:"−"}
+.v15-stage-includes p{max-width:46rem;margin:.6rem 0 .5rem;font-size:.95rem;line-height:1.5}
+.v15-stage-includes a{font-size:.9rem;font-weight:700;color:var(--color-paper);text-decoration:underline;text-underline-offset:3px}
