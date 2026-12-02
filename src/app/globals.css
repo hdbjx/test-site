@@ -9325,3 +9325,10 @@ body:has(header[data-menu-open="true"]) aside[aria-label="Announcement"]{display
 .bk-progress-segs button.is-on::before{background:var(--bk-coral)}
 .bk-progress-segs button:disabled{cursor:default}
 .bk-progress-mobile p em{font-style:normal}
+
+/* ONE-COLOR HEADLINES — the two-tone stacked headline stays on the hero and the closing line only.
+   :not(#_) outranks the older colour rules (Christmas included) without editing them. */
+#v29-choice-title:not(#_) span:last-child,
+.v29-work-heading:not(#_) h2 span:last-child,
+.v29-work-end:not(#_) strong,
+.cr-head:not(#_) h2 em { color: inherit !important; }

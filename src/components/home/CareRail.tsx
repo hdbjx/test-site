@@ -26,10 +26,9 @@ export function CareRail({ cards }: { cards: CareCard[] }) {
           <p>Paint correction and ceramic for the finish, Detail+ to keep it clean, and gift cards for everyone else.</p>
         </div>
         <div className="cr-track">
-          {cards.map((c, i) => (
+          {cards.map((c) => (
             <Link key={c.href} href={c.href} className="cr-card" data-header-tone="light">
               <div className="cr-photo"><Photo id={c.photo} sizes="(max-width: 640px) 82vw, (max-width: 1000px) 46vw, 25vw" fill /></div>
-              <span className="cr-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <div className="cr-copy">
                 <h3>{c.title[0]}{c.title[1] && <>{" "}<br />{c.title[1]}</>}</h3>
                 <p>{c.body}</p>
