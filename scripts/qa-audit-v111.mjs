@@ -26,7 +26,8 @@ if (!live.includes('<div className="bk-security-fields">')) failures.push('booki
 if (!css.includes('.bk-security-fields{display:contents}')) failures.push('booking security wrapper must not become a grid item');
 // Disabled step-1 CTA must tell people what to do (shortened so the price label beside it isn't cut off on phones).
 if (!live.includes('"Pick a detail"') && !live.includes('Pick a service to continue')) failures.push('booking disabled CTA guidance');
-if (!live.includes('services.maintenance.includes') || !home.includes('services.maintenance.includes')) failures.push('detail inclusions must share the canonical service data');
+// Homepage rows no longer list inclusions; if they ever come back they must read the canonical data too.
+if (!live.includes('services.maintenance.includes') || (/includes/i.test(home) && /v15-service-includes/.test(home) && !home.includes('services.maintenance.includes'))) failures.push('detail inclusions must share the canonical service data');
 if (header.includes('site-desktop-nav')) failures.push('unexpected desktop navigation');
 if (header.includes('is-scrolled')) failures.push('unexpected full-width scrolled header surface');
 if (header.includes('serviceIntent ? catalogService(serviceIntent).name : "+ ADD YOUR VEHICLE"')) failures.push('stale service intent still replaces vehicle pill');
