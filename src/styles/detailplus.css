@@ -159,15 +159,15 @@
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 12px 14px calc(12px + env(safe-area-inset-bottom)) 18px;
-    color: var(--cream);
-    background: var(--fx-grain) 0 0 / var(--fx-grain-size), linear-gradient(100deg, #0b0a09 0%, #1d1011 60%, #3a1619 100%);
-    background-blend-mode: soft-light, normal;
+    color: var(--ink);
+    background: var(--paper);
+    border-top: 2px solid var(--ink);
     transition: transform .3s ease;
   }
   .dpx-bar.is-hidden { transform: translateY(110%); }
-  .dpx-bar strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
-  .dpx-bar span { font-size: .8rem; color: rgba(243, 237, 223, .6); }
-  .dpx-bar button { min-height: 50px; padding: 0 24px; border: 0; border-radius: 7px; background: var(--red); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 1rem; box-shadow: 0 2px 0 var(--deep); }
+  .dpx-bar strong { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; }
+  .dpx-bar span { font-size: .82rem; color: rgba(11, 10, 9, .62); }
+  .dpx-bar button { min-height: 50px; padding: 0 24px; border: 2px solid var(--ink); border-radius: 7px; background: var(--deep); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; box-shadow: 3px 3px 0 var(--ink); }
 }
 @media (max-width: 520px) {
   .dpx-seg { display: flex; }
@@ -188,7 +188,7 @@
 @media (max-width: 900px) {
   /* Fill everything under the bar too: Safari's floating toolbar leaves a gap below it
      where the page would show through. Offset + spread only extends down and sideways. */
-  .dpx-bar { box-shadow: 0 -10px 24px rgba(11, 10, 9, .18), 0 140px 0 140px #0b0a09; }
+  .dpx-bar { box-shadow: 0 -10px 28px rgba(11, 10, 9, .22), 0 140px 0 140px var(--paper); }
 }
 
 /* ---------- Hero entrance (DetailPlusHeroIntro) ---------- */

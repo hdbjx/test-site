@@ -13,6 +13,38 @@
   color: var(--color-paper, #f3f1ec);
   box-shadow: 5px 5px 0 var(--color-red, #b8363d);
   animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Scrolled: a small tab with just the link label. Tap to read the full notice. */
+.small {
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.35rem 0.2rem 0.35rem 0.75rem;
+  box-shadow: 3px 3px 0 var(--color-red, #b8363d);
+}
+.small .close { margin-top: 0; width: 1.8rem; height: 1.8rem; font-size: 1.15rem; }
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--color-paper, #f3f1ec);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.tab .dot { margin-top: 0; }
+
+/* Something else owns the bottom of the screen right now. */
+.away {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
 }
 
 .dot {
@@ -65,6 +97,7 @@
     bottom: max(0.75rem, env(safe-area-inset-bottom));
     max-width: none;
   }
+  .bar.small { right: auto; }
 }
 
 @keyframes rise {

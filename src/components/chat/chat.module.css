@@ -14,8 +14,15 @@
 
 /* Sit above the mobile Book bar when it's showing; step aside for the vehicle modal and open menu. */
 @media (max-width: 900px) {
-  :global(html:has(.home-book-bar.is-visible)) .root {
+  :global(html:has(.home-book-bar.is-visible)) .root,
+  :global(html:has(.dpx-bar:not(.is-hidden))) .root {
     --chat-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.4rem);
+  }
+}
+/* On phones the full notice card spans the bottom; sit above it until it shrinks to a tab. */
+@media (max-width: 640px) {
+  :global(html:has([data-announce="full"])) .root {
+    --chat-bottom: calc(env(safe-area-inset-bottom, 0px) + 7.4rem);
   }
 }
 :global(html.ed-vehicle-modal-open) .root,
