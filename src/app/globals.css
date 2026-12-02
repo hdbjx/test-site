@@ -26,7 +26,7 @@
 
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-barlow), "Barlow", ui-sans-serif, system-ui, sans-serif;
-  --font-headline: var(--font-londrina), "Londrina Solid", Impact, sans-serif;
+  --font-headline: var(--font-passion), "Passion One", Impact, sans-serif;
   --font-numeral: "Bebas Neue", "Space Grotesk", ui-sans-serif, sans-serif;
 
   --radius-photo: 3px;
@@ -9327,7 +9327,7 @@ body:has(header[data-menu-open="true"]) aside[aria-label="Announcement"]{display
 .bk-progress-segs button:disabled{cursor:default}
 .bk-progress-mobile p em{font-style:normal}
 
-/* HEADLINE FONT — Londrina Solid (hand-lettered, matches the logo) on big headlines only.
+/* HEADLINE FONT — Passion One (chunky, soft corners, echoes the logo) on big headlines only.
    UI, prices, buttons and body copy stay on their own fonts.
    :not(#_) lifts h1/h2 above the page-level !important font rules without touching them. */
 :is(h1, h2):not(#_),
@@ -9338,7 +9338,7 @@ body:has(header[data-menu-open="true"]) aside[aria-label="Announcement"]{display
 .v38-proof-count strong,
 .cr h3 {
   font-family: var(--font-headline) !important;
-  font-weight: 900 !important;
+  font-weight: 700 !important;
   letter-spacing: 0 !important;
 }
 :is(h1, h2):not(#_) small, :is(h1, h2):not(#_) small *,

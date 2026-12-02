@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { barlow, londrina } from "./fonts";
+import { barlow, passion } from "./fonts";
 import "@/styles/fx.css";
 import "@/styles/journal.css";
 import "@/styles/account.css";
@@ -57,7 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const notice = manual ?? dealNotice;
   // suppressHydrationWarning: the homepage intro script sets data-hero-intro on <html> before hydration.
   return (
-    <html lang="en" className={`${barlow.variable} ${londrina.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${barlow.variable} ${passion.variable}`} suppressHydrationWarning>
       <body className="min-h-dvh">
         <CatalogSync data={catalog} />
         <a href="#main" className="site-skip-link">Skip to content</a>

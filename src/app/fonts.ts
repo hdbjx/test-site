@@ -1,10 +1,10 @@
 import localFont from "next/font/local";
 
-// Self-hosted (SIL Open Font License). Londrina Solid is the hand-lettered headline face that
+// Self-hosted (SIL Open Font License). Passion One is the chunky, soft-cornered headline face that
 // echoes the logo; Barlow is the body face globals.css already asked for but never loaded.
-export const londrina = localFont({
-  src: [{ path: "./fonts/londrina-solid-latin-900-normal.woff2", weight: "900", style: "normal" }],
-  variable: "--font-londrina",
+export const passion = localFont({
+  src: [{ path: "./fonts/passion-one-latin-700-normal.woff2", weight: "700", style: "normal" }],
+  variable: "--font-passion",
   display: "swap",
   fallback: ["Impact", "Arial Narrow", "sans-serif"],
 });
