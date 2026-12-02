@@ -9382,3 +9382,44 @@ body:has(header[data-menu-open="true"]) aside[aria-label="Announcement"]{display
   .site-shared-menu-word,.site-shared-menu-backdrop{animation:none!important;opacity:1}
   .site-shared-menu-label i,.site-shared-menu-link>i,.site-shared-menu-link strong{transition:none!important}
 }
+
+/* MICRO-MOTION — styles for components/motion/MicroMotion.tsx and a few CSS-only touches. */
+/* Lone arrows nudge the way they point when their button or link is hovered */
+[data-mm-arrow]{display:inline-block;transition:transform .32s cubic-bezier(.22,1,.36,1)}
+:is(a,button):hover [data-mm-arrow="ne"]{transform:translate(2px,-2px)}
+:is(a,button):hover [data-mm-arrow="se"]{transform:translate(2px,2px)}
+:is(a,button):hover [data-mm-arrow="e"]{transform:translateX(3px)}
+:is(a,button):hover [data-mm-arrow="s"]{transform:translateY(3px)}
+:is(a,button):hover [data-mm-arrow="sw"]{transform:translate(-2px,2px)}
+:is(a,button):hover [data-mm-arrow="w"]{transform:translateX(-3px)}
+/* Buttons press in a touch (scale composes with any existing transform) */
+:where(button:not(:disabled),[role="button"],a[class*="btn"],a[class*="cta"],a[class*="button"],a[class*="Button"]):active{scale:.97}
+/* Five-star rows fill star by star once on screen */
+[data-mm-stars]{display:inline-block}
+[data-mm-stars="wait"]{clip-path:inset(0 100% 0 0)}
+[data-mm-stars="in"]{animation:mmStars .7s steps(5,jump-start) both}
+@keyframes mmStars{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* Checkmarks pop and draw */
+.dpx-row i{transition:background-color .2s ease}
+.dpx-row.on i{animation:mmBox .34s cubic-bezier(.34,1.56,.64,1)}
+.dpx-row.on i::after{animation:mmTick .36s cubic-bezier(.34,1.56,.64,1) .04s both}
+@keyframes mmBox{from{transform:scale(.78)}to{transform:none}}
+@keyframes mmTick{from{opacity:0;transform:rotate(45deg) scale(.2)}to{opacity:1;transform:rotate(45deg) scale(1)}}
+[class*="hero-vehicle-module__icon"]{animation:mmBox .4s cubic-bezier(.34,1.56,.64,1) both}
+[class*="hero-vehicle-module__icon"] path{stroke-dasharray:22;stroke-dashoffset:22;animation:mmDraw .5s cubic-bezier(.65,0,.35,1) .12s forwards}
+@keyframes mmDraw{to{stroke-dashoffset:0}}
+/* FAQ + turns with a little spring */
+.faq .faq-icon{transition:transform .45s cubic-bezier(.34,1.56,.64,1)!important}
+/* Logo tips when hovered */
+.site-shared-logo-mark{transition:rotate .55s cubic-bezier(.34,1.56,.64,1)}
+.site-shared-logo-control:hover .site-shared-logo-mark{rotate:-7deg}
+/* Detail+ price card springs up the first time it appears */
+@media(max-width:900px){.dpx-bar{transition:transform .55s cubic-bezier(.34,1.4,.64,1),opacity .25s ease!important}}
+/* Floating add-on price and success burst */
+.mm-fly{position:fixed;z-index:80;pointer-events:none;padding:.35rem .6rem;border-radius:999px;background:#b8363d;color:#fff;font:700 .95rem/1 var(--font-display);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.mm-burst{position:fixed;z-index:90;pointer-events:none;border-radius:50%}
+@media(prefers-reduced-motion:reduce){
+  [data-mm-stars]{clip-path:none!important;animation:none!important}
+  .dpx-row.on i,.dpx-row.on i::after,[class*="hero-vehicle-module__icon"],[class*="hero-vehicle-module__icon"] path{animation:none!important;stroke-dashoffset:0}
+  [data-mm-arrow],.site-shared-logo-mark{transition:none!important}
+}

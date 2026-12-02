@@ -94,7 +94,17 @@ export function HomeBookingFlow() {
     setVehicle(siteVehicle ? siteVehicle.vehicle : null);
 
     track("service_select", { service: id, location: "home_flow" });
-    if (openingForFirstTime) window.setTimeout(guideToVehicleStep, 110);
+    if (openingForFirstTime) {
+      // The panel blooms up out of the row that was tapped.
+      const row = document.querySelector<HTMLElement>(`.v15-service-${id}`)?.getBoundingClientRect();
+      requestAnimationFrame(() => {
+        const stage = stageRef.current;
+        if (!stage || !row || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const x = Math.round(row.left + row.width * 0.3 - stage.getBoundingClientRect().left);
+        stage.animate([{ clipPath: `circle(0px at ${x}px 100%)` }, { clipPath: `circle(160% at ${x}px 100%)` }], { duration: 620, easing: "cubic-bezier(.22,1,.36,1)" });
+      });
+      window.setTimeout(guideToVehicleStep, 110);
+    }
   };
 
   const chooseVehicle = (id: VehicleId) => {

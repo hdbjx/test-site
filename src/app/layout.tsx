@@ -20,6 +20,7 @@ import { AnnouncementBar } from "@/components/announcement/AnnouncementBar";
 import { giftPromoEnds, giftPromoLive, GIFT_CARD_PROMO } from "@/data/giftCards";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { MotionLayer } from "@/components/motion/MotionLayer";
+import { MicroMotion } from "@/components/motion/MicroMotion";
 import { SnowCaps } from "@/components/christmas/SnowCaps"; // CHRISTMAS
 import { Snowfall } from "@/components/christmas/Snowfall"; // CHRISTMAS
 
@@ -72,6 +73,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Footer />
         {notice ? <AnnouncementBar text={notice.text} linkText={notice.linkText} linkUrl={notice.linkUrl} hideOn={dealNotice ? "/gift-cards" : undefined} /> : null}
         <ChatWidget />
+        <MicroMotion />
         <MotionLayer />
         <SnowCaps /> {/* CHRISTMAS */}
         <Snowfall /> {/* CHRISTMAS */}

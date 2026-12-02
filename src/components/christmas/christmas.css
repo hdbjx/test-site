@@ -95,6 +95,10 @@ section~section [class*="servicePage-module__"][class*="__kickerLight"]{color:va
   transform:translateX(-14%) rotate(28deg);transform-origin:50% 76%;
   filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));
 }
+/* Hover the logo and the hat swings */
+.site-shared-logo-control:hover::after{animation:xmas-hat-swing .9s cubic-bezier(.36,.07,.19,.97)}
+@keyframes xmas-hat-swing{0%,100%{transform:translateX(-14%) rotate(28deg)}20%{transform:translateX(-14%) rotate(14deg)}45%{transform:translateX(-14%) rotate(36deg)}70%{transform:translateX(-14%) rotate(22deg)}88%{transform:translateX(-14%) rotate(31deg)}}
+@media(prefers-reduced-motion:reduce){.site-shared-logo-control:hover::after{animation:none}}
 
 /* Hats are pre-rendered WebP (from santa-hat.svg / elf-hat.svg): the SVGs use heavy filters that mobile
    Safari renders unreliably as CSS backgrounds, and a bitmap is cheaper on phones anyway. */
