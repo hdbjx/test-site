@@ -25,7 +25,8 @@
   --color-line: rgb(17 17 17 / 0.14);
 
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-barlow), "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-londrina), "Londrina Solid", Impact, sans-serif;
   --font-numeral: "Bebas Neue", "Space Grotesk", ui-sans-serif, sans-serif;
 
   --radius-photo: 3px;
@@ -9325,3 +9326,23 @@ body:has(header[data-menu-open="true"]) aside[aria-label="Announcement"]{display
 .bk-progress-segs button.is-on::before{background:var(--bk-coral)}
 .bk-progress-segs button:disabled{cursor:default}
 .bk-progress-mobile p em{font-style:normal}
+
+/* HEADLINE FONT — Londrina Solid (hand-lettered, matches the logo) on big headlines only.
+   UI, prices, buttons and body copy stay on their own fonts.
+   :not(#_) lifts h1/h2 above the page-level !important font rules without touching them. */
+:is(h1, h2):not(#_),
+:is(h1, h2):not(#_) :is(span, em, i, b, strong),
+.v29-hero-title > span, .v29-hero-title > span *,
+.v15-service-copy strong, .v29-booking .v15-service-copy strong,
+.v29-work-end p, .v29-work-end strong,
+.v38-proof-count strong,
+.cr h3 {
+  font-family: var(--font-headline) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0 !important;
+}
+:is(h1, h2):not(#_) small, :is(h1, h2):not(#_) small *,
+.v15-service-copy strong .v15-most-inline, .v29-booking .v15-service-copy strong .v15-most-inline {
+  font-family: var(--font-body) !important;
+  letter-spacing: 0 !important;
+}
