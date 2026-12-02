@@ -2,13 +2,13 @@
 
 .list {
   padding-block: clamp(5rem, 9vw, 8.5rem);
-  background: var(--v29-paper, #f2ecdf);
+  background: var(--v29-paper, #f8f5ee);
   color: var(--v29-ink, #0b0a09);
 }
 
 .dark {
   background: var(--v29-ink, #0b0a09);
-  color: var(--v29-paper, #f2ecdf);
+  color: var(--v29-paper, #f8f5ee);
 }
 
 .board {
@@ -92,12 +92,12 @@
 .outside {
   max-width: 46rem;
   margin: clamp(2rem, 4vw, 3rem) 0 0;
-  color: rgba(242, 236, 223, 0.75);
+  color: rgba(248, 245, 238, 0.75);
   line-height: 1.6;
 }
 
 .outside a {
-  color: var(--v29-paper, #f2ecdf);
+  color: var(--v29-paper, #f8f5ee);
   font-weight: 700;
 }
 
@@ -107,7 +107,7 @@
   align-items: baseline;
   gap: 0.35rem;
   margin-top: 0.6rem;
-  color: rgba(242, 236, 223, 0.5);
+  color: rgba(248, 245, 238, 0.5);
   font-size: 0.8rem;
 }
 
@@ -116,7 +116,7 @@
 .coverage {
   /* Services board below is also paper and brings its own top padding. */
   padding-block: clamp(5rem, 9vw, 8rem) clamp(1.5rem, 3vw, 2.5rem);
-  background: var(--v29-paper, #f2ecdf);
+  background: var(--v29-paper, #f8f5ee);
   color: var(--v29-ink, #0b0a09);
 }
 
@@ -158,11 +158,11 @@
   grid-template-columns: 3rem minmax(0, 1fr);
   gap: 1rem;
   padding: 1.2rem 0;
-  border-top: 1px solid rgba(242, 236, 223, 0.18);
+  border-top: 1px solid rgba(248, 245, 238, 0.18);
 }
 
 .notes li:last-child {
-  border-bottom: 1px solid rgba(242, 236, 223, 0.18);
+  border-bottom: 1px solid rgba(248, 245, 238, 0.18);
 }
 
 .notes span {
@@ -174,7 +174,7 @@
 
 .notes p {
   margin: 0;
-  color: rgba(242, 236, 223, 0.8);
+  color: rgba(248, 245, 238, 0.8);
   font-size: 1.02rem;
   line-height: 1.55;
 }
@@ -182,7 +182,7 @@
 .pricing,
 .reviews {
   padding-block: clamp(4.5rem, 8vw, 7.5rem);
-  background: var(--v29-paper, #f2ecdf);
+  background: var(--v29-paper, #f8f5ee);
   color: var(--v29-ink, #0b0a09);
 }
 
@@ -198,7 +198,7 @@
 .nearby {
   padding-block: clamp(3rem, 6vw, 4.5rem);
   background: var(--v29-ink, #0b0a09);
-  color: var(--v29-paper, #f2ecdf);
+  color: var(--v29-paper, #f8f5ee);
 }
 
 .nearbyTitle {
@@ -226,9 +226,9 @@
   gap: 0.4rem;
   min-height: 44px;
   padding: 0 1rem;
-  border: 1.5px solid rgba(242, 236, 223, 0.4);
+  border: 1.5px solid rgba(248, 245, 238, 0.4);
   border-radius: 999px;
-  color: var(--v29-paper, #f2ecdf);
+  color: var(--v29-paper, #f8f5ee);
   font-family: var(--font-display);
   font-size: 0.74rem;
   font-weight: 800;
@@ -238,8 +238,8 @@
 }
 
 .nearbyList a:hover {
-  border-color: var(--v29-paper, #f2ecdf);
-  background: var(--v29-paper, #f2ecdf);
+  border-color: var(--v29-paper, #f8f5ee);
+  background: var(--v29-paper, #f8f5ee);
   color: var(--v29-ink, #0b0a09);
 }
 
@@ -326,7 +326,7 @@
 
 .reviewCards li:nth-child(2) {
   background: var(--v29-ink, #0b0a09);
-  color: var(--v29-paper, #f2ecdf);
+  color: var(--v29-paper, #f8f5ee);
   box-shadow: 6px 6px 0 var(--ed90-oxblood, #590d07);
 }
 

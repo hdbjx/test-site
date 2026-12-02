@@ -2,7 +2,7 @@
 
 .wall {
   --ww-ink: var(--v29-ink, #0b0a09);
-  --ww-paper: var(--v29-paper, #f2ecdf);
+  --ww-paper: var(--v29-paper, #f8f5ee);
   --ww-red: var(--v29-red, #d56865);
   --ww-oxblood: var(--ed90-oxblood, #590d07);
   --ww-line: rgba(16, 14, 12, 0.16);
@@ -343,7 +343,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(242, 236, 223, 0.3);
+  border: 1px solid rgba(248, 245, 238, 0.3);
   background: transparent;
   color: var(--ww-paper);
   font-size: 1.05rem;

@@ -2,7 +2,7 @@
 
 .page {
   --sv-ink: var(--v29-ink, #0b0a09);
-  --sv-paper: var(--v29-paper, #f2ecdf);
+  --sv-paper: var(--v29-paper, #f8f5ee);
   --sv-red: var(--v29-red, #d56865);
   --sv-oxblood: var(--ed90-oxblood, #590d07);
   --sv-line: rgba(16, 14, 12, 0.16);
@@ -91,7 +91,7 @@
 
 .crumbs {
   margin-bottom: clamp(2rem, 6vw, 4.5rem);
-  color: rgba(242, 236, 223, 0.75);
+  color: rgba(248, 245, 238, 0.75);
 }
 
 .crumbs :global(a),
@@ -126,7 +126,7 @@
 .heroLede {
   max-width: 34rem;
   margin: 1.6rem 0 0;
-  color: rgba(242, 236, 223, 0.8);
+  color: rgba(248, 245, 238, 0.8);
   font-size: clamp(1rem, 1.4vw, 1.12rem);
   line-height: 1.55;
 }
@@ -188,7 +188,7 @@
   gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
   margin: clamp(2.5rem, 6vw, 4rem) 0 0;
   padding-top: 1.3rem;
-  border-top: 1px solid rgba(242, 236, 223, 0.22);
+  border-top: 1px solid rgba(248, 245, 238, 0.22);
 }
 
 .heroFacts div {
@@ -198,7 +198,7 @@
 
 .heroFacts dt {
   order: 2;
-  color: rgba(242, 236, 223, 0.6);
+  color: rgba(248, 245, 238, 0.6);
   font-family: var(--font-display);
   font-size: 0.64rem;
   font-weight: 700;
@@ -227,7 +227,7 @@
 
 .attribution {
   margin: 0.9rem 0 0;
-  color: rgba(242, 236, 223, 0.55);
+  color: rgba(248, 245, 238, 0.55);
   font-size: 0.7rem;
 }
 
@@ -378,7 +378,7 @@
 .teamNote {
   max-width: 26rem;
   margin: 0;
-  color: rgba(242, 236, 223, 0.7);
+  color: rgba(248, 245, 238, 0.7);
   font-size: 1.02rem;
   line-height: 1.55;
 }
@@ -390,7 +390,7 @@
 
 .groupLabel {
   margin: 0 0 0.9rem;
-  color: rgba(242, 236, 223, 0.55);
+  color: rgba(248, 245, 238, 0.55);
   font-family: var(--font-display);
   font-size: 0.68rem;
   font-weight: 700;
@@ -404,8 +404,8 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(242, 236, 223, 0.16);
-  border-left: 1px solid rgba(242, 236, 223, 0.16);
+  border-top: 1px solid rgba(248, 245, 238, 0.16);
+  border-left: 1px solid rgba(248, 245, 238, 0.16);
 }
 
 .roster li {
@@ -415,8 +415,8 @@
   container-type: inline-size;
   gap: 0.45rem;
   padding: clamp(1.1rem, 2vw, 1.5rem);
-  border-right: 1px solid rgba(242, 236, 223, 0.16);
-  border-bottom: 1px solid rgba(242, 236, 223, 0.16);
+  border-right: 1px solid rgba(248, 245, 238, 0.16);
+  border-bottom: 1px solid rgba(248, 245, 238, 0.16);
   transition: background 0.2s ease;
 }
 
@@ -571,7 +571,7 @@
 
 .honest figcaption {
   grid-column: 2;
-  color: rgba(242, 236, 223, 0.6);
+  color: rgba(248, 245, 238, 0.6);
   font-family: var(--font-display);
   font-size: 0.7rem;
   font-weight: 800;
@@ -616,7 +616,7 @@
 .closeGrid p {
   max-width: 28rem;
   margin: 0;
-  color: rgba(242, 236, 223, 0.82);
+  color: rgba(248, 245, 238, 0.82);
   font-size: 1.05rem;
   line-height: 1.6;
 }

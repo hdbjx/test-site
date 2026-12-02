@@ -164,9 +164,9 @@ export function HeroPlateIntro() {
       play(m, arc(p2, c3, p3, sz2, { w: tr.width, h: tr.height }, r2, R(-4, 4), 0, rad2, 0), { duration: D, easing: e3 });
       // the photo fades to a plain cream plate, which squares off into the tag (border + hard shadow land with it)
       play(m, [
-        { borderWidth: "0px", backgroundColor: "rgba(243,237,223,0)", boxShadow: "0 40px 90px rgba(0,0,0,.55)" },
-        { borderWidth: "0px", backgroundColor: "rgba(243,237,223,1)", offset: 0.35 },
-        { borderWidth: "1.5px", backgroundColor: "rgba(243,237,223,1)", boxShadow: `3px 3px 0 ${INK}` },
+        { borderWidth: "0px", backgroundColor: "rgba(249,246,239,0)", boxShadow: "0 40px 90px rgba(0,0,0,.55)" },
+        { borderWidth: "0px", backgroundColor: "rgba(249,246,239,1)", offset: 0.35 },
+        { borderWidth: "1.5px", backgroundColor: "rgba(249,246,239,1)", boxShadow: `3px 3px 0 ${INK}` },
       ], { duration: D, easing: e3 });
       play(plate, [{ opacity: 1 }, { opacity: 1, offset: 0.15 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], { duration: D, easing: e3 });
       play(sheen, [{ opacity: 1 }, { opacity: 0, offset: 0.3 }, { opacity: 0 }], { duration: D });

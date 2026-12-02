@@ -2,7 +2,7 @@
 
 .wrap {
   --pp-ink: var(--v29-ink, #0b0a09);
-  --pp-paper: var(--v29-paper, #f2ecdf);
+  --pp-paper: var(--v29-paper, #f8f5ee);
   --pp-red: var(--v29-red, #d56865);
   --pp-oxblood: var(--ed90-oxblood, #590d07);
   --pp-line: rgba(16, 14, 12, 0.16);

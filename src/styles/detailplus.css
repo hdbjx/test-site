@@ -3,7 +3,7 @@
  * Bebas numbers, ink outline + hard shadow only on what's chosen.
  */
 
-.dpx-page { --ink: #0b0a09; --cream: #f3eddf; --paper: #faf6ec; --red: #d56865; --deep: #b8363d; background: var(--cream); color: var(--ink); overflow-x: clip; }
+.dpx-page { --ink: #0b0a09; --cream: #f9f6ef; --paper: #fdfbf6; --red: #d56865; --deep: #b8363d; background: var(--cream); color: var(--ink); overflow-x: clip; }
 .dpx-shell { width: min(1240px, 100% - 2 * clamp(18px, 4vw, 56px)); margin: 0 auto; }
 
 /* ---------- Hero ---------- */
@@ -46,7 +46,7 @@
   letter-spacing: -.06em;
   text-transform: uppercase;
 }
-.dpx-hero p { max-width: 32rem; margin: clamp(1rem, 2vw, 1.4rem) 0 0; color: rgba(243, 237, 223, .92); font-size: clamp(1.02rem, 1.5vw, 1.2rem); font-weight: 600; line-height: 1.4; }
+.dpx-hero p { max-width: 32rem; margin: clamp(1rem, 2vw, 1.4rem) 0 0; color: rgba(249, 246, 239, .92); font-size: clamp(1.02rem, 1.5vw, 1.2rem); font-weight: 600; line-height: 1.4; }
 .dpx-hero-row { display: flex; align-items: center; gap: 22px 28px; flex-wrap: wrap; margin-top: clamp(1.4rem, 3vw, 2rem); }
 .dpx-from { font-family: var(--font-numeral), var(--font-display); font-size: 3rem; line-height: .8; }
 .dpx-from small { margin: 0 6px; font-family: var(--font-body, inherit); font-size: .95rem; opacity: .8; }
@@ -155,19 +155,21 @@
   .dpx-hero .dpx-hero-photo { width: 84%; }
   .dpx-hero-copy { padding-top: max(170px, 26svh); }
   .dpx-cycle span { height: 26px; font-size: .8rem; }
+  /* Floating checkout card above Safari's toolbar: no full-bleed bar, so there's no strip of page showing under it. */
   .dpx-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 12px 14px calc(12px + env(safe-area-inset-bottom)) 18px;
-    color: var(--ink);
-    background: var(--paper);
-    border-top: 2px solid var(--ink);
-    transition: transform .3s ease;
+    padding: 10px 10px 10px 18px;
+    border-radius: 14px;
+    color: #fff;
+    background: #141211;
+    box-shadow: 0 10px 30px rgba(11, 10, 9, .28);
+    transition: transform .3s ease, opacity .3s ease;
   }
-  .dpx-bar.is-hidden { transform: translateY(110%); }
-  .dpx-bar strong { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; }
-  .dpx-bar span { font-size: .82rem; color: rgba(11, 10, 9, .62); }
-  .dpx-bar button { min-height: 50px; padding: 0 24px; border: 2px solid var(--ink); border-radius: 7px; background: var(--deep); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; box-shadow: 3px 3px 0 var(--ink); }
+  .dpx-bar.is-hidden { transform: translateY(calc(100% + 24px)); opacity: 0; }
+  .dpx-bar strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+  .dpx-bar span { font-size: .82rem; color: rgba(255, 255, 255, .62); }
+  .dpx-bar button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--deep); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
 }
 @media (max-width: 520px) {
   .dpx-seg { display: flex; }
@@ -185,11 +187,6 @@
 /* List price struck through next to the price at the chosen frequency. */
 .dpx-included-head s { margin-right: 8px; font-size: 1.15rem; color: rgba(11, 10, 9, .4); text-decoration-thickness: 2px; }
 
-@media (max-width: 900px) {
-  /* Fill everything under the bar too: Safari's floating toolbar leaves a gap below it
-     where the page would show through. Offset + spread only extends down and sideways. */
-  .dpx-bar { box-shadow: 0 -10px 28px rgba(11, 10, 9, .22), 0 140px 0 140px var(--paper); }
-}
 
 /* ---------- Hero entrance (DetailPlusHeroIntro) ---------- */
 .dpx-intro:not(.is-in) .dpx-hero-title,
@@ -265,14 +262,14 @@
 }
 .dpx-ins h2 em { font-style: normal; color: #ffd9bf; }
 .dpx-ins h2 .dpx-plus { color: var(--red); }
-.dpx-ins-top p { max-width: 30rem; margin: 1.2rem 0 0; color: rgba(243, 237, 223, .84); font-size: clamp(1.02rem, 1.4vw, 1.15rem); line-height: 1.5; }
+.dpx-ins-top p { max-width: 30rem; margin: 1.2rem 0 0; color: rgba(249, 246, 239, .84); font-size: clamp(1.02rem, 1.4vw, 1.15rem); line-height: 1.5; }
 .dpx-ins-photo { position: relative; margin: 0; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 10px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
 .dpx-ins-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(110, 41, 45, 0) 50%, rgba(20, 11, 12, .45) 100%), var(--fx-grain) 0 0 / var(--fx-grain-size); background-blend-mode: normal, soft-light; pointer-events: none; }
-.dpx-ins-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: clamp(2.4rem, 5vw, 4rem); border-top: 1.5px solid rgba(243, 237, 223, .5); }
+.dpx-ins-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: clamp(2.4rem, 5vw, 4rem); border-top: 1.5px solid rgba(249, 246, 239, .5); }
 .dpx-ins-case { padding: 18px clamp(14px, 2vw, 24px) 4px 0; }
-.dpx-ins-case + .dpx-ins-case { padding-left: clamp(14px, 2vw, 24px); border-left: 1px solid rgba(243, 237, 223, .16); }
+.dpx-ins-case + .dpx-ins-case { padding-left: clamp(14px, 2vw, 24px); border-left: 1px solid rgba(249, 246, 239, .16); }
 .dpx-ins-case strong { display: block; font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 800; letter-spacing: -.025em; }
-.dpx-ins-case span { display: block; margin-top: .45rem; font-size: .95rem; line-height: 1.45; color: rgba(243, 237, 223, .72); }
+.dpx-ins-case span { display: block; margin-top: .45rem; font-size: .95rem; line-height: 1.45; color: rgba(249, 246, 239, .72); }
 
 /* ---------- Also included ---------- */
 .dpx-perks { padding: clamp(2.4rem, 5vw, 3.4rem) 0; border-bottom: 1.5px solid var(--ink); }
@@ -285,7 +282,7 @@
 @media (max-width: 900px) {
   .dpx-ins-top { grid-template-columns: 1fr; }
   .dpx-ins-cases { grid-template-columns: 1fr; }
-  .dpx-ins-case, .dpx-ins-case + .dpx-ins-case { padding: 16px 0; border-left: 0; border-bottom: 1px solid rgba(243, 237, 223, .16); }
+  .dpx-ins-case, .dpx-ins-case + .dpx-ins-case { padding: 16px 0; border-left: 0; border-bottom: 1px solid rgba(249, 246, 239, .16); }
   .dpx-perks-grid { grid-template-columns: 1fr 1fr; gap: 22px 18px; }
 }
 @media (max-width: 520px) { .dpx-perks-grid { grid-template-columns: 1fr; } }

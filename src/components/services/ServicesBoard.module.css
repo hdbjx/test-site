@@ -3,7 +3,7 @@
 
 .section {
   --sb-ink: var(--v29-ink, #0b0a09);
-  --sb-paper: var(--v29-paper, #f2ecdf);
+  --sb-paper: var(--v29-paper, #f8f5ee);
   --sb-red: var(--v29-red, #d56865);
   --sb-oxblood: var(--ed90-oxblood, #590d07);
   --sb-line: rgba(16, 14, 12, 0.16);
@@ -218,7 +218,7 @@
   top: 0.9rem;
   right: 0.9rem;
   border-radius: 50%;
-  background: rgba(242, 236, 223, 0.94);
+  background: rgba(248, 245, 238, 0.94);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 

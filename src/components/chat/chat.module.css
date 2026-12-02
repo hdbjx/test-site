@@ -125,7 +125,7 @@
 }
 .reset,
 .close {
-  border: 1px solid rgb(243 241 236 / 0.35);
+  border: 1px solid rgb(249 248 245 / 0.35);
   background: transparent;
   color: var(--color-paper);
   cursor: pointer;
@@ -240,7 +240,7 @@
   gap: 0.5rem;
   padding: 0.7rem;
   border-top: 2px solid var(--color-ink);
-  background: var(--color-paper2, #ebe6dd);
+  background: var(--color-paper2, #f2efe9);
 }
 .form textarea {
   flex: 1;
@@ -276,7 +276,7 @@
 .foot {
   margin: 0;
   padding: 0 0.9rem 0.6rem;
-  background: var(--color-paper2, #ebe6dd);
+  background: var(--color-paper2, #f2efe9);
   font-size: 12px;
   color: color-mix(in srgb, var(--color-ink) 60%, transparent);
 }

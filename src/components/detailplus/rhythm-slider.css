@@ -2,7 +2,7 @@
 
 .rs { --rs-h: 18px; --rs-thumb: 32px; user-select: none; -webkit-user-select: none; }
 .rs-field { padding: 92px 0 4px; outline: none; touch-action: pan-y; }
-.rs-field:focus-visible .rs-thumb { box-shadow: 0 0 0 4px #f3eddf, 0 0 0 7px #d56865; }
+.rs-field:focus-visible .rs-thumb { box-shadow: 0 0 0 4px #f9f6ef, 0 0 0 7px #d56865; }
 .rs-rail { position: relative; }
 
 .rs-track {
@@ -45,7 +45,7 @@
   background: rgba(11, 10, 9, .3);
   pointer-events: none;
 }
-.rs-tick.is-on { background: rgba(243, 237, 223, .8); }
+.rs-tick.is-on { background: rgba(249, 246, 239, .8); }
 .rs-thumb {
   position: absolute;
   top: 0;
@@ -54,7 +54,7 @@
   height: var(--rs-thumb);
   border: 3px solid #0b0a09;
   border-radius: 50%;
-  background: #faf6ec;
+  background: #fdfbf6;
   box-shadow: 2px 3px 0 #0b0a09;
   cursor: grab;
   touch-action: none;

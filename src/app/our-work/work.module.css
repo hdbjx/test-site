@@ -2,7 +2,7 @@
 
 .page {
   --sv-ink: var(--v29-ink, #0b0a09);
-  --sv-paper: var(--v29-paper, #f2ecdf);
+  --sv-paper: var(--v29-paper, #f8f5ee);
   --sv-red: var(--v29-red, #d56865);
   --sv-oxblood: var(--ed90-oxblood, #590d07);
   --sv-line: rgba(16, 14, 12, 0.16);
@@ -91,7 +91,7 @@
 
 .crumbs {
   margin-bottom: clamp(2rem, 6vw, 4.5rem);
-  color: rgba(242, 236, 223, 0.75);
+  color: rgba(248, 245, 238, 0.75);
 }
 
 .crumbs :global(a),
@@ -126,7 +126,7 @@
 .heroLede {
   max-width: 34rem;
   margin: 1.6rem 0 0;
-  color: rgba(242, 236, 223, 0.8);
+  color: rgba(248, 245, 238, 0.8);
   font-size: clamp(1rem, 1.4vw, 1.12rem);
   line-height: 1.55;
 }
@@ -188,7 +188,7 @@
   gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
   margin: clamp(2.5rem, 6vw, 4rem) 0 0;
   padding-top: 1.3rem;
-  border-top: 1px solid rgba(242, 236, 223, 0.22);
+  border-top: 1px solid rgba(248, 245, 238, 0.22);
 }
 
 .heroFacts div {
@@ -198,7 +198,7 @@
 
 .heroFacts dt {
   order: 2;
-  color: rgba(242, 236, 223, 0.6);
+  color: rgba(248, 245, 238, 0.6);
   font-family: var(--font-display);
   font-size: 0.64rem;
   font-weight: 700;
@@ -328,7 +328,7 @@
 
 .communityLabel {
   margin: 0 0 0.9rem;
-  color: rgba(242, 236, 223, 0.6);
+  color: rgba(248, 245, 238, 0.6);
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 700;
@@ -340,7 +340,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(242, 236, 223, 0.18);
+  border-top: 1px solid rgba(248, 245, 238, 0.18);
 }
 
 .communityList li {
@@ -350,7 +350,7 @@
   /* Same row height in both columns, with or without a note, so the rules line up. */
   min-height: clamp(8rem, 11vw, 9.5rem);
   padding-block: clamp(1.1rem, 2vw, 1.5rem);
-  border-bottom: 1px solid rgba(242, 236, 223, 0.18);
+  border-bottom: 1px solid rgba(248, 245, 238, 0.18);
 }
 
 .communityList strong {
@@ -387,7 +387,7 @@
 }
 
 .communityList span {
-  color: rgba(242, 236, 223, 0.66);
+  color: rgba(248, 245, 238, 0.66);
   font-size: 15px;
   line-height: 1.4;
 }

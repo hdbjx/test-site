@@ -10,7 +10,7 @@
   padding: 0.95rem 0.6rem 0.95rem 1.05rem;
   border: 2px solid var(--color-ink, #111);
   background: var(--color-ink, #111);
-  color: var(--color-paper, #f3f1ec);
+  color: var(--color-paper, #f9f8f5);
   box-shadow: 5px 5px 0 var(--color-red, #b8363d);
   animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -30,7 +30,7 @@
   gap: 0.6rem;
   border: 0;
   background: none;
-  color: var(--color-paper, #f3f1ec);
+  color: var(--color-paper, #f9f8f5);
   font-family: var(--font-display);
   font-size: 0.74rem;
   font-weight: 800;
@@ -83,12 +83,12 @@
   margin-top: -0.2rem;
   border: 0;
   background: transparent;
-  color: rgb(243 241 236 / 0.7);
+  color: rgb(249 248 245 / 0.7);
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
 }
-.close:hover { color: var(--color-paper, #f3f1ec); }
+.close:hover { color: var(--color-paper, #f9f8f5); }
 
 @media (max-width: 640px) {
   .bar {

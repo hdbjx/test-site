@@ -5,7 +5,7 @@
 
 .acct {
   --a-ink: #0b0a09;
-  --a-paper: #f3eddf;
+  --a-paper: #f9f6ef;
   --a-paper-2: #ebe3d2;
   --a-card: #fffaf0;
   --a-red: #d56865;
@@ -81,7 +81,7 @@
 }
 
 .acct-btn-ghost-light {
-  border-color: rgb(243 237 223 / 0.35);
+  border-color: rgb(249 246 239 / 0.35);
   background: transparent;
   color: var(--a-paper);
 }
@@ -139,7 +139,7 @@
   margin: clamp(2rem, 4vw, 3rem) 0 0;
   border-radius: 4px;
   overflow: hidden;
-  background: rgb(243 237 223 / 0.14);
+  background: rgb(249 246 239 / 0.14);
 }
 
 .acct-stats > div {
@@ -153,7 +153,7 @@
   font: 700 0.62rem/1.2 var(--font-display);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgb(243 237 223 / 0.55);
+  color: rgb(249 246 239 / 0.55);
 }
 
 .acct-stats dd {
@@ -316,7 +316,7 @@
 .acct-job-live .acct-crew,
 .acct-job-live .acct-job-foot,
 .acct-job-live .acct-stages {
-  border-color: rgb(243 237 223 / 0.14);
+  border-color: rgb(249 246 239 / 0.14);
 }
 
 .acct-job-facts dt {
@@ -327,7 +327,7 @@
 }
 
 .acct-job-live .acct-job-facts dt {
-  color: rgb(243 237 223 / 0.5);
+  color: rgb(249 246 239 / 0.5);
 }
 
 .acct-job-facts dd {
@@ -365,7 +365,7 @@
 }
 
 .acct-job-live .acct-stages::before {
-  background: rgb(243 237 223 / 0.18);
+  background: rgb(249 246 239 / 0.18);
 }
 
 .acct-stages li {
@@ -392,7 +392,7 @@
 }
 
 .acct-job-live .acct-stage-dot {
-  border-color: rgb(243 237 223 / 0.3);
+  border-color: rgb(249 246 239 / 0.3);
   background: var(--a-ink);
 }
 
@@ -418,7 +418,7 @@
 }
 
 .acct-job-live .acct-stage-name {
-  color: rgb(243 237 223 / 0.55);
+  color: rgb(249 246 239 / 0.55);
 }
 
 .acct-stages li[data-state="done"] .acct-stage-name,
@@ -433,7 +433,7 @@
 }
 
 .acct-job-live .acct-stage-time {
-  color: rgb(243 237 223 / 0.55);
+  color: rgb(249 246 239 / 0.55);
 }
 
 .acct-stages li[data-state="current"] .acct-stage-time {
@@ -450,8 +450,8 @@
 .acct-job-vehicle {
   padding: 1rem 1.1rem 1.1rem;
   border-radius: 3px;
-  background: rgb(243 237 223 / 0.06);
-  box-shadow: inset 0 0 0 1px rgb(243 237 223 / 0.12);
+  background: rgb(249 246 239 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(249 246 239 / 0.12);
 }
 
 .acct-job:not(.acct-job-live) .acct-job-vehicle {
@@ -491,7 +491,7 @@
 }
 
 .acct-job-live .acct-crew > p {
-  color: rgb(243 237 223 / 0.5);
+  color: rgb(249 246 239 / 0.5);
 }
 
 .acct-crew ul {
@@ -532,7 +532,7 @@
 }
 
 .acct-job-live .acct-crew small {
-  color: rgb(243 237 223 / 0.55);
+  color: rgb(249 246 239 / 0.55);
 }
 
 .acct-job-note,
@@ -543,7 +543,7 @@
 }
 
 .acct-job-live .acct-job-note {
-  color: rgb(243 237 223 / 0.6);
+  color: rgb(249 246 239 / 0.6);
 }
 
 .acct-prep {
@@ -1129,11 +1129,11 @@
   margin: 1.2rem 0 1.8rem;
   font-size: 1.08rem;
   line-height: 1.6;
-  color: rgb(243 237 223 / 0.75);
+  color: rgb(249 246 239 / 0.75);
 }
 
 .acct-state-card .acct-btn-ghost {
-  border-color: rgb(243 237 223 / 0.35);
+  border-color: rgb(249 246 239 / 0.35);
   color: var(--a-paper);
 }
 
@@ -1168,7 +1168,7 @@
 .acct-auth-panel .breadcrumbs {
   margin-bottom: 2.2rem;
   font-size: 0.8rem;
-  color: rgb(243 237 223 / 0.55);
+  color: rgb(249 246 239 / 0.55);
 }
 
 .acct-auth-panel .breadcrumbs a {
@@ -1191,7 +1191,7 @@
   max-width: 28rem;
   font-size: 1.06rem;
   line-height: 1.6;
-  color: rgb(243 237 223 / 0.75);
+  color: rgb(249 246 239 / 0.75);
 }
 
 .acct-auth-perks {
@@ -1199,7 +1199,7 @@
   gap: 1.1rem;
   margin: 2.5rem 0 0;
   padding: 1.8rem 0 0;
-  border-top: 1px solid rgb(243 237 223 / 0.16);
+  border-top: 1px solid rgb(249 246 239 / 0.16);
   list-style: none;
 }
 
@@ -1209,7 +1209,7 @@
   gap: 0.6rem;
   font-size: 0.94rem;
   line-height: 1.5;
-  color: rgb(243 237 223 / 0.65);
+  color: rgb(249 246 239 / 0.65);
 }
 
 .acct-auth-perks b {
@@ -1586,7 +1586,7 @@
 }
 
 .acct-size input:checked + span small {
-  color: rgb(243 237 223 / 0.65);
+  color: rgb(249 246 239 / 0.65);
 }
 
 .acct-size input:focus-visible + span,

@@ -4,7 +4,7 @@
 .hero,
 .builder {
   --gc-ink: var(--v29-ink, #0b0a09);
-  --gc-paper: var(--v29-paper, #f2ecdf);
+  --gc-paper: var(--v29-paper, #f8f5ee);
   --gc-red: var(--v29-red, #d56865);
   --gc-oxblood: var(--ed90-oxblood, #590d07);
   --gc-line: rgba(16, 14, 12, 0.16);
@@ -107,7 +107,7 @@
 
 .heroKicker {
   margin: 0 0 1.1rem;
-  color: rgba(242, 236, 223, 0.86);
+  color: rgba(248, 245, 238, 0.86);
   font-size: 0.95rem;
   font-weight: 700;
 }
@@ -115,14 +115,14 @@
 .heroLede {
   max-width: 32rem;
   margin: 1.4rem 0 1.6rem;
-  color: rgba(242, 236, 223, 0.78);
+  color: rgba(248, 245, 238, 0.78);
   font-size: clamp(1rem, 1.4vw, 1.12rem);
   line-height: 1.55;
 }
 
 .quickLabel {
   margin: 2rem 0 0.8rem;
-  color: rgba(242, 236, 223, 0.55);
+  color: rgba(248, 245, 238, 0.55);
 }
 
 .quick {
@@ -135,7 +135,7 @@
   min-width: 76px;
   min-height: 64px;
   padding: 0 1.1rem;
-  border: 1.5px solid rgba(242, 236, 223, 0.55);
+  border: 1.5px solid rgba(248, 245, 238, 0.55);
   background: transparent;
   color: var(--gc-paper);
   font-family: var(--font-numeral);
@@ -262,7 +262,7 @@
 
 .heroBuyBonus {
   margin: 0;
-  color: rgba(242, 236, 223, 0.86);
+  color: rgba(248, 245, 238, 0.86);
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -278,7 +278,7 @@
 
 .heroProof {
   margin: 1.4rem 0 0;
-  color: rgba(242, 236, 223, 0.72);
+  color: rgba(248, 245, 238, 0.72);
   font-size: 0.9rem;
 }
 
@@ -924,7 +924,7 @@
 .howNote {
   max-width: 28rem;
   margin: 1.6rem 0 0;
-  color: rgba(242, 236, 223, 0.7);
+  color: rgba(248, 245, 238, 0.7);
   line-height: 1.6;
 }
 
@@ -939,11 +939,11 @@
   grid-template-columns: 3.6rem minmax(0, 1fr);
   gap: 1rem;
   padding: 1.4rem 0;
-  border-top: 1px solid rgba(242, 236, 223, 0.18);
+  border-top: 1px solid rgba(248, 245, 238, 0.18);
 }
 
 .howSteps li:last-child {
-  border-bottom: 1px solid rgba(242, 236, 223, 0.18);
+  border-bottom: 1px solid rgba(248, 245, 238, 0.18);
 }
 
 .howSteps span {
@@ -965,7 +965,7 @@
 
 .howSteps p {
   margin: 0;
-  color: rgba(242, 236, 223, 0.7);
+  color: rgba(248, 245, 238, 0.7);
   line-height: 1.55;
 }
 
@@ -999,7 +999,7 @@
 .rewardsGrid p {
   max-width: 26rem;
   margin: 0;
-  color: rgba(242, 236, 223, 0.82);
+  color: rgba(248, 245, 238, 0.82);
   line-height: 1.6;
 }
 
@@ -1214,7 +1214,7 @@
   display: block;
   max-width: 30rem;
   margin-top: 0.6rem;
-  color: rgba(242, 236, 223, 0.7);
+  color: rgba(248, 245, 238, 0.7);
   font-size: 0.9rem;
   line-height: 1.45;
 }
