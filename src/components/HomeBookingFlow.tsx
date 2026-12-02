@@ -14,26 +14,20 @@ import { NextOpeningNote } from "@/components/journey/NextOpeningNote";
 // framed as a top-up for cars already on a schedule.
 const HOME_ORDER: ServiceId[] = ["premium", "factoryReset", "maintenance"];
 
-const serviceMeta: Record<ServiceId, { number: string; cue: string; subline: string; includes: string; detail: string }> = {
+const serviceMeta: Record<ServiceId, { number: string; cue: string; detail: string }> = {
   maintenance: {
     number: "03",
     cue: "Between details",
-    subline: "A lighter clean for cars that are already kept up.",
-    includes: services.maintenance.includes.join(" · "),
     detail: "Only if detailed in the last 2 months",
   },
   premium: {
     number: "01",
     cue: "Inside and out",
-    subline: "The full clean most cars need, and where most first visits start.",
-    includes: services.premium.includes.join(" · "),
     detail: "Full interior + exterior",
   },
   factoryReset: {
     number: "02",
     cue: "Kids, pets, stains",
-    subline: "Carpet and seat extraction, paint clay, and time in every seam and vent.",
-    includes: services.factoryReset.includes.join(" · "),
     detail: "Deepest clean · Heavy reset",
   },
 };
@@ -164,9 +158,7 @@ export function HomeBookingFlow() {
               ) : (
                 <>
                   <div className="v15-stage-question">
-                    <p className="eyebrow">YOUR CAR</p>
                     <h3>What do you drive?</h3>
-                    <p>Choose the closest size, or add your exact vehicle from the header.</p>
                   </div>
                   <div className="v15-vehicles" role="radiogroup" aria-label="Choose vehicle size">
                     {vehicles.map((v, index) => (
@@ -228,8 +220,6 @@ export function HomeBookingFlow() {
                       <>From <b>{usd(fromPrice(s.id))}</b></>
                     )}
                   </span>
-                  <span className="v15-service-subline">{meta.subline}</span>
-                  <span className="v15-service-includes">{meta.includes}</span>
                 </span>
               </span>
               <span className={`v15-service-detail ${s.id === "maintenance" ? "is-maintenance" : ""}`}>{meta.detail}</span>

@@ -159,9 +159,9 @@ export default async function Home() {
 
       <CareRail
         cards={[
-          { href: "/paint-correction", photo: "hq-black-suv-finished", title: ["PAINT", "CORRECTION"], body: "Swirls and light scratches polished out, then protected.", price: { from: usd(paintFrom) }, link: "See options" },
-          { href: "/ceramic", photo: "hq-white-ioniq-front", title: ["CERAMIC", "COATING"], body: "A 2-year coating over corrected paint. Water beads off and dirt rinses away easier.", price: { from: usd(ceramicFrom) }, link: "See options" },
-          { href: "/detailplus", photo: "hq-technician-window-detail", title: ["DETAIL+", ""], body: "Recurring details on a schedule you pick, weekly up to every three months.", price: { from: usd(detailPlusMinimum), unit: "a visit" }, link: "See plans" },
+          { href: "/paint-correction", photo: "hq-black-suv-finished", title: ["PAINT", "CORRECTION"], body: "Swirls and light scratches polished out.", price: { from: usd(paintFrom) }, link: "See options" },
+          { href: "/ceramic", photo: "hq-white-ioniq-front", title: ["CERAMIC", "COATING"], body: "A 2-year coating over corrected paint.", price: { from: usd(ceramicFrom) }, link: "See options" },
+          { href: "/detailplus", photo: "hq-technician-window-detail", title: ["DETAIL+", ""], body: "Recurring details, weekly to every three months.", price: { from: usd(detailPlusMinimum), unit: "a visit" }, link: "See plans" },
           { href: "/gift-cards", photo: "crew-shirt-van", title: ["GIFT", "CARDS"], body: giftPromoLive() ? `Give $${GIFT_CARD_PROMO.every} in gift cards, get $${GIFT_CARD_PROMO.reward} back for yourself${giftPromoEnds() ? ` through ${giftPromoEnds()}` : ""}.` : "Pick an amount or a detail for their car. We email it to you or straight to them.", priceNote: "Any amount", link: "Buy one" },
         ]}
       />

@@ -23,7 +23,6 @@ export function CareRail({ cards }: { cards: CareCard[] }) {
       <div className="cr-pin">
         <div className="cr-head">
           <h2 id="cr-title">WHAT ELSE{" "}<br /><em>WE DO.</em></h2>
-          <p>Paint correction and ceramic for the finish, Detail+ to keep it clean, and gift cards for everyone else.</p>
         </div>
         <div className="cr-track">
           {cards.map((c, i) => (
