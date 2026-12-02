@@ -40,7 +40,6 @@ export default async function CeramicPage() {
           <div className={styles.crumbs}>
             <Breadcrumbs items={[{ name: "Services", path: "/our-services" }, { name: "Ceramic Coating", path: "/ceramic" }]} />
           </div>
-          <p className={styles.kicker}>Every Detail / Ceramic coating</p>
           <h1 id="cc-hero-title" className={styles.heroTitle}>
             <span>Protect the{" "}</span>
             <span>finish you fixed.</span>
@@ -64,7 +63,6 @@ export default async function CeramicPage() {
       <section className={styles.fixes} data-header-tone="light" aria-labelledby="cc-truth-title">
         <div className={styles.shell}>
           <div className={styles.sectionHead}>
-            <p className={styles.kickerLight}>Ceramic, clearly</p>
             <h2 id="cc-truth-title" className={styles.sectionTitle}>
               <span>Easier to keep clean.{" "}</span>
               <span>Not magic armor.</span>
@@ -102,13 +100,12 @@ export default async function CeramicPage() {
         <div className={styles.shell}>
           <div className={styles.pricingHead}>
             <div>
-              <p className={styles.kickerDark}>Your package</p>
               <h2 id="cc-pricing-title" className={styles.sectionTitle}>
                 <span>Correct. Coat.{" "}</span>
                 <span>Follow up.</span>
               </h2>
             </div>
-            <p className={styles.note}>The coating goes on after the paint is cleaned, decontaminated and corrected, so we&apos;re protecting paint worth keeping.</p>
+            <p className={styles.note}>Every coating goes on over cleaned, decontaminated and corrected paint.</p>
           </div>
           <CeramicPricing />
           {/* The QA audit checks for this exact correction-price sentence. */}
@@ -121,7 +118,6 @@ export default async function CeramicPage() {
       <section className={styles.process} data-header-tone="light" aria-labelledby="cc-process-title">
         <div className={styles.shell}>
           <div className={styles.sectionHead}>
-            <p className={styles.kickerLight}>How it goes</p>
             <h2 id="cc-process-title" className={styles.sectionTitle}>
               <span>Five steps.{" "}</span>
               <span>Nothing skipped.</span>
@@ -142,7 +138,6 @@ export default async function CeramicPage() {
       <section id={ANCHORS.quote} className={styles.quote} data-header-tone="light" aria-labelledby="cc-quote-title">
         <div className={`${styles.shell} ${styles.quoteGrid}`}>
           <div className={styles.quoteAside}>
-            <p className={styles.kickerLight}>Coating plan</p>
             <h2 id="cc-quote-title" className={styles.sectionTitle}>
               <span>Let&apos;s look at{" "}</span>
               <span>the paint.</span>

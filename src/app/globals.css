@@ -9325,3 +9325,9 @@ body:has(header[data-menu-open="true"]) aside[aria-label="Announcement"]{display
 .bk-progress-segs button.is-on::before{background:var(--bk-coral)}
 .bk-progress-segs button:disabled{cursor:default}
 .bk-progress-mobile p em{font-style:normal}
+
+/* Homepage package panel: what's included + link to the full write-up. */
+.v15-stage-includes{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.6rem 1.5rem;margin:1.25rem 0 1.5rem;color:rgb(243 241 236/.82)}
+.v15-stage-includes p{max-width:46rem;margin:0;font-size:.95rem;line-height:1.5}
+.v15-stage-includes b{color:var(--color-paper)}
+.v15-stage-includes a{flex:none;font-size:.9rem;font-weight:700;color:var(--color-paper);text-decoration:underline;text-underline-offset:3px}

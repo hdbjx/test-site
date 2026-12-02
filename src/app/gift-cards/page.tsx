@@ -31,7 +31,6 @@ export default async function GiftCardsPage() {
       <section id="gift-builder" className={styles.builderSection} data-header-tone="ink" aria-labelledby="gc-builder-title">
         <div className={styles.shell}>
           <div className={styles.sectionHead}>
-            <p className={styles.kickerDark}>Build the gift</p>
             <h2 id="gc-builder-title" className={styles.sectionTitle}>
               <span>Choose the amount.{" "}</span>
               <span>We&apos;ll handle the rest.</span>
@@ -45,12 +44,11 @@ export default async function GiftCardsPage() {
         <div className={styles.shell}>
           <div className={styles.howGrid}>
             <div>
-              <p className={styles.kicker}>How it works</p>
               <h2 id="gc-how-title" className={styles.sectionTitle}>
                 <span>Simple to give.{" "}</span>
                 <span>Easy to use.</span>
               </h2>
-              <p className={styles.howNote}>They don&apos;t need an account to use it. If they make an Every Detail account later with the same email, the balance shows up there on its own.</p>
+              <p className={styles.howNote}>No account needed. If they sign up later with the same email, the balance shows up there.</p>
             </div>
             <ol className={styles.howSteps}>
               {steps.map((step) => (

@@ -79,7 +79,6 @@ export function ServicesBoard({ anchorId = "all-services" }: { anchorId?: string
       <div className={styles.shell}>
         <header className={styles.head}>
           <div>
-            <p className={styles.kicker}>The menu / priced by vehicle</p>
             <h2 id="svc-board-title" className={styles.title}>
               <span>Three details.{" "}</span>
               <span>One honest price.</span>
@@ -158,7 +157,6 @@ export function ServicesBoard({ anchorId = "all-services" }: { anchorId?: string
                   </div>
                   <p className={styles.condition}>{tier.condition}</p>
                   <h3 id={`svc-board-${id}`} className={styles.name}>{service.name}</h3>
-                  <p className={styles.short}>{service.short}</p>
                 </div>
 
                 <div className={styles.cellPrice}>
@@ -234,7 +232,6 @@ export function ServicesBoard({ anchorId = "all-services" }: { anchorId?: string
           })}
         </div>
 
-        <p className={styles.footnote}>Exact price follows the vehicle size · Power and water included on every job</p>
       </div>
 
       <ServiceDetailsDialog

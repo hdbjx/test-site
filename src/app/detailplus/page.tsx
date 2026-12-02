@@ -57,7 +57,7 @@ export default async function DetailPlusPage() {
           <div className="dpx-ins-top">
             <div>
               <h2 id="dpx-ins-title" aria-label="Detail+ Insurance">Detail<sup className="dpx-plus">+</sup>{" "}<br /><em>Insurance.</em></h2>
-              <p>Life happens between visits. If the mess is part of what your plan covers, we take care of it on your next visit. No add-on charge, no new quote, same flat price.</p>
+              <p>If the mess is something your plan covers, we handle it on your next visit at the same flat price.</p>
             </div>
             <figure className="dpx-ins-photo">
               <Photo id="hq-interior-team-front-seats" fill sizes="(min-width: 900px) 40vw, 92vw" />

@@ -101,13 +101,11 @@ export function WorkWall({ anchorId }: { anchorId: string }) {
       <div className={styles.shell}>
         <div className={styles.head}>
           <div>
-            <p className={styles.kicker}>The wall / Real jobs, real reviews</p>
             <h2 id="ww-title" className={styles.title}>
               <span>Every photo.{" "}</span>
               <span>A real driveway.</span>
             </h2>
           </div>
-          <p className={styles.note}>No stock photos. Everything here is our crew on a customer&apos;s car, next to what customers wrote on Google.</p>
         </div>
 
         <div ref={chipsRef} className={styles.chips} role="group" aria-label="Filter the work">

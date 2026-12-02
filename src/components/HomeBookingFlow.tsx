@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { siteVehicleLabel, useVehicle } from "@/components/vehicle/VehicleContext";
 import { useJourney } from "@/components/journey/JourneyContext";
 import { bookingHref } from "@/data/booking";
@@ -133,6 +134,12 @@ export function HomeBookingFlow() {
             <div className="v15-stage-topline">
               <span>{serviceMeta[service].number} / {chosenService.name}</span>
               <button type="button" onClick={() => { setService(null); setVehicle(siteVehicle ? siteVehicle.vehicle : null); setServiceIntent(null); }}>Close ×</button>
+            </div>
+
+            {/* Rows stay short; the details show once a package is opened. */}
+            <div className="v15-stage-includes">
+              <p><b>Included:</b> {chosenService.includes.join(" · ")}</p>
+              <Link href={`/our-services#${chosenService.slug}`}>Full details ↗</Link>
             </div>
 
             {service === "maintenance" && (

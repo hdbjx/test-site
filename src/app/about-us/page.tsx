@@ -37,22 +37,22 @@ const story = [
   {
     step: "01",
     title: "One driveway job",
-    body: "Every Detail started in eighth grade with one driveway job. The name was the standard: door jambs, carpet edges, switches, wheels. Every detail.",
+    body: "Started in eighth grade with one driveway job. The name was the standard: door jambs, carpet edges, switches, wheels.",
   },
   {
     step: "02",
     title: "Then a crew",
-    body: "The bookings outgrew one person. Students joined, learned the process in-house and earned more responsibility as their work got more consistent.",
+    body: "Bookings outgrew one person. Students joined, learned the process in-house and earned more responsibility.",
   },
   {
     step: "03",
     title: "Two rigs",
-    body: "A van and a trailer, both electric, set up to carry their own power and water. Nothing gets borrowed from your house.",
+    body: "A van and a trailer, both electric, carrying their own power and water.",
   },
   {
     step: "04",
     title: "Reviews + recognition",
-    body: "Five-star Google reviews from customers across Decatur and Atlanta, and Best of Decaturish two years running (2025 and 2026).",
+    body: "Five-star Google reviews across Decatur and Atlanta, and Best of Decaturish in 2025 and 2026.",
   },
 ] as const;
 
@@ -60,19 +60,19 @@ const process = [
   {
     n: "01",
     title: "Trained in tiers",
-    body: "Technicians start at Tier 1 and move up to Tier 3 through hands-on training and an 83-module training program. Nobody leads a job before they've earned it.",
+    body: "Techs move from Tier 1 to Tier 3 through hands-on training and an 83-module program. Nobody leads a job before earning it.",
     photo: "two-tech-interior-detail",
   },
   {
     n: "02",
     title: "Rigs that carry everything",
-    body: "Each rig is organized so every tool and product has a place. Electric power and water ride along, so we can set up in any driveway.",
+    body: "Every tool and product has a place, and electric power and water ride along.",
     photo: "mobile-rig-open-job",
   },
   {
     n: "03",
     title: "Checked on the iPad",
-    body: "Every job runs off a checklist on the van iPad: the vehicle profile, each step of the service and photos before the final walk-around.",
+    body: "Every job runs off a checklist on the van iPad, with photos before the final walk-around.",
     photo: "work-will-0920",
   },
 ] as const;
@@ -99,12 +99,11 @@ export default async function AboutPage() {
         <div className={styles.heroShade} aria-hidden="true" />
         <div className={styles.heroInner}>
           <div className={styles.crumbs}><Breadcrumbs items={[{ name: "About Us", path: "/about-us" }]} /></div>
-          <p className={styles.kicker}>Every Detail / Decatur, Georgia</p>
           <h1 id="ab-hero-title" className={styles.heroTitle}>
             <span>Started in{" "}</span>
             <span>eighth grade.</span>
           </h1>
-          <p className={styles.heroLede}>One driveway job turned into a student crew running two fully loaded rigs across Decatur and Atlanta. Built by students, run for real.</p>
+          <p className={styles.heroLede}>One driveway job turned into a student crew with two electric rigs across Decatur and Atlanta.</p>
           <div className={styles.heroActions}>
             <TrackedLink href="/book" event="book_click" params={{ location: "about_hero" }} className={styles.heroCta}>BOOK A DETAIL <span aria-hidden="true">↗</span></TrackedLink>
             <a href={`#${TEAM_ANCHOR}`} className={styles.heroLink}>MEET THE CREW <span aria-hidden="true">↓</span></a>
@@ -125,7 +124,6 @@ export default async function AboutPage() {
       <section className={styles.story} data-header-tone="ink" aria-labelledby="ab-story-title">
         <div className={`${styles.shell} ${styles.storyGrid}`}>
           <div className={styles.storyAside}>
-            <p className={styles.kickerDark}>The story</p>
             <h2 id="ab-story-title" className={styles.sectionTitle}>
               <span>One driveway.{" "}</span>
               <span>Then two rigs.</span>
@@ -143,9 +141,6 @@ export default async function AboutPage() {
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.body}</p>
-                  {item.step === "04" ? (
-                    <p className={styles.timelineStat}><strong><LiveReviewCount /></strong> five-star reviews</p>
-                  ) : null}
                 </div>
               </li>
             ))}
@@ -158,13 +153,12 @@ export default async function AboutPage() {
         <div className={styles.shell}>
           <div className={styles.teamHead}>
             <div>
-              <p className={styles.kicker}>The crew</p>
               <h2 id="ab-team-title" className={styles.sectionTitle}>
                 <span>Real names.{" "}</span>
                 <span>Real responsibility.</span>
               </h2>
             </div>
-            <p className={styles.teamNote}>Detailing, scheduling, training and marketing are all handled by students. These are the people who show up in your driveway.</p>
+            <p className={styles.teamNote}>Students handle the detailing, scheduling, training and marketing.</p>
           </div>
 
           {team.length ? (
@@ -204,7 +198,6 @@ export default async function AboutPage() {
       <section className={styles.process} data-header-tone="light" aria-labelledby="ab-process-title">
         <div className={styles.shell}>
           <div className={styles.processHead}>
-            <p className={styles.kicker}>How we run it</p>
             <h2 id="ab-process-title" className={styles.sectionTitle}>
               <span>Student-run.{" "}</span>
               <span>Not student-grade.</span>
@@ -225,7 +218,6 @@ export default async function AboutPage() {
           </div>
 
           <figure className={styles.honest}>
-            <p className={styles.honestLabel}>04 / Honest scope</p>
             <blockquote>“…before they were done Wiley came to me and being totally transparent said my car didn&apos;t need the premium detail and they would only charge me for the maintenance detail with the sealant thrown in.”</blockquote>
             <figcaption>Vincent M. / Google review</figcaption>
           </figure>
@@ -236,12 +228,11 @@ export default async function AboutPage() {
       <section id={JOIN_ANCHOR} className={join.section} data-header-tone="light" aria-labelledby="ab-join-title">
         <div className={`${styles.shell} ${join.grid}`}>
           <div className={join.intro}>
-            <p className={join.kicker}>Careers / Join the crew</p>
             <h2 id="ab-join-title" className={join.title}>
               <span>Start at Tier 1.{" "}</span>
               <span>Earn the rest.</span>
             </h2>
-            <p className={join.lede}>No experience needed. Everyone learns the same process in-house through hands-on training and our 83-module program, then moves up as their work proves it.</p>
+            <p className={join.lede}>We&apos;re hiring, and no experience is needed. Everyone learns the same process in-house and moves up as their work proves it.</p>
           </div>
 
           <div className={join.details}>
@@ -277,7 +268,6 @@ export default async function AboutPage() {
             <span>Same standard.</span>
           </h2>
           <div>
-            <p>Book the crew for your car. Or, if you&apos;re a student who wants real responsibility and is ready to learn, reach out.</p>
             <div className={styles.closeActions}>
               <TrackedLink href="/book" event="book_click" params={{ location: "about_final" }} className={styles.heroCta}>BOOK A DETAIL <span aria-hidden="true">↗</span></TrackedLink>
               <TrackedLink href={`#${JOIN_ANCHOR}`} event="hiring_click" params={{ location: "about_hiring" }} className={styles.heroLink}>JOIN THE TEAM <span aria-hidden="true">↑</span></TrackedLink>

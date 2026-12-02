@@ -11,7 +11,7 @@ type Props = {
 
 export function CtaBand({
   title = "Ready for a cleaner car?",
-  body = "Pick your vehicle and service and we’ll come to you. Not sure what you need? We’ll point you to the right one.",
+  body,
   location,
   quoteLabel = "Find my detail",
 }: Props) {
@@ -22,7 +22,7 @@ export function CtaBand({
       <div className="container-ed site-cta-inner">
         <div>
           <h2>{title}</h2>
-          <p>{body}</p>
+          {body && <p>{body}</p>}
           <CtaNextOpening location={location} />
         </div>
         <div className="site-cta-actions">

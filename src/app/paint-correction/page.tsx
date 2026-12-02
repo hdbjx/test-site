@@ -52,12 +52,11 @@ export default async function PaintCorrectionPage() {
           <div className={styles.crumbs}>
             <Breadcrumbs items={[{ name: "Services", path: "/our-services" }, { name: "Paint Correction", path: "/paint-correction" }]} />
           </div>
-          <p className={styles.kicker}>Every Detail / Paint correction</p>
           <h1 id="pc-hero-title" className={styles.heroTitle}>
             <span>Bring the{" "}</span>
             <span>reflection back.</span>
           </h1>
-          <p className={styles.heroLede}>Swirls, haze and dull clear coat, polished out in your driveway. We look at the paint in person and tell you which level it actually needs.</p>
+          <p className={styles.heroLede}>Swirls, haze and dull clear coat, polished out in your driveway. We check the paint in person first.</p>
           <div className={styles.heroActions}>
             <TrackedLink href={`#${ANCHORS.quote}`} event="paint_inquiry" params={{ location: "paint_hero" }} className={styles.heroCta}>GET MY PAINT ASSESSMENT <span aria-hidden="true">↗</span></TrackedLink>
             <a href={`#${ANCHORS.pricing}`} className={styles.heroLink}>SEE PRICING <span aria-hidden="true">↓</span></a>
@@ -76,7 +75,6 @@ export default async function PaintCorrectionPage() {
       <section className={styles.fixes} data-header-tone="light" aria-labelledby="pc-fixes-title">
         <div className={styles.shell}>
           <div className={styles.sectionHead} data-reveal>
-            <p className={styles.kickerLight}>What it fixes</p>
             <h2 id="pc-fixes-title" className={styles.sectionTitle}>
               <span>Remove defects.{" "}</span>
               <span>Don&apos;t cover them.</span>
@@ -114,13 +112,12 @@ export default async function PaintCorrectionPage() {
         <div className={styles.shell}>
           <div className={styles.pricingHead} data-reveal>
             <div>
-              <p className={styles.kickerDark}>Pricing</p>
               <h2 id="pc-pricing-title" className={styles.sectionTitle}>
                 <span>Two levels.{" "}</span>
                 <span>One honest call.</span>
               </h2>
             </div>
-            <p className={styles.note}>You don&apos;t need to diagnose your own paint. Pick a size to see the price, and we confirm the level in person before any polishing starts.</p>
+            <p className={styles.note}>Pick a size to see the price. We confirm the level in person before any polishing.</p>
           </div>
           <PaintStagePricing />
         </div>
@@ -129,7 +126,6 @@ export default async function PaintCorrectionPage() {
       <section className={styles.process} data-header-tone="light" aria-labelledby="pc-process-title">
         <div className={styles.shell}>
           <div className={styles.sectionHead} data-reveal>
-            <p className={styles.kickerLight}>How it goes</p>
             <h2 id="pc-process-title" className={styles.sectionTitle}>
               <span>Inspect. Wash.{" "}</span>
               <span>Correct. Protect.</span>
@@ -160,7 +156,6 @@ export default async function PaintCorrectionPage() {
       <section id={ANCHORS.quote} className={styles.quote} data-header-tone="light" aria-labelledby="pc-quote-title">
         <div className={`${styles.shell} ${styles.quoteGrid}`}>
           <div className={styles.quoteAside} data-reveal>
-            <p className={styles.kickerLight}>Paint assessment</p>
             <h2 id="pc-quote-title" className={styles.sectionTitle}>
               <span>Let&apos;s see what{" "}</span>
               <span>it needs.</span>

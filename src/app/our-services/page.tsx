@@ -63,12 +63,10 @@ export default async function ServicesPage() {
           <div className={styles.heroShade} aria-hidden="true" />
           <div className={styles.heroInner}>
             <div className={styles.crumbs}><Breadcrumbs items={[{ name: "Detailing Services", path: "/our-services" }]} /></div>
-            <p className={styles.kicker}>Every Detail / Service menu</p>
             <h1 id="sv-hero-title" className={styles.heroTitle}>
               <span>Pick your detail.{" "}</span>
               <span>See your price.</span>
             </h1>
-            <p className={styles.heroLede}>Three levels of clean, priced by vehicle and done in your driveway. We bring the power and the water.</p>
             <div className={styles.heroActions}>
               <TrackedLink href="/book" event="book_click" params={{ location: "services_hero" }} className={styles.heroCta}>BOOK DIRECTLY <span aria-hidden="true">↗</span></TrackedLink>
               <TrackedLink href="/get-a-quote" event="quote_start" params={{ location: "services_hero" }} className={`${styles.heroLink} svc-audit-quiz-link`}>NOT SURE? FIND MY DETAIL <span aria-hidden="true">↗</span></TrackedLink>
@@ -89,7 +87,6 @@ export default async function ServicesPage() {
         <section className={styles.beyond} data-header-tone="light" aria-labelledby="sv-beyond-title">
           <div className={styles.shell}>
             <div className={styles.sectionHead} data-reveal>
-              <p className={styles.kickerLight}>After the detail</p>
               <h2 id="sv-beyond-title" className={styles.sectionTitle}>
                 <span>Protect the paint.{" "}</span>
                 <span>Keep it clean.</span>
@@ -100,8 +97,7 @@ export default async function ServicesPage() {
               <article className={styles.card}>
                 <div className={styles.cardPhoto}><Photo id="classic-red-wheel" sizes="(max-width: 900px) 92vw, 46vw" fill /></div>
                 <div className={styles.cardBody}>
-                  <p className={styles.cardLabel}>01 / Paint care</p>
-                  <h3 className={styles.cardTitle}>Bring back the gloss.</h3>
+                  <h3 className={styles.cardTitle}>Paint care</h3>
                   <ul className={styles.priceList}>
                     {paintServices.map((service) => (
                       <li key={service.id}>
@@ -121,8 +117,7 @@ export default async function ServicesPage() {
               <article className={`${styles.card} ${styles.cardPlus}`}>
                 <div className={styles.cardPhoto}><Photo id="crew-shirt-van" sizes="(max-width: 900px) 92vw, 46vw" fill /></div>
                 <div className={styles.cardBody}>
-                  <p className={styles.cardLabel}>02 / Detail+ service club</p>
-                  <h3 className={styles.cardTitle}>Stay clean. Skip the reset.</h3>
+                  <h3 className={styles.cardTitle}>Detail+</h3>
                   <ul className={styles.priceList}>
                     {DETAIL_PLUS_TERMS.map(([term, value]) => (
                       <li key={term}>
@@ -149,7 +144,7 @@ export default async function ServicesPage() {
           </div>
         </section>
       </main>
-      <CtaBand location="services_final" title="Ready when you are." body="Choose the service, vehicle, and time." quoteLabel="Find my detail" />
+      <CtaBand location="services_final" title="Ready when you are." quoteLabel="Find my detail" />
       <JsonLd data={schemas} />
     </>
   );

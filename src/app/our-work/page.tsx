@@ -35,12 +35,10 @@ export default async function OurWorkPage() {
           <div className={styles.heroShade} aria-hidden="true" />
           <div className={styles.heroInner}>
             <div className={styles.crumbs}><Breadcrumbs items={[{ name: "Our Work", path: "/our-work" }]} /></div>
-            <p className={styles.kicker}>Every Detail / Our work</p>
             <h1 id="wk-hero-title" className={styles.heroTitle}>
               <span>Real cars.{" "}</span>
               <span>Real driveways.</span>
             </h1>
-            <p className={styles.heroLede}>Every photo here is a customer&apos;s car and our crew. Every quote is a real Google review. No stock, no staging.</p>
             <div className={styles.heroActions}>
               <TrackedLink href="/book" event="book_click" params={{ location: "work_hero" }} className={styles.heroCta}>BOOK YOUR DETAIL <span aria-hidden="true">↗</span></TrackedLink>
               <a href={`#${WALL_ANCHOR}`} className={styles.heroLink}>SEE THE WORK <span aria-hidden="true">↓</span></a>
@@ -62,9 +60,8 @@ export default async function OurWorkPage() {
         <section className="work-audit-before-after" data-header-tone="light" aria-labelledby="work-before-after-title">
           <div className="container-ed work-audit-before-after-grid">
             <div>
-              <p className={styles.kickerLight}>Paint / Same panel, same light</p>
               <h2 id="work-before-after-title">Same panel.{" "}<br /><span>Different finish.</span></h2>
-              <p>A real 50/50 paint-correction test spot under an inspection light. The corrected side is on the left. The side on the right is how it arrived.</p>
+              <p>A 50/50 test spot under an inspection light: corrected on the left, as it arrived on the right.</p>
               <TrackedLink href="/paint-correction" event="paint_inquiry" params={{ location: "work_before_after" }} className={styles.proofCta}>See paint correction <span aria-hidden="true">↗</span></TrackedLink>
             </div>
             <figure>
@@ -78,12 +75,11 @@ export default async function OurWorkPage() {
           <div className={`${styles.shell} ${styles.crewGrid}`}>
             <div className={styles.crewPhoto}><Photo id="about-team" sizes="(max-width: 860px) 92vw, 56vw" ratio="3/2" /></div>
             <div>
-              <p className={styles.kicker}>Who shows up</p>
               <h2 id="wk-crew-title" className={styles.sectionTitle}>
                 <span>The crew{" "}</span>
                 <span>in the photos.</span>
               </h2>
-              <p className={styles.body}>The people on this page are the people who come to your driveway. Students, trained in-house, running two fully loaded rigs.</p>
+              <p className={styles.body}>Students, trained in-house, running two electric rigs.</p>
               <Link href="/about-us#team" className={styles.inkLink}>Meet the team <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
@@ -93,7 +89,6 @@ export default async function OurWorkPage() {
         <section className={styles.community} data-header-tone="light" aria-labelledby="wk-community-title">
           <div className={styles.shell}>
             <div className={styles.communityHead}>
-              <p className={styles.kicker}>In the community</p>
               <h2 id="wk-community-title" className={styles.sectionTitle}>
                 <span>Trusted locally.{" "}</span>
                 <span>Invested locally.</span>
@@ -106,7 +101,7 @@ export default async function OurWorkPage() {
           </div>
         </section>
       </main>
-      <CtaBand location="work_final" title="Your car is next." body="Pick your vehicle and service. We bring the power, the water and the crew." quoteLabel="Find my detail" />
+      <CtaBand location="work_final" title="Your car is next." quoteLabel="Find my detail" />
     </>
   );
 }
