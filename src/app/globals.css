@@ -9337,3 +9337,48 @@ body:has(header[data-menu-open="true"]) aside[aria-label="Announcement"]{display
 .v15-stage-includes[open] summary::after{content:"−"}
 .v15-stage-includes p{max-width:46rem;margin:.6rem 0 .5rem;font-size:.95rem;line-height:1.5}
 .v15-stage-includes a{font-size:.9rem;font-weight:700;color:var(--color-paper);text-decoration:underline;text-underline-offset:3px}
+
+/* MENU MORPH + MICRO-MOTION — the panel grows out of the MENU button (clip-path, driven in Header.tsx)
+   and shrinks back into it; contents follow in a quick stagger. */
+.site-shared-menu-panel{animation:none!important;will-change:clip-path}
+.site-shared-menu-backdrop{animation:siteMenuFade .4s ease both;transition:opacity .35s ease}
+[data-menu-phase="leave"] .site-shared-menu-backdrop{opacity:0;pointer-events:none}
+@keyframes siteMenuFade{from{opacity:0}to{opacity:1}}
+
+.site-shared-menu-shell{transition:opacity .16s ease}
+.site-shared-menu-panel[data-phase="leave"] .site-shared-menu-shell,
+.site-shared-menu-panel[data-phase="leave"] .site-shared-menu-panel-close{opacity:0}
+
+.site-shared-menu-panel[data-phase="open"] .site-shared-menu-link{animation:siteMenuItemIn .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.16s + var(--i,0) * 50ms)}
+.site-shared-menu-panel[data-phase="open"] .site-shared-menu-vehicle{animation:siteMenuItemIn .6s cubic-bezier(.22,1,.36,1) .3s both}
+.site-shared-menu-panel[data-phase="open"] .site-shared-menu-explore{animation:siteMenuItemIn .6s cubic-bezier(.22,1,.36,1) .36s both}
+.site-shared-menu-panel[data-phase="open"] .site-shared-menu-actions{animation:siteMenuItemIn .6s cubic-bezier(.22,1,.36,1) .42s both}
+.site-shared-menu-panel[data-phase="open"] .site-shared-menu-panel-close{animation:siteMenuFade .3s ease .2s both}
+.site-shared-menu-panel[data-phase="enter"] :is(.site-shared-menu-link,.site-shared-menu-vehicle,.site-shared-menu-explore,.site-shared-menu-actions,.site-shared-menu-panel-close){opacity:0}
+@keyframes siteMenuItemIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Hover and press details */
+.site-shared-menu-link>i,
+.site-shared-menu-utility a span,
+.site-shared-menu-actions a span,
+.site-shared-menu-vehicle>i{display:inline-block;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.site-shared-menu-link:hover>i,
+.site-shared-menu-utility a:hover span,
+.site-shared-menu-actions a:hover span,
+.site-shared-menu-vehicle:hover>i{transform:translate(3px,-3px)}
+.site-shared-menu-link strong{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.site-shared-menu-actions a,.site-shared-menu-vehicle,.site-shared-menu-panel-close{transition:transform .15s ease,background-color .2s ease,border-color .2s ease,color .2s ease}
+.site-shared-menu-actions a:active,.site-shared-menu-vehicle:active,.site-shared-menu-panel-close:active,.site-shared-menu-link:active strong{transform:scale(.97)}
+
+/* MENU / CLOSE label rolls in; the arrow turns into the × */
+.site-shared-menu-word{display:inline-block;animation:siteMenuWord .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes siteMenuWord{from{opacity:0;transform:translateY(70%)}to{opacity:1;transform:none}}
+.site-shared-menu-label i{display:inline-block;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.site-shared-menu-button:hover .site-shared-menu-label i{transform:translate(2px,2px)}
+.site-shared-menu-button[aria-expanded="true"] .site-shared-menu-label i{transform:rotate(90deg)}
+
+@media(prefers-reduced-motion:reduce){
+  .site-shared-menu-panel :is(.site-shared-menu-link,.site-shared-menu-vehicle,.site-shared-menu-explore,.site-shared-menu-actions,.site-shared-menu-panel-close),
+  .site-shared-menu-word,.site-shared-menu-backdrop{animation:none!important;opacity:1}
+  .site-shared-menu-label i,.site-shared-menu-link>i,.site-shared-menu-link strong{transition:none!important}
+}

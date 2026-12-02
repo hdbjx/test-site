@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { site } from "@/data/site";
 import { track } from "@/lib/analytics";
 import { supabaseConfigured } from "@/lib/supabase/config";
@@ -85,6 +85,9 @@ export function Header() {
   const { vehicle, hydrated: vehicleHydrated, openPicker } = useVehicle();
   const { serviceIntent, openDrawer } = useJourney();
   const [menuOpen, setMenuOpen] = useState(false);
+  // Stays true through the closing morph so the panel can shrink back into the button.
+  const [menuMounted, setMenuMounted] = useState(false);
+  const [menuPhase, setMenuPhase] = useState<"enter" | "open" | "leave">("enter");
   const [headerTone, setHeaderTone] = useState<HeaderTone>(() => routeTone(pathname));
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -94,6 +97,38 @@ export function Header() {
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  // Morph: the panel grows out of the MENU button and shrinks back into it.
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const buttonShape = () => {
+      const p = panel.getBoundingClientRect();
+      const b = menuButtonRef.current?.getBoundingClientRect();
+      if (!b) return "inset(0px 0px 100% 0px)";
+      const px = (n: number) => `${Math.max(0, n)}px`;
+      return `inset(${px(b.top - p.top)} ${px(p.right - b.right)} ${px(p.bottom - b.bottom)} ${px(b.left - p.left)} round 2px)`;
+    };
+    const fullShape = `inset(0px 0px 0px 0px round ${getComputedStyle(panel).borderRadius || "0px"})`;
+
+    if (menuOpen) {
+      setMenuMounted(true);
+      setMenuPhase("enter");
+      const frame = requestAnimationFrame(() => setMenuPhase("open"));
+      const anim = reduce
+        ? panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" })
+        : panel.animate([{ clipPath: buttonShape() }, { clipPath: fullShape }], { duration: 620, easing: "cubic-bezier(.22,1,.36,1)" });
+      return () => { cancelAnimationFrame(frame); anim.cancel(); };
+    }
+
+    setMenuPhase("leave");
+    const anim = reduce
+      ? panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: "ease-in", fill: "forwards" })
+      : panel.animate([{ clipPath: fullShape }, { clipPath: buttonShape() }], { duration: 420, delay: 60, easing: "cubic-bezier(.55,0,.25,1)", fill: "forwards" });
+    anim.onfinish = () => setMenuMounted(false);
+    return () => { anim.onfinish = null; };
+  }, [menuOpen]);
 
   useEffect(() => {
     setHeaderTone(routeTone(pathname));
@@ -202,7 +237,7 @@ export function Header() {
   if (pathname === "/book" || pathname === "/get-a-quote") return null;
 
   return (
-    <header ref={headerRef} className={headerClass} data-tone={headerTone} data-menu-open={menuOpen ? "true" : "false"}>
+    <header ref={headerRef} className={headerClass} data-tone={headerTone} data-menu-open={menuOpen ? "true" : "false"} data-menu-phase={menuOpen || menuMounted ? menuPhase : undefined}>
       <div className="site-shared-nav-shell">
         <Link href="/" className={`site-shared-logo-control ${onHome ? "home-logo-control" : ""}`} aria-label="Every Detail home">
           <span className={`site-shared-logo-mark ${onHome ? "home-logo-mark" : ""}`} aria-hidden="true" />
@@ -233,13 +268,13 @@ export function Header() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMenuOpen((v) => !v)}
         >
-          <span className="site-shared-menu-label">{menuOpen ? "CLOSE" : "MENU"}<i aria-hidden="true">{menuOpen ? "×" : "↘"}</i></span>
+          <span className="site-shared-menu-label"><span key={menuOpen ? "close" : "menu"} className="site-shared-menu-word">{menuOpen ? "CLOSE" : "MENU"}</span><i aria-hidden="true">{menuOpen ? "×" : "↘"}</i></span>
         </button>
         </div>
       </div>
 
       {/* Shared menu panel */}
-      {menuOpen && (
+      {(menuOpen || menuMounted) && (
         <>
           <button
             type="button"
@@ -254,6 +289,7 @@ export function Header() {
             aria-modal="true"
             aria-label="Menu"
             className="site-shared-menu-panel"
+            data-phase={menuPhase}
           >
             <button
               type="button"
@@ -271,8 +307,8 @@ export function Header() {
                   { n: "03", label: "Detail+", href: "/detailplus" },
                   { n: "04", label: "About", href: "/about-us" },
                   { n: "05", label: "Gift Cards", href: "/gift-cards" },
-                ].map((item) => (
-                  <Link key={item.href} href={item.href} className="site-shared-menu-link" aria-current={isActive(item.href) ? "page" : undefined}>
+                ].map((item, i) => (
+                  <Link key={item.href} href={item.href} className="site-shared-menu-link" style={{ "--i": i } as CSSProperties} aria-current={isActive(item.href) ? "page" : undefined}>
                     <span>{item.n}</span>
                     <strong>
                       {item.label}
