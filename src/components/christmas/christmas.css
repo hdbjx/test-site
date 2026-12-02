@@ -157,7 +157,15 @@ ul[class*="about-module__"][class*="__roster"]>li:not(:has([class*="__rosterPhot
   animation:xmas-glow 3.2s ease-in-out infinite alternate;
 }
 @keyframes xmas-glow{from{opacity:.45}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.site-shared-menu-panel::before{animation:none;opacity:.8}}
+/* The strand hangs in after the menu has opened, and leaves first when it closes. */
+.site-shared-menu-panel[data-phase="enter"]::before,.site-shared-menu-panel[data-phase="enter"]::after,
+.site-shared-menu-panel[data-phase="enter"] .site-shared-menu-shell::after{opacity:0}
+.site-shared-menu-panel[data-phase="open"]::after,
+.site-shared-menu-panel[data-phase="open"] .site-shared-menu-shell::after{animation:xmas-strand-in .8s cubic-bezier(.22,1,.36,1) .5s both}
+.site-shared-menu-panel[data-phase="open"]::before{animation:xmas-strand-in .8s cubic-bezier(.22,1,.36,1) .5s both,xmas-glow 3.2s ease-in-out 1.3s infinite alternate}
+.site-shared-menu-panel[data-phase="leave"]::before,.site-shared-menu-panel[data-phase="leave"]::after{opacity:0;transition:opacity .15s ease}
+@keyframes xmas-strand-in{0%{opacity:0;transform:translateY(-14px) rotate(-.6deg)}60%{opacity:1;transform:translateY(3px) rotate(.25deg)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.site-shared-menu-panel::before{animation:none!important;opacity:.8}.site-shared-menu-panel::after,.site-shared-menu-panel .site-shared-menu-shell::after{animation:none!important}}
 /* ≤900px the menu is a full-height scrolling sheet, so the strand moves into the content flow at the end
    (below Text us / Book) instead of being pinned over it. */
 @media(max-width:900px){

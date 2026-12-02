@@ -157,7 +157,12 @@ export function SnowCaps() {
           const hit = document.elementFromPoint(r.left + r.width / 2, Math.max(r.top + 3, 1));
           covered = !!hit && !cap.el.contains(hit) && !hit.contains(cap.el);
         }
-        const show = onScreen && !covered && parseFloat(getComputedStyle(cap.el).opacity) > 0.5;
+        // Opacity of the button *and* its parents, so a cap fades with a menu or panel that fades in/out around it.
+        let alpha = 1;
+        if (onScreen && !covered) {
+          for (let n: HTMLElement | null = cap.el; n && n !== document.body && alpha > 0.85; n = n.parentElement) alpha *= parseFloat(getComputedStyle(n).opacity) || 0;
+        }
+        const show = onScreen && !covered && alpha > 0.85;
         // Only touch the DOM when something changed: the header watches style mutations sitewide.
         const op = show ? "1" : "0";
         if (op !== cap.op) { cap.op = op; cap.node.style.opacity = op; }

@@ -103,14 +103,18 @@ export function Header() {
     const panel = panelRef.current;
     if (!panel) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const buttonShape = () => {
+    // A circle that starts as the button and swells past the panel's far corner: a soft, liquid reveal
+    // instead of a box stretching. Coordinates are relative to the panel.
+    const shapes = () => {
       const p = panel.getBoundingClientRect();
       const b = menuButtonRef.current?.getBoundingClientRect();
-      if (!b) return "inset(0px 0px 100% 0px)";
-      const px = (n: number) => `${Math.max(0, n)}px`;
-      return `inset(${px(b.top - p.top)} ${px(p.right - b.right)} ${px(p.bottom - b.bottom)} ${px(b.left - p.left)} round 2px)`;
+      const cx = b ? b.left + b.width / 2 - p.left : p.width - 60;
+      const cy = b ? b.top + b.height / 2 - p.top : 40;
+      const small = b ? Math.hypot(b.width, b.height) / 2 : 24;
+      const big = Math.max(Math.hypot(cx, cy), Math.hypot(p.width - cx, cy), Math.hypot(cx, p.height - cy), Math.hypot(p.width - cx, p.height - cy)) + 2;
+      const at = `at ${cx.toFixed(1)}px ${cy.toFixed(1)}px`;
+      return { from: `circle(${small.toFixed(1)}px ${at})`, to: `circle(${big.toFixed(1)}px ${at})` };
     };
-    const fullShape = `inset(0px 0px 0px 0px round ${getComputedStyle(panel).borderRadius || "0px"})`;
 
     if (menuOpen) {
       setMenuMounted(true);
@@ -118,14 +122,14 @@ export function Header() {
       const frame = requestAnimationFrame(() => setMenuPhase("open"));
       const anim = reduce
         ? panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" })
-        : panel.animate([{ clipPath: buttonShape() }, { clipPath: fullShape }], { duration: 620, easing: "cubic-bezier(.22,1,.36,1)" });
+        : (() => { const { from, to } = shapes(); return panel.animate([{ clipPath: from }, { clipPath: to }], { duration: 720, easing: "cubic-bezier(.6,0,.2,1)" }); })();
       return () => { cancelAnimationFrame(frame); anim.cancel(); };
     }
 
     setMenuPhase("leave");
     const anim = reduce
       ? panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: "ease-in", fill: "forwards" })
-      : panel.animate([{ clipPath: fullShape }, { clipPath: buttonShape() }], { duration: 420, delay: 60, easing: "cubic-bezier(.55,0,.25,1)", fill: "forwards" });
+      : (() => { const { from, to } = shapes(); return panel.animate([{ clipPath: to }, { clipPath: from }], { duration: 520, delay: 90, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }); })();
     anim.onfinish = () => setMenuMounted(false);
     return () => { anim.onfinish = null; };
   }, [menuOpen]);
